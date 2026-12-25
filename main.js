@@ -33,15 +33,6 @@ $$("[data-calendly]").forEach((a) => {
   a.target = "_blank"; a.rel = "noopener";
 });
 
-/* ---------- Marquee: duplica la lista para un loop continuo ---------- */
-$$(".marquee__track").forEach((track) => {
-  [...track.children].forEach((li) => {
-    const c = li.cloneNode(true);
-    c.setAttribute("aria-hidden", "true");
-    track.append(c);
-  });
-});
-
 /* ==========================================================================
    Smooth scroll (Lenis) sincronizado con ScrollTrigger
    ========================================================================== */
@@ -118,7 +109,7 @@ function initHero() {
   const stageBar = $(".stage-bar span");
   const canvas = $(".hero__embers");
   const ctx = canvas.getContext("2d");
-  const STAGES = [[0, "01 · Procesos manuales"], [0.36, "02 · Primeros flujos"], [0.7, "03 · Sistema encendido"]];
+  const STAGES = [[0, "Procesos manuales"], [0.36, "Primeros flujos"], [0.7, "Todo conectado"]];
 
   // Qué imágenes existen realmente (si falta una variante, la página igual funciona)
   const ok = { 1: false, 2: false, 3: false };
@@ -228,7 +219,7 @@ function initHero() {
   return {
     intro(onDone) {
       const tl = gsap.timeline({ onComplete: onDone });
-      tl.to(".intro img", { scale: 1.25, opacity: 0, duration: 0.6, ease: "power2.in", delay: 0.25 })
+      tl.to(".intro img", { scale: 1.25, opacity: 0, duration: 0.6, ease: "power2.out", delay: 0.15 })
         .to(".intro", { opacity: 0, duration: 0.5, onComplete: () => $(".intro")?.remove() }, "-=0.15")
         .from(media, { scale: 1.18, duration: 1.8, ease: "expo.out", clearProps: "scale" }, "-=0.5")
         .from("[data-hero-title] .line > span", { yPercent: 110, duration: 1.1, stagger: 0.1, ease: "expo.out" }, "-=1.5")
@@ -295,11 +286,11 @@ function initWords() {
    ========================================================================== */
 function initReveals() {
   if (!ANIMATE) return;
-  gsap.set("[data-reveal]", { y: 46, opacity: 0 });
+  gsap.set("[data-reveal]", { y: 24, opacity: 0 });
   ScrollTrigger.batch("[data-reveal]", {
     start: "top 90%",
     once: true,
-    onEnter: (els) => gsap.to(els, { y: 0, opacity: 1, duration: 1.1, stagger: 0.09, ease: "expo.out", overwrite: true }),
+    onEnter: (els) => gsap.to(els, { y: 0, opacity: 1, duration: 0.7, stagger: 0.06, ease: "power4.out", overwrite: true }),
   });
   $$("[data-speed]").forEach((el) => {
     const s = parseFloat(el.dataset.speed);
@@ -363,12 +354,12 @@ const ICONS = {
   ads: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4a1 1 0 0 0 1 1h2l6 4V5L7 9H5a1 1 0 0 0-1 1Z"/><path d="M16.5 9a4 4 0 0 1 0 6"/></svg>',
 };
 const SERVICES = [
-  { id: "soft", name: "Software a medida", short: "Software", desc: "Sistemas, paneles y aplicaciones hechos para cómo trabaja tu equipo." },
-  { id: "auto", name: "Automatización", short: "Automatización", desc: "Las tareas repetitivas se hacen solas." },
-  { id: "ia", name: "Agentes de IA", short: "Agentes de IA", desc: "Atienden por WhatsApp y por teléfono, a cualquier hora." },
-  { id: "crm", name: "CRM y datos", short: "CRM y datos", desc: "Clientes y ventas en un solo lugar." },
-  { id: "web", name: "Sitios web y apps", short: "Web y apps", desc: "Rápidos y conectados a tu sistema." },
-  { id: "ads", name: "Marketing digital", short: "Marketing", desc: "Campañas que traen prospectos a tu negocio." },
+  { id: "soft", name: "Software a medida", short: "Software", desc: "Tu equipo trabaja en una sola pantalla. Ahí llegan los pedidos, las citas y los clientes." },
+  { id: "auto", name: "Automatización", short: "Automatización", desc: "Mueve los datos entre las demás piezas y avisa a quien corresponde." },
+  { id: "ia", name: "Agentes de IA", short: "Agentes de IA", desc: "Conversan con tus clientes y dejan cada consulta registrada en el CRM." },
+  { id: "crm", name: "CRM y datos", short: "CRM y datos", desc: "Guarda quién es cada cliente, qué pidió y qué sigue." },
+  { id: "web", name: "Sitios web y apps", short: "Web y apps", desc: "Reciben a tus visitantes y mandan cada formulario a tu sistema." },
+  { id: "ads", name: "Marketing digital", short: "Marketing", desc: "Trae consultas y muestra qué anuncio generó cada una." },
 ];
 
 function initOrbit() {
@@ -416,7 +407,7 @@ function initOrbit() {
     tween?.kill();
     tween = gsap.fromTo(flow,
       { attr: { cx: l.getAttribute("x1"), cy: l.getAttribute("y1") }, opacity: 1 },
-      { attr: { cx: l.getAttribute("x2"), cy: l.getAttribute("y2") }, opacity: 0, duration: 1.1, ease: "power1.in", repeat: -1, repeatDelay: 0.25 });
+      { attr: { cx: l.getAttribute("x2"), cy: l.getAttribute("y2") }, opacity: 0, duration: 1.1, ease: "none", repeat: -1, repeatDelay: 0.25 });
     panel.classList.add("is-swapping");
     setTimeout(() => { render(active); panel.classList.remove("is-swapping"); }, 180);
   };
@@ -441,6 +432,8 @@ function initOrbit() {
 function initTimeline() {
   const root = $("[data-tl]");
   const tabs = $$(".tl__node", root), items = $$(".tl__item", root);
+  const bar = $(".tl__line span", root);
+  const fill = (v) => (bar.style.transform = `scaleX(${v})`);
   let step = -1, st = null;
   const show = (s) => {
     if (s === step) return;
@@ -452,7 +445,7 @@ function initTimeline() {
       t.tabIndex = i === s ? 0 : -1;
     });
     items.forEach((it, i) => it.classList.toggle("is-on", i === s));
-    if (!st) root.style.setProperty("--fill", s / 3);
+    if (!st) fill(s / 3);
   };
   // Tocar un paso lleva el scroll hasta ese punto (sin animación, solo cambia el paso)
   const go = (i) => {
@@ -479,10 +472,80 @@ function initTimeline() {
     trigger: root, start: "center center", end: () => `+=${innerHeight * 2}`,
     pin: true, refreshPriority: 2, invalidateOnRefresh: true,
     onUpdate: (s) => {
-      root.style.setProperty("--fill", Math.min(1, (s.progress * 4) / 3));
+      fill(Math.min(1, (s.progress * 4) / 3).toFixed(3));
       show(Math.min(3, Math.floor(s.progress * 4)));
     },
   });
+}
+
+/* ==========================================================================
+   Un día en tu negocio: la luz sale del interruptor
+   ========================================================================== */
+function initDay() {
+  const day = $("[data-day]");
+  const sw = $(".switch", day), track = $(".switch__track", day);
+  const off = $(".day__layer--off", day), on = $(".day__layer--on", day);
+  sw.addEventListener("click", () => {
+    const r = day.getBoundingClientRect(), t = track.getBoundingClientRect();
+    day.style.setProperty("--sx", `${t.left + t.width / 2 - r.left}px`);
+    day.style.setProperty("--sy", `${t.top + t.height / 2 - r.top}px`);
+    const lit = day.classList.toggle("is-on");
+    sw.setAttribute("aria-checked", lit);
+    off.setAttribute("aria-hidden", lit);
+    on.setAttribute("aria-hidden", !lit);
+  });
+}
+
+/* ==========================================================================
+   Tu rubro: pestañas
+   ========================================================================== */
+function initRubros() {
+  const root = $("[data-rub]");
+  const tabs = $$(".rub__tab", root), panels = $$(".rub__panel", root);
+  const show = (n) => {
+    tabs.forEach((t, i) => { t.classList.toggle("is-on", i === n); t.setAttribute("aria-selected", i === n); t.tabIndex = i === n ? 0 : -1; });
+    panels.forEach((p, i) => p.classList.toggle("is-on", i === n));
+    const list = tabs[n].parentElement, t = tabs[n];
+    if (list.scrollWidth > list.clientWidth) list.scrollTo({ left: t.offsetLeft - (list.clientWidth - t.offsetWidth) / 2, behavior: REDUCED ? "auto" : "smooth" });
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => show(i));
+    t.addEventListener("keydown", (e) => {
+      const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+      if (!d) return;
+      e.preventDefault();
+      const n = (i + d + tabs.length) % tabs.length;
+      show(n);
+      tabs[n].focus({ preventScroll: true });
+    });
+  });
+  if (!REDUCED) $("#rubros").classList.add("is-anim");
+}
+
+/* ==========================================================================
+   Punto de partida: lo que marca el visitante se vuelve un mensaje
+   ========================================================================== */
+function initStart() {
+  const root = $("[data-start]");
+  const picks = $$("input", root), list = $("ul", root), empty = $(".start__empty", root), send = $("[data-start-send]", root);
+  const update = () => {
+    picks.forEach((p) => {
+      const li = $(`li[data-i="${p.value}"]`, list);
+      if (p.checked && !li) {
+        const n = document.createElement("li");
+        n.dataset.i = p.value;
+        n.textContent = p.dataset.fix;
+        list.append(n);
+      } else if (!p.checked && li) li.remove();
+    });
+    const chosen = picks.filter((p) => p.checked);
+    empty.hidden = chosen.length > 0;
+    send.hidden = chosen.length === 0;
+    send.href = waLink(`Hola Lumen Labs, esto es lo que me pasa hoy:\n${chosen.map((p) => `- ${p.closest("label").textContent.trim()}`).join("\n")}\n\n¿Por dónde empezamos?`);
+  };
+  send.target = "_blank"; send.rel = "noopener";
+  picks.forEach((p) => p.addEventListener("change", update));
+  update();
 }
 
 /* ==========================================================================
@@ -491,16 +554,31 @@ function initTimeline() {
 function initForm() {
   const form = $(".form");
   const status = $(".form__status", form);
+  const fields = $$("input, textarea", form);
+  const MISSING = { nombre: "Escribe tu nombre.", whatsapp: "Escribe tu número de WhatsApp.", mensaje: "Cuéntanos en una frase qué te quita tiempo." };
+  const check = (f) => {
+    const err = $(`#e-${f.name}`);
+    const blank = f.required && !f.value.trim();
+    const text = blank ? MISSING[f.name] : f.validity.typeMismatch ? "Revisa el email: debe tener la forma nombre@dominio.com." : "";
+    err.textContent = text;
+    err.hidden = !text;
+    f.setAttribute("aria-invalid", Boolean(text));
+    return !text;
+  };
+  fields.forEach((f) => f.addEventListener("input", () => { if (f.getAttribute("aria-invalid") === "true") check(f); }));
   form.addEventListener("submit", (e) => {
     e.preventDefault();
-    if (!form.reportValidity()) return;
+    const bad = fields.filter((f) => !check(f));
+    if (bad.length) { status.textContent = ""; bad[0].focus(); return; }
     const d = Object.fromEntries(new FormData(form));
-    const msg = `Hola Lumen Labs, soy ${d.nombre}.\n\n${d.mensaje}\n\nEmail: ${d.email}\nWhatsApp: ${d.whatsapp}`;
+    const msg = `Hola Lumen Labs, soy ${d.nombre}.\n\n${d.mensaje}\n${d.email ? `\nEmail: ${d.email}` : ""}\nWhatsApp: ${d.whatsapp}`;
     if (CONFIG.leadWebhook) {
       fetch(CONFIG.leadWebhook, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...d, origen: "landing", fecha: new Date().toISOString() }) }).catch(() => {});
     }
-    window.open(waLink(msg), "_blank", "noopener");
-    status.textContent = "Listo: abrimos WhatsApp con tu mensaje. Solo falta enviarlo.";
+    const link = document.createElement("a");
+    link.href = waLink(msg); link.target = "_blank"; link.rel = "noopener"; link.textContent = "Ábrelo aquí";
+    status.replaceChildren("Tu mensaje está listo en WhatsApp y falta que lo envíes. ¿No se abrió? ", link, ".");
+    window.open(link.href, "_blank", "noopener");
   });
 }
 
@@ -514,6 +592,9 @@ initReveals();
 initTimeline();
 initStory();
 initOrbit();
+initDay();
+initRubros();
+initStart();
 initForm();
 
 const runCounters = () => $$("[data-count]").forEach((el) => {
