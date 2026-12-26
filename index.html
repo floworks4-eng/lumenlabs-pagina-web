@@ -14,7 +14,7 @@
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400&family=Inter:wght@400;500;600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@1,9..144,400&family=Inter:wght@400;500;600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="assets/hero-2.jpg" />
   <link rel="stylesheet" href="styles.css" />
   <script>
@@ -26,6 +26,7 @@
   <svg width="0" height="0" class="sprite" aria-hidden="true">
     <symbol id="i-out" viewBox="0 0 16 16"><path d="M4.500 11.500l7-7M5.500 4.500h6v6"/></symbol>
     <symbol id="i-check" viewBox="0 0 16 16"><path d="M3.500 8.500l3 3 6-7"/></symbol>
+    <symbol id="i-lados" viewBox="0 0 16 16"><path d="M5.500 4.500L2 8l3.500 3.500M10.500 4.500L14 8l-3.500 3.500"/></symbol>
     <symbol id="i-down" viewBox="0 0 16 16"><path d="M8 3v10M4 9l4 4 4-4"/></symbol>
   </svg>
   <div class="intro" aria-hidden="true"><img src="assets/isotipo.png" alt="" /></div>
@@ -254,15 +255,14 @@
     <section class="story" id="como-funciona">
       <div class="story__bg" aria-hidden="true"></div>
       <div class="container story__inner" data-story>
-        <div>
-          <h2 class="h2">Del anuncio a la agenda, <span class="dim">sin que toques el teléfono.</span></h2>
+        <h2 class="h2">Del anuncio a la agenda, <span class="dim">sin que toques el teléfono.</span></h2>
+        <div class="story__stage">
           <ol class="steps">
             <li class="step is-active"><span class="n">01</span><h3>Llega la consulta</h3><p>Alguien ve tu anuncio y te escribe por WhatsApp.</p></li>
             <li class="step"><span class="n">02</span><h3>El agente responde</h3><p>Al instante, con la información de tu negocio y tu tono.</p></li>
             <li class="step"><span class="n">03</span><h3>Califica y agenda</h3><p>Hace las preguntas correctas y reserva la cita en tu calendario.</p></li>
             <li class="step"><span class="n">04</span><h3>Todo queda registrado</h3><p>Tu equipo ve quién es, qué pidió y qué sigue.</p></li>
           </ol>
-        </div>
 
         <div class="phone-wrap">
           <div class="iphone">
@@ -308,121 +308,127 @@
             <div class="row"><span>Seguimiento</span><b>Automático</b></div>
           </div>
         </div>
+        </div>
       </div>
     </section>
 
-    <!-- ================= TU RUBRO (claro) ================= -->
-    <section class="section rub theme-light" id="rubros">
-      <div class="container">
+    <!-- rubros:inicio -->
+    <!-- ================= TU NEGOCIO — maqueta 3D (se genera con herramientas/generar.mjs) ================= -->
+    <section class="section rub" id="rubros">
+      <div class="container" data-rub>
         <div class="split-head">
-          <h2 class="h2">Entra un mensaje. <span class="dim">Sale un trabajo hecho.</span></h2>
-          <p class="lead">Elige tu rubro y mira qué puede pasar con un mensaje como los que recibes todos los días.</p>
+          <h2 class="h2">Elige tu negocio. <span class="dim">Mira qué construimos.</span></h2>
+          <p class="lead">Webs, sistemas a medida, campañas y agentes de IA. Cada área de la maqueta es una pieza de software que se puede encender.</p>
         </div>
-        <div class="rub__grid" data-rub>
-          <div class="rub__tabs" role="tablist" aria-label="Rubros">
-            <button class="rub__tab is-on" type="button" role="tab" id="rub-tab-0" aria-controls="rub-panel-0" aria-selected="true">Clínicas y consultorios</button>
-            <button class="rub__tab" type="button" role="tab" id="rub-tab-1" aria-controls="rub-panel-1" aria-selected="false" tabindex="-1">Tiendas y restaurantes</button>
-            <button class="rub__tab" type="button" role="tab" id="rub-tab-2" aria-controls="rub-panel-2" aria-selected="false" tabindex="-1">Distribuidoras</button>
-            <button class="rub__tab" type="button" role="tab" id="rub-tab-3" aria-controls="rub-panel-3" aria-selected="false" tabindex="-1">Inmobiliarias</button>
-            <button class="rub__tab" type="button" role="tab" id="rub-tab-4" aria-controls="rub-panel-4" aria-selected="false" tabindex="-1">Institutos y academias</button>
-            <button class="rub__tab" type="button" role="tab" id="rub-tab-5" aria-controls="rub-panel-5" aria-selected="false" tabindex="-1">Servicios profesionales</button>
-          </div>
-          <div class="rub__stage">
-            <article class="rub__panel is-on" role="tabpanel" id="rub-panel-0" aria-labelledby="rub-tab-0">
-              <div class="rub__flow">
-                <p class="rub__msg">Buenas noches, ¿tienen hora con el dentista para mañana?<time>21:48</time></p>
-                <span class="rub__drop" aria-hidden="true"><svg class="ico"><use href="#i-down"/></svg></span>
-                <div class="rub__rec">
-                  <h3><i><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></i>Cita agendada</h3>
-                  <dl><div><dt>Paciente</dt><dd>Nuevo</dd></div><div><dt>Servicio</dt><dd>Odontología</dd></div><div><dt>Fecha</dt><dd>Mañana, 16:30</dd></div><div><dt>Recordatorio</dt><dd>Programado</dd></div></dl>
-                </div>
-              </div>
-              <div class="rub__more">
-                <h4>También podemos hacer</h4>
-                <ul><li>Confirmaciones y recordatorios por WhatsApp</li><li>El historial de cada paciente en un solo lugar</li><li>Lista de espera para llenar cancelaciones</li></ul>
-                <a class="btn btn--flame" data-wa="Hola Lumen Labs, tengo una clínica o consultorio y quiero saber qué podemos automatizar." href="#contacto">Quiero esto en mi clínica <svg class="ico arrow" aria-hidden="true"><use href="#i-out"/></svg></a>
-              </div>
-            </article>
-            <article class="rub__panel" role="tabpanel" id="rub-panel-1" aria-labelledby="rub-tab-1">
-              <div class="rub__flow">
-                <p class="rub__msg">Hola, quiero dos combos para Miraflores. ¿Puedo pagar con QR?<time>19:32</time></p>
-                <span class="rub__drop" aria-hidden="true"><svg class="ico"><use href="#i-down"/></svg></span>
-                <div class="rub__rec">
-                  <h3><i><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></i>Pedido registrado</h3>
-                  <dl><div><dt>Detalle</dt><dd>2 combos</dd></div><div><dt>Entrega</dt><dd>Miraflores</dd></div><div><dt>Pago</dt><dd>QR enviado</dd></div><div><dt>Estado</dt><dd>Esperando pago</dd></div></dl>
-                </div>
-              </div>
-              <div class="rub__more">
-                <h4>También podemos hacer</h4>
-                <ul><li>Catálogo y precios siempre al día</li><li>Inventario que se descuenta con cada venta</li><li>Aviso al cliente cuando sale su pedido</li></ul>
-                <a class="btn btn--flame" data-wa="Hola Lumen Labs, tengo una tienda o restaurante y quiero saber qué podemos automatizar." href="#contacto">Quiero esto en mi tienda <svg class="ico arrow" aria-hidden="true"><use href="#i-out"/></svg></a>
-              </div>
-            </article>
-            <article class="rub__panel" role="tabpanel" id="rub-panel-2" aria-labelledby="rub-tab-2">
-              <div class="rub__flow">
-                <p class="rub__msg">Mándame 10 cajas de aceite y 5 de arroz para el jueves, por favor.<time>07:15</time></p>
-                <span class="rub__drop" aria-hidden="true"><svg class="ico"><use href="#i-down"/></svg></span>
-                <div class="rub__rec">
-                  <h3><i><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></i>Pedido en el sistema</h3>
-                  <dl><div><dt>Aceite</dt><dd>10 cajas</dd></div><div><dt>Arroz</dt><dd>5 cajas</dd></div><div><dt>Entrega</dt><dd>Jueves</dd></div><div><dt>Inventario</dt><dd>Reservado</dd></div></dl>
-                </div>
-              </div>
-              <div class="rub__more">
-                <h4>También podemos hacer</h4>
-                <ul><li>Pedidos que llegan como texto, audio o foto</li><li>Entregas y rutas en un panel</li><li>Cuentas por cobrar con recordatorio</li></ul>
-                <a class="btn btn--flame" data-wa="Hola Lumen Labs, tengo una distribuidora y quiero saber qué podemos automatizar." href="#contacto">Quiero esto en mi distribuidora <svg class="ico arrow" aria-hidden="true"><use href="#i-out"/></svg></a>
-              </div>
-            </article>
-            <article class="rub__panel" role="tabpanel" id="rub-panel-3" aria-labelledby="rub-tab-3">
-              <div class="rub__flow">
-                <p class="rub__msg">Vi el departamento de dos dormitorios en Sopocachi. ¿Se puede visitar?<time>13:20</time></p>
-                <span class="rub__drop" aria-hidden="true"><svg class="ico"><use href="#i-down"/></svg></span>
-                <div class="rub__rec">
-                  <h3><i><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></i>Visita coordinada</h3>
-                  <dl><div><dt>Inmueble</dt><dd>2 dormitorios</dd></div><div><dt>Zona</dt><dd>Sopocachi</dd></div><div><dt>Visita</dt><dd>Sábado, 11:00</dd></div><div><dt>Asesor</dt><dd>Avisado</dd></div></dl>
-                </div>
-              </div>
-              <div class="rub__more">
-                <h4>También podemos hacer</h4>
-                <ul><li>Consultas filtradas por zona y presupuesto</li><li>Seguimiento a quien dejó de escribir</li><li>Tus inmuebles publicados y al día en la web</li></ul>
-                <a class="btn btn--flame" data-wa="Hola Lumen Labs, tengo una inmobiliaria y quiero saber qué podemos automatizar." href="#contacto">Quiero esto en mi inmobiliaria <svg class="ico arrow" aria-hidden="true"><use href="#i-out"/></svg></a>
-              </div>
-            </article>
-            <article class="rub__panel" role="tabpanel" id="rub-panel-4" aria-labelledby="rub-tab-4">
-              <div class="rub__flow">
-                <p class="rub__msg">¿Cuánto cuesta el curso de inglés y cuándo empiezan?<time>22:05</time></p>
-                <span class="rub__drop" aria-hidden="true"><svg class="ico"><use href="#i-down"/></svg></span>
-                <div class="rub__rec">
-                  <h3><i><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></i>Interesado registrado</h3>
-                  <dl><div><dt>Programa</dt><dd>Inglés inicial</dd></div><div><dt>Turno</dt><dd>Noche</dd></div><div><dt>Información</dt><dd>Enviada</dd></div><div><dt>Seguimiento</dt><dd>En dos días</dd></div></dl>
-                </div>
-              </div>
-              <div class="rub__more">
-                <h4>También podemos hacer</h4>
-                <ul><li>Inscripciones y pagos en línea</li><li>Avisos a alumnos y familias</li><li>Inscritos por curso en un panel</li></ul>
-                <a class="btn btn--flame" data-wa="Hola Lumen Labs, tengo un instituto o academia y quiero saber qué podemos automatizar." href="#contacto">Quiero esto en mi instituto <svg class="ico arrow" aria-hidden="true"><use href="#i-out"/></svg></a>
-              </div>
-            </article>
-            <article class="rub__panel" role="tabpanel" id="rub-panel-5" aria-labelledby="rub-tab-5">
-              <div class="rub__flow">
-                <p class="rub__msg">Necesito que lleven la contabilidad de mi empresa. ¿Cuánto cobran?<time>11:10</time></p>
-                <span class="rub__drop" aria-hidden="true"><svg class="ico"><use href="#i-down"/></svg></span>
-                <div class="rub__rec">
-                  <h3><i><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></i>Reunión agendada</h3>
-                  <dl><div><dt>Servicio</dt><dd>Contabilidad</dd></div><div><dt>Empresa</dt><dd>8 empleados</dd></div><div><dt>Reunión</dt><dd>Martes, 09:30</dd></div><div><dt>Documentos</dt><dd>Lista enviada</dd></div></dl>
-                </div>
-              </div>
-              <div class="rub__more">
-                <h4>También podemos hacer</h4>
-                <ul><li>Cotizaciones que se arman con los datos del chat</li><li>Documentos de cada cliente en orden</li><li>Avisos antes de cada vencimiento</li></ul>
-                <a class="btn btn--flame" data-wa="Hola Lumen Labs, tengo un estudio de servicios profesionales y quiero saber qué podemos automatizar." href="#contacto">Quiero esto en mi estudio <svg class="ico arrow" aria-hidden="true"><use href="#i-out"/></svg></a>
-              </div>
-            </article>
-          </div>
+        <div class="rub__tabs" role="tablist" aria-label="Tipo de negocio">
+          <button class="rub__tab is-on" type="button" role="tab" id="rub-tab-0" data-negocio="clinicas" aria-controls="rub-panel-0" aria-selected="true">Clínicas</button>
+          <button class="rub__tab" type="button" role="tab" id="rub-tab-1" data-negocio="restaurantes" aria-controls="rub-panel-1" aria-selected="false" tabindex="-1">Restaurantes</button>
+          <button class="rub__tab" type="button" role="tab" id="rub-tab-2" data-negocio="tiendas" aria-controls="rub-panel-2" aria-selected="false" tabindex="-1">Tiendas</button>
+          <button class="rub__tab" type="button" role="tab" id="rub-tab-3" data-negocio="distribuidoras" aria-controls="rub-panel-3" aria-selected="false" tabindex="-1">Distribuidoras</button>
+          <button class="rub__tab" type="button" role="tab" id="rub-tab-4" data-negocio="inmobiliarias" aria-controls="rub-panel-4" aria-selected="false" tabindex="-1">Inmobiliarias</button>
+          <button class="rub__tab" type="button" role="tab" id="rub-tab-5" data-negocio="institutos" aria-controls="rub-panel-5" aria-selected="false" tabindex="-1">Institutos</button>
+          <button class="rub__tab" type="button" role="tab" id="rub-tab-6" data-negocio="servicios" aria-controls="rub-panel-6" aria-selected="false" tabindex="-1">Servicios profesionales</button>
         </div>
-        <p class="rub__other">¿Tu rubro no está? Si hay tareas que se repiten, hay algo que podemos resolver. <a data-wa="Hola Lumen Labs, mi rubro es..." href="#contacto">Cuéntanos tu caso</a></p>
+        <div class="rub__grid">
+          <div>
+            <article class="rub__panel" role="tabpanel" id="rub-panel-0" aria-labelledby="rub-tab-0">
+              <h3>Lo que construimos para una clínica</h3>
+              <ul class="rub__mods">
+                <li><button class="rub__mod" type="button" aria-pressed="false" data-area="3" data-desc="Una web con tus especialidades y anuncios que llevan directo a reservar. Sabes de qué campaña llegó cada paciente.">Página web y campañas</button></li>
+                <li><button class="rub__mod" type="button" aria-pressed="false" data-area="0" data-desc="Cada profesional con sus horarios y sus consultorios. El paciente reserva solo y nadie agenda dos veces la misma hora.">Agenda por especialista</button></li>
+                <li><button class="rub__mod" type="button" aria-pressed="false" data-area="2" data-desc="Atiende WhatsApp a cualquier hora, ofrece horarios reales de tu agenda y escribe un día antes para confirmar.">Agente que agenda y recuerda</button></li>
+                <li><button class="rub__mod" type="button" aria-pressed="false" data-area="1" data-desc="Historial, tratamientos, archivos y próximos controles en una sola ficha. Cada persona del equipo ve solo lo que le corresponde.">CRM de pacientes a medida</button></li>
+                <li><button class="rub__mod" type="button" aria-pressed="false" data-area="4" data-desc="Armas el plan de tratamiento, el paciente lo aprueba desde su celular y paga con QR. Los saldos pendientes quedan a la vista.">Presupuestos y cobros</button></li>
+                <li><button class="rub__mod" type="button" aria-pressed="false" data-area="5" data-desc="Citas, inasistencias, ingresos y tratamientos en curso, sin pedirle a nadie que arme un reporte.">Tablero de la clínica</button></li>
+              </ul>
+              <p class="rub__desc">Una web con tus especialidades y anuncios que llevan directo a reservar. Sabes de qué campaña llegó cada paciente.</p>
+              <a class="btn btn--flame btn--lg" href="rubros/clinicas.html">Recorrer tu clínica <svg class="ico arrow" aria-hidden="true"><use href="#i-out"/></svg></a>
+            </article>
+            <article class="rub__panel" role="tabpanel" id="rub-panel-1" aria-labelledby="rub-tab-1" hidden>
+              <h3>Lo que construimos para un restaurante</h3>
+              <ul class="rub__mods">
+                <li><button class="rub__mod" type="button" aria-pressed="false" data-area="0" data-desc="El cliente escanea, ve fotos y pide desde la mesa. Si se acaba un plato, lo apagas y desaparece del menú al instante.">Menú digital con QR</button></li>
+                <li><button class="rub__mod" type="button" aria-pressed="false" data-area="1" data-desc="Cada pedido aparece en la pantalla de cocina con su mesa y sus notas. Sin papelitos y sin gritos.">Comandas en la cocina</button></li>
+                <li><button class="rub__mod" type="button" aria-pressed="false" data-area="4" data-desc="La cuenta se arma sola con lo que se pidió. Se divide entre varios, se cobra con QR o efectivo, y la caja cierra cuadrada.">Caja y cobro por mesa</button></li>
+                <li><button class="rub__mod" type="button" aria-pressed="false" data-area="5" data-desc="Reservan por la web o por WhatsApp, el sistema asigna la mesa y les recuerda la hora.">Reservas y lista de espera</button></li>
+                <li><button class="rub__mod" type="button" aria-pressed="false" data-area="3" data-desc="Tu propia página de pedidos, con zonas, repartidores y seguimiento. El cliente queda en tu base de datos.">Pedidos a domicilio propios</button></li>
+                <li><button class="rub__mod" type="button" aria-pressed="false" data-area="2" data-desc="Cada plato vendido descuenta sus ingredientes. Te avisa qué comprar antes de quedarte sin nada en pleno servicio.">Inventario por receta</button></li>
+              </ul>
+              <p class="rub__desc">El cliente escanea, ve fotos y pide desde la mesa. Si se acaba un plato, lo apagas y desaparece del menú al instante.</p>
+              <a class="btn btn--flame btn--lg" href="rubros/restaurantes.html">Recorrer tu restaurante <svg class="ico arrow" aria-hidden="true"><use href="#i-out"/></svg></a>
+            </article>
+            <article class="rub__panel" role="tabpanel" id="rub-panel-2" aria-labelledby="rub-tab-2" hidden>
+              <h3>Lo que construimos para una tienda</h3>
+              <ul class="rub__mods">
+                <li><button class="rub__mod" type="button" aria-pressed="false" data-area="3" data-desc="Tu catálogo con tallas, colores y stock real. El cliente compra a cualquier hora sin preguntarte si todavía hay.">Tienda en línea propia</button></li>
+                <li><button class="rub__mod" type="button" aria-pressed="false" data-area="4" data-desc="Vendes en el mostrador y el mismo stock se descuenta en la web. Cobras con QR, efectivo o a cuenta.">Punto de venta</button></li>
+                <li><button class="rub__mod" type="button" aria-pressed="false" data-area="1" data-desc="Entradas, salidas y traspasos entre sucursales. Sabes qué se está acabando y qué lleva meses sin moverse.">Stock al día</button></li>
+                <li><button class="rub__mod" type="button" aria-pressed="false" data-area="0" data-desc="Cada compra pasa por preparar, empacar y entregar. El cliente recibe el aviso en cada paso.">Pedidos y envíos</button></li>
+                <li><button class="rub__mod" type="button" aria-pressed="false" data-area="5" data-desc="Responde precios, tallas y ubicación, muestra opciones y deja el pedido creado con los datos del cliente.">Agente de ventas</button></li>
+                <li><button class="rub__mod" type="button" aria-pressed="false" data-area="2" data-desc="Qué producto se vende, en qué sucursal y con qué anuncio. Así decides dónde poner el dinero el próximo mes.">Ventas y campañas en un tablero</button></li>
+              </ul>
+              <p class="rub__desc">Tu catálogo con tallas, colores y stock real. El cliente compra a cualquier hora sin preguntarte si todavía hay.</p>
+              <a class="btn btn--flame btn--lg" href="rubros/tiendas.html">Recorrer tu tienda <svg class="ico arrow" aria-hidden="true"><use href="#i-out"/></svg></a>
+            </article>
+            <article class="rub__panel" role="tabpanel" id="rub-panel-3" aria-labelledby="rub-tab-3" hidden>
+              <h3>Lo que construimos para una distribuidora</h3>
+              <ul class="rub__mods">
+                <li><button class="rub__mod" type="button" aria-pressed="false" data-area="0" data-desc="Tus clientes piden como siempre: texto, audio o foto de la lista. El pedido queda escrito y listo para revisar.">Pedidos desde WhatsApp al sistema</button></li>
+                <li><button class="rub__mod" type="button" aria-pressed="false" data-area="5" data-desc="Cada cliente ve sus precios y repite su último pedido. Tu vendedor toma pedidos en la calle desde el celular.">Portal para clientes y vendedores</button></li>
+                <li><button class="rub__mod" type="button" aria-pressed="false" data-area="1" data-desc="Existencias por ubicación, lote y fecha. Sale primero lo que vence primero.">Almacén con lotes y vencimientos</button></li>
+                <li><button class="rub__mod" type="button" aria-pressed="false" data-area="2" data-desc="El equipo de almacén ve qué juntar y en qué orden. Lo que falta se avisa antes de que salga el camión.">Preparación de pedidos</button></li>
+                <li><button class="rub__mod" type="button" aria-pressed="false" data-area="3" data-desc="Las paradas ordenadas en el mapa y la entrega confirmada con foto o firma desde el celular del chofer.">Rutas y entregas</button></li>
+                <li><button class="rub__mod" type="button" aria-pressed="false" data-area="4" data-desc="Quién debe, cuánto y desde cuándo. Los recordatorios salen solos y el vendedor ve el límite de crédito antes de vender.">Cobranza y crédito</button></li>
+              </ul>
+              <p class="rub__desc">Tus clientes piden como siempre: texto, audio o foto de la lista. El pedido queda escrito y listo para revisar.</p>
+              <a class="btn btn--flame btn--lg" href="rubros/distribuidoras.html">Recorrer tu distribuidora <svg class="ico arrow" aria-hidden="true"><use href="#i-out"/></svg></a>
+            </article>
+            <article class="rub__panel" role="tabpanel" id="rub-panel-4" aria-labelledby="rub-tab-4" hidden>
+              <h3>Lo que construimos para una inmobiliaria</h3>
+              <ul class="rub__mods">
+                <li><button class="rub__mod" type="button" aria-pressed="false" data-area="0" data-desc="Tu propio sitio con fotos, mapa y filtros. Publicas una vez y se ve bien en cualquier celular.">Portal de propiedades</button></li>
+                <li><button class="rub__mod" type="button" aria-pressed="false" data-area="3" data-desc="Cada casa con su anuncio y su página. Sabes cuántas consultas trajo y cuáles valían la pena.">Campañas por propiedad</button></li>
+                <li><button class="rub__mod" type="button" aria-pressed="false" data-area="1" data-desc="Quién busca qué, con qué presupuesto y en qué zona. Cuando entra una propiedad que encaja, el sistema te lo dice.">CRM de interesados</button></li>
+                <li><button class="rub__mod" type="button" aria-pressed="false" data-area="5" data-desc="Pregunta presupuesto, zona y plazo, y reserva la visita en el calendario del asesor que corresponde.">Agente que califica y agenda visitas</button></li>
+                <li><button class="rub__mod" type="button" aria-pressed="false" data-area="2" data-desc="Los papeles de cada propiedad en su carpeta y los contratos armados desde tu plantilla, con los datos ya puestos.">Contratos y documentos</button></li>
+                <li><button class="rub__mod" type="button" aria-pressed="false" data-area="4" data-desc="Vencimientos, recordatorios y pagos de cada contrato. El propietario recibe su resumen cada mes.">Alquileres y cuotas</button></li>
+              </ul>
+              <p class="rub__desc">Tu propio sitio con fotos, mapa y filtros. Publicas una vez y se ve bien en cualquier celular.</p>
+              <a class="btn btn--flame btn--lg" href="rubros/inmobiliarias.html">Recorrer tu inmobiliaria <svg class="ico arrow" aria-hidden="true"><use href="#i-out"/></svg></a>
+            </article>
+            <article class="rub__panel" role="tabpanel" id="rub-panel-5" aria-labelledby="rub-tab-5" hidden>
+              <h3>Lo que construimos para un instituto</h3>
+              <ul class="rub__mods">
+                <li><button class="rub__mod" type="button" aria-pressed="false" data-area="3" data-desc="Una página por curso con anuncios que llevan a inscribirse. Ves qué curso se llena y cuál necesita empuje.">Campañas de inscripción</button></li>
+                <li><button class="rub__mod" type="button" aria-pressed="false" data-area="0" data-desc="El alumno elige curso y horario, sube sus documentos y paga la matrícula desde el celular.">Inscripción en línea</button></li>
+                <li><button class="rub__mod" type="button" aria-pressed="false" data-area="1" data-desc="Clases, materiales, tareas y notas con tu marca. El alumno sabe siempre qué le toca.">Aula virtual propia</button></li>
+                <li><button class="rub__mod" type="button" aria-pressed="false" data-area="2" data-desc="Grupos sin choques de aula ni de profesor, y la asistencia tomada desde el celular.">Horarios, aulas y docentes</button></li>
+                <li><button class="rub__mod" type="button" aria-pressed="false" data-area="4" data-desc="Cada alumno con su plan de pagos. El recordatorio llega antes del vencimiento, con el QR para pagar.">Cuotas y mensualidades</button></li>
+                <li><button class="rub__mod" type="button" aria-pressed="false" data-area="5" data-desc="Responde costos, fechas y requisitos, y da seguimiento a quien preguntó y no se inscribió.">Agente para alumnos y padres</button></li>
+              </ul>
+              <p class="rub__desc">Una página por curso con anuncios que llevan a inscribirse. Ves qué curso se llena y cuál necesita empuje.</p>
+              <a class="btn btn--flame btn--lg" href="rubros/institutos.html">Recorrer tu instituto <svg class="ico arrow" aria-hidden="true"><use href="#i-out"/></svg></a>
+            </article>
+            <article class="rub__panel" role="tabpanel" id="rub-panel-6" aria-labelledby="rub-tab-6" hidden>
+              <h3>Lo que construimos para un estudio profesional</h3>
+              <ul class="rub__mods">
+                <li><button class="rub__mod" type="button" aria-pressed="false" data-area="3" data-desc="Tu cliente entra con su cuenta, ve el avance de su caso y sube los documentos que faltan.">Página web con portal de clientes</button></li>
+                <li><button class="rub__mod" type="button" aria-pressed="false" data-area="0" data-desc="Cada consulta entra con su tema y su urgencia, y nadie la pierde en un chat personal.">CRM de clientes y consultas</button></li>
+                <li><button class="rub__mod" type="button" aria-pressed="false" data-area="1" data-desc="Eliges el servicio, se completa tu plantilla y el cliente la acepta en línea. Sabes cuándo la abrió.">Propuestas listas en minutos</button></li>
+                <li><button class="rub__mod" type="button" aria-pressed="false" data-area="2" data-desc="Documentos, plazos y notas de cada caso en un lugar, con buscador y permisos por persona.">Expedientes ordenados</button></li>
+                <li><button class="rub__mod" type="button" aria-pressed="false" data-area="4" data-desc="Reuniones reservadas en línea y avisos antes de cada vencimiento, para ti y para tu equipo.">Agenda con plazos</button></li>
+                <li><button class="rub__mod" type="button" aria-pressed="false" data-area="5" data-desc="Cuánto tiempo toma cada caso y cuánto deja. Los cobros pendientes no dependen de tu memoria.">Horas, cobros y rentabilidad</button></li>
+              </ul>
+              <p class="rub__desc">Tu cliente entra con su cuenta, ve el avance de su caso y sube los documentos que faltan.</p>
+              <a class="btn btn--flame btn--lg" href="rubros/servicios.html">Recorrer tu estudio <svg class="ico arrow" aria-hidden="true"><use href="#i-out"/></svg></a>
+            </article>
+          </div>
+          <div class="mundo"><img class="mundo__foto" src="assets/mundo/clinicas.webp" alt="" width="1200" height="900" loading="lazy" /></div>
+        </div>
+        <p class="rub__other">¿Tu negocio no está aquí? <a data-wa="Hola Lumen Labs, mi negocio no aparece en la página. Les cuento qué hacemos:" href="#contacto">Cuéntanos qué haces</a>.</p>
       </div>
     </section>
+    <!-- rubros:fin -->
 
     <!-- ================= 4. SERVICIOS — bento (claro) ================= -->
     <section class="section theme-light" id="servicios">
@@ -512,34 +518,32 @@
       </div>
     </section>
 
-    <!-- ================= 5. ECOSISTEMA — diagrama orbital (minimal) ================= -->
-    <section class="section eco" id="ecosistema">
-      <div class="container eco__grid">
-        <div data-reveal>
-          <div class="orbit">
-            <svg class="orbit__lines" viewBox="0 0 600 600" aria-hidden="true">
-              <circle class="ring" cx="300" cy="300" r="225" />
-              <g id="spokes"></g>
-              <circle class="flow" r="5" cx="300" cy="300" />
-            </svg>
-            <div class="orbit__core">
-              <img src="assets/isotipo.png" alt="" width="112" height="256" />
-              <span>Lumen Labs</span>
-            </div>
-            <div class="orbit__nodes"></div>
-          </div>
+    <!-- ================= 5. DE LA SERVILLETA A LA PANTALLA (comparador) ================= -->
+    <section class="section idea" id="de-la-idea">
+      <div class="container">
+        <div class="split-head">
+          <h2 class="h2">De la servilleta <span class="dim">a tu pantalla.</span></h2>
+          <p class="lead">No necesitas un documento técnico. Nos cuentas cómo trabajas, aunque sea con un dibujo, y lo convertimos en un sistema que tu equipo usa.</p>
         </div>
-
-        <div>
-          <h2 class="h2">Un solo equipo, <span class="dim">todo conectado.</span></h2>
-          <p class="lead">Cuando todo lo hace el mismo equipo, los datos pasan de una pieza a otra sin que nadie los copie.</p>
-          <div class="eco__panel">
-            <div class="swap">
-              <h3></h3>
-              <p></p>
-            </div>
+        <div class="cmp" data-cmp>
+          <div class="app app--boceto" aria-hidden="true">
+              <div class="app__top"><b>Pedidos de hoy</b><i>Nuevo pedido</i></div>
+              <div class="app__kpis"><p>Por preparar<b>8</b></p><p>En camino<b>3</b></p><p>Entregados<b>21</b></p></div>
+              <ul class="app__list"><li><b>Mesa 4</b><span>2 platos, 1 jugo</span><em>Cocina</em></li><li><b>Carla M.</b><span>Entrega a domicilio</span><em>En camino</em></li><li><b>Mesa 9</b><span>4 platos</span><em>Listo</em></li></ul>
+              <div class="app__bars"><span>Ventas de la semana</span><div><i style="--h:42%"></i><i style="--h:58%"></i><i style="--h:50%"></i><i style="--h:72%"></i><i style="--h:88%"></i><i style="--h:100%"></i><i style="--h:64%"></i></div></div>
+              <span class="cmp__nota cmp__nota--a">que avise cuando esté listo!!</span>
+              <span class="cmp__nota cmp__nota--b">esto hoy lo anoto en un cuaderno</span>
           </div>
+          <div class="app app--real" aria-hidden="true">
+              <div class="app__top"><b>Pedidos de hoy</b><i>Nuevo pedido</i></div>
+              <div class="app__kpis"><p>Por preparar<b>8</b></p><p>En camino<b>3</b></p><p>Entregados<b>21</b></p></div>
+              <ul class="app__list"><li><b>Mesa 4</b><span>2 platos, 1 jugo</span><em>Cocina</em></li><li><b>Carla M.</b><span>Entrega a domicilio</span><em>En camino</em></li><li><b>Mesa 9</b><span>4 platos</span><em>Listo</em></li></ul>
+              <div class="app__bars"><span>Ventas de la semana</span><div><i style="--h:42%"></i><i style="--h:58%"></i><i style="--h:50%"></i><i style="--h:72%"></i><i style="--h:88%"></i><i style="--h:100%"></i><i style="--h:64%"></i></div></div>
+          </div>
+          <span class="cmp__linea" aria-hidden="true"><span><svg class="ico"><use href="#i-lados"/></svg></span></span>
+          <input class="cmp__range" type="range" min="4" max="96" value="50" aria-label="Comparar el dibujo con el sistema terminado" />
         </div>
+        <p class="cmp__pie">Arrastra para comparar. Pantalla y datos de ejemplo.</p>
       </div>
     </section>
 
@@ -692,6 +696,7 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+  <script src="mundo.js"></script>
   <script src="main.js"></script>
 </body>
 </html>

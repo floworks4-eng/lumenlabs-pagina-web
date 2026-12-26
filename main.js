@@ -312,6 +312,7 @@ function initStory() {
     if (step === current) return;
     current = step;
     steps.forEach((s, i) => s.classList.toggle("is-active", i === step - 1));
+    steps[0].parentElement.style.setProperty("--paso", step);
     msgs.forEach((m) => {
       const on = +m.dataset.msg <= step;
       // Los ocultos no ocupan lugar: el chat queda "pegado" abajo como en WhatsApp
@@ -322,7 +323,7 @@ function initStory() {
     if (typing) typing.style.display = step === 1 ? "" : "none";
   };
 
-  if (!ANIMATE) { show(4); steps.forEach((s) => s.classList.add("is-active")); return; }
+  if (!ANIMATE) { document.documentElement.classList.add("reduced"); show(4); steps.forEach((s) => s.classList.add("is-active")); return; }
   show(1);
 
   const mm = gsap.matchMedia();
@@ -334,96 +335,13 @@ function initStory() {
     });
   });
   mm.add("(max-width: 900px)", () => {
+    // En móvil el celular y el paso activo quedan fijos juntos (position: sticky en el CSS)
     ScrollTrigger.create({
-      trigger: ".phone-wrap", start: "top 75%", end: "bottom 35%",
-      onUpdate: (st) => show(Math.min(4, 1 + Math.floor(st.progress * 4))),
+      trigger: $(".h2", section), start: "bottom top",
+      endTrigger: $(".story__inner", section), end: "bottom bottom",
+      onUpdate: (st) => show(Math.min(4, 1 + Math.floor(st.progress * 4.2))),
     });
   });
-}
-
-/* ==========================================================================
-   5. ECOSISTEMA — diagrama orbital
-   ========================================================================== */
-const ICONS = {
-  cons: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5 5-2Z"/></svg>',
-  soft: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 8L4.5 12l4 4M15.5 8l4 4-4 4M13.5 5.5l-3 13"/></svg>',
-  auto: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="6.5" r="2"/><circle cx="18.5" cy="17.5" r="2"/><path d="M7.5 6.5h5a3 3 0 0 1 3 3v5a3 3 0 0 0 3 3"/></svg>',
-  ia: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9L12 3.5Z"/><path d="M18.5 16v4M16.5 18h4"/></svg>',
-  crm: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6"/><path d="M5 11.5v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6"/></svg>',
-  web: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3 8.5h18"/></svg>',
-  ads: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4a1 1 0 0 0 1 1h2l6 4V5L7 9H5a1 1 0 0 0-1 1Z"/><path d="M16.5 9a4 4 0 0 1 0 6"/></svg>',
-};
-const SERVICES = [
-  { id: "soft", name: "Software a medida", short: "Software", desc: "Tu equipo trabaja en una sola pantalla. Ahí llegan los pedidos, las citas y los clientes." },
-  { id: "auto", name: "Automatización", short: "Automatización", desc: "Mueve los datos entre las demás piezas y avisa a quien corresponde." },
-  { id: "ia", name: "Agentes de IA", short: "Agentes de IA", desc: "Conversan con tus clientes y dejan cada consulta registrada en el CRM." },
-  { id: "crm", name: "CRM y datos", short: "CRM y datos", desc: "Guarda quién es cada cliente, qué pidió y qué sigue." },
-  { id: "web", name: "Sitios web y apps", short: "Web y apps", desc: "Reciben a tus visitantes y mandan cada formulario a tu sistema." },
-  { id: "ads", name: "Marketing digital", short: "Marketing", desc: "Trae consultas y muestra qué anuncio generó cada una." },
-];
-
-function initOrbit() {
-  const orbit = $(".orbit");
-  const svg = $(".orbit__lines", orbit);
-  const nodesWrap = $(".orbit__nodes", orbit);
-  const panel = $(".eco__panel");
-  const flow = $(".flow", svg);
-  const NS = "http://www.w3.org/2000/svg";
-  const C = 300, R = 225, CORE = 78;
-  const pos = SERVICES.map((_, i) => {
-    const a = (-90 + (360 / SERVICES.length) * i) * (Math.PI / 180);
-    return { x: C + R * Math.cos(a), y: C + R * Math.sin(a), a };
-  });
-  const spokes = pos.map((p) => {
-    const l = document.createElementNS(NS, "line");
-    const attrs = { x1: C + CORE * Math.cos(p.a), y1: C + CORE * Math.sin(p.a), x2: p.x, y2: p.y, class: "spoke" };
-    Object.entries(attrs).forEach(([k, v]) => l.setAttribute(k, v));
-    $("#spokes", svg).append(l);
-    return l;
-  });
-  const nodes = SERVICES.map((s, i) => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "node";
-    b.style.setProperty("--x", `${((pos[i].x / 600) * 100).toFixed(2)}%`);
-    b.style.setProperty("--y", `${((pos[i].y / 600) * 100).toFixed(2)}%`);
-    b.setAttribute("aria-label", s.name);
-    b.innerHTML = `${ICONS[s.id]}<span>${s.short}</span>`;
-    nodesWrap.append(b);
-    return b;
-  });
-
-  const title = $("h3", panel), desc = $("p", panel);
-  const render = (i) => { title.textContent = SERVICES[i].name; desc.textContent = SERVICES[i].desc; };
-  let active = -1, tween = null;
-  const setActive = (i) => {
-    if (i === active) return;
-    active = i;
-    nodes.forEach((n, k) => { n.classList.toggle("is-active", k === i); n.setAttribute("aria-pressed", String(k === i)); });
-    spokes.forEach((sp, k) => sp.classList.toggle("is-active", k === i));
-    if (!ANIMATE) return render(i);
-    // Un punto de luz viaja del centro a la capacidad elegida
-    const l = spokes[i];
-    tween?.kill();
-    tween = gsap.fromTo(flow,
-      { attr: { cx: l.getAttribute("x1"), cy: l.getAttribute("y1") }, opacity: 1 },
-      { attr: { cx: l.getAttribute("x2"), cy: l.getAttribute("y2") }, opacity: 0, duration: 1.1, ease: "none", repeat: -1, repeatDelay: 0.25 });
-    panel.classList.add("is-swapping");
-    setTimeout(() => { render(active); panel.classList.remove("is-swapping"); }, 180);
-  };
-  let inView = false, pausedUntil = 0;
-  const pause = (ms) => (pausedUntil = performance.now() + ms);
-  nodes.forEach((n, i) => {
-    ["mouseenter", "focus", "click"].forEach((ev) => n.addEventListener(ev, () => { pause(8000); setActive(i); }));
-  });
-  new IntersectionObserver(([e]) => (inView = e.isIntersecting), { threshold: 0.3 }).observe(orbit);
-  if (!REDUCED) setInterval(() => { if (inView && performance.now() > pausedUntil) setActive((active + 1) % SERVICES.length); }, 3800);
-  setActive(0);
-  render(0);
-
-  if (ANIMATE) {
-    gsap.from(nodes, { opacity: 0, duration: 0.6, stagger: 0.07, ease: "power2.out", scrollTrigger: { trigger: orbit, start: "top 75%" } });
-  }
 }
 
 /* ==========================================================================
@@ -501,15 +419,32 @@ function initDay() {
    ========================================================================== */
 function initRubros() {
   const root = $("[data-rub]");
-  const tabs = $$(".rub__tab", root), panels = $$(".rub__panel", root);
+  if (!root) return;
+  const tabs = $$(".rub__tab", root), panels = $$(".rub__panel", root), escena = $(".mundo", root), foto = $(".mundo__foto", root);
+  let mundo = null, actual = 0, paso = -1, visible = false, pausa = 0;
+
+  // Enciende un área; las anteriores del recorrido quedan encendidas
+  const encender = (k) => {
+    const mods = $$(".rub__mod", panels[actual]);
+    paso = k;
+    mods.forEach((m, i) => { m.classList.toggle("is-on", i === k); m.classList.toggle("is-lit", i <= k); m.setAttribute("aria-pressed", String(i === k)); });
+    $(".rub__desc", panels[actual]).textContent = mods[k].dataset.desc;
+    if (!mundo) return;
+    mundo.enfocar(+mods[k].dataset.area, { acercar: false });
+    mundo.luces(mods.slice(0, k + 1).map((m) => +m.dataset.area));
+  };
   const show = (n) => {
+    actual = n;
     tabs.forEach((t, i) => { t.classList.toggle("is-on", i === n); t.setAttribute("aria-selected", i === n); t.tabIndex = i === n ? 0 : -1; });
-    panels.forEach((p, i) => p.classList.toggle("is-on", i === n));
+    panels.forEach((p, i) => (p.hidden = i !== n));
     const list = tabs[n].parentElement, t = tabs[n];
     if (list.scrollWidth > list.clientWidth) list.scrollTo({ left: t.offsetLeft - (list.clientWidth - t.offsetWidth) / 2, behavior: REDUCED ? "auto" : "smooth" });
+    foto.src = `assets/mundo/${tabs[n].dataset.negocio}.webp`;
+    mundo?.cambiar(tabs[n].dataset.negocio);
+    encender(0);
   };
   tabs.forEach((t, i) => {
-    t.addEventListener("click", () => show(i));
+    t.addEventListener("click", () => { pausa = 0; show(i); });
     t.addEventListener("keydown", (e) => {
       const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
       if (!d) return;
@@ -519,12 +454,43 @@ function initRubros() {
       tabs[n].focus({ preventScroll: true });
     });
   });
-  if (!REDUCED) $("#rubros").classList.add("is-anim");
+  panels.forEach((p) => $$(".rub__mod", p).forEach((m, i) => m.addEventListener("click", () => { pausa = performance.now() + 12000; encender(i); })));
+  encender(0);
+
+  // La librería 3D se descarga recién cuando la sección está cerca
+  const cerca = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting || !window.Mundo) return;
+    cerca.disconnect();
+    Mundo.montar(escena, { negocio: tabs[actual].dataset.negocio }).then((m) => {
+      mundo = m;
+      m.cambiar(tabs[actual].dataset.negocio);
+      encender(Math.max(0, paso));
+    }).catch(() => {});
+  }, { rootMargin: "900px" });
+  cerca.observe(escena);
+  new IntersectionObserver(([e]) => (visible = e.isIntersecting), { threshold: 0.35 }).observe(escena);
+  if (!REDUCED) setInterval(() => {
+    if (!visible || document.hidden || performance.now() < pausa) return;
+    encender((paso + 1) % $$(".rub__mod", panels[actual]).length);
+  }, 2800);
 }
 
 /* ==========================================================================
-   Punto de partida: lo que marca el visitante se vuelve un mensaje
+   De la servilleta a la pantalla: comparador que se arrastra
    ========================================================================== */
+function initCmp() {
+  const root = $("[data-cmp]");
+  const range = $("input", root);
+  const set = (v) => root.style.setProperty("--p", `${v}%`);
+  range.addEventListener("input", () => { tween?.kill(); set(range.value); });
+  let tween = null;
+  set(range.value);
+  if (!ANIMATE) return;
+  const st = { v: 94 };
+  range.value = st.v; set(st.v);
+  tween = gsap.to(st, { v: 42, duration: 1.9, ease: "power3.inOut", scrollTrigger: { trigger: root, start: "top 62%", once: true }, onUpdate: () => { range.value = st.v; set(st.v.toFixed(2)); } });
+}
+
 function initStart() {
   const root = $("[data-start]");
   const picks = $$("input", root), list = $("ul", root), empty = $(".start__empty", root), send = $("[data-start-send]", root);
@@ -591,7 +557,7 @@ initWords();
 initReveals();
 initTimeline();
 initStory();
-initOrbit();
+initCmp();
 initDay();
 initRubros();
 initStart();
