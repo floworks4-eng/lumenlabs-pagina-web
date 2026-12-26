@@ -420,8 +420,8 @@ function initDay() {
 function initRubros() {
   const root = $("[data-rub]");
   if (!root) return;
-  const tabs = $$(".rub__tab", root), panels = $$(".rub__panel", root), escena = $(".mundo", root), foto = $(".mundo__foto", root);
-  let mundo = null, actual = 0, paso = -1, visible = false, pausa = 0;
+  const tabs = $$(".rub__tab", root), panels = $$(".rub__panel", root), escena = $(".fachada", root), foto = $("img", escena), nodos = $$(".nodo", escena), hilos = $$("g", escena);
+  let actual = 0, paso = -1, visible = false, pausa = 0;
 
   // Enciende un área; las anteriores del recorrido quedan encendidas
   const encender = (k) => {
@@ -429,9 +429,9 @@ function initRubros() {
     paso = k;
     mods.forEach((m, i) => { m.classList.toggle("is-on", i === k); m.classList.toggle("is-lit", i <= k); m.setAttribute("aria-pressed", String(i === k)); });
     $(".rub__desc", panels[actual]).textContent = mods[k].dataset.desc;
-    if (!mundo) return;
-    mundo.enfocar(+mods[k].dataset.area, { acercar: false });
-    mundo.luces(mods.slice(0, k + 1).map((m) => +m.dataset.area));
+    escena.style.setProperty("--luz", (k + 1) / mods.length);
+    [nodos, hilos].forEach((l) => l.forEach((n, i) => { n.classList.toggle("is-on", i <= k); n.classList.toggle("is-now", i === k); }));
+    nodos.forEach((n, i) => $("use", n).setAttribute("href", `#${mods[i].dataset.ico}`));
   };
   const show = (n) => {
     actual = n;
@@ -439,8 +439,14 @@ function initRubros() {
     panels.forEach((p, i) => (p.hidden = i !== n));
     const list = tabs[n].parentElement, t = tabs[n];
     if (list.scrollWidth > list.clientWidth) list.scrollTo({ left: t.offsetLeft - (list.clientWidth - t.offsetWidth) / 2, behavior: REDUCED ? "auto" : "smooth" });
-    foto.src = `assets/mundo/${tabs[n].dataset.negocio}.webp`;
-    mundo?.cambiar(tabs[n].dataset.negocio);
+    // Se carga antes de cambiarla, para que no parpadee
+    const nueva = new Image();
+    nueva.src = `assets/fachadas/${tabs[n].dataset.negocio}.webp`;
+    nueva.decode().catch(() => {}).then(() => {
+      if (actual !== n) return;
+      foto.src = nueva.src;
+      if (!REDUCED) foto.animate([{ opacity: 0, transform: "translateY(18px) scale(0.95)" }, { opacity: 1, transform: "none" }], { duration: 480, easing: "cubic-bezier(0.23, 1, 0.32, 1)" });
+    });
     encender(0);
   };
   tabs.forEach((t, i) => {
@@ -457,38 +463,11 @@ function initRubros() {
   panels.forEach((p) => $$(".rub__mod", p).forEach((m, i) => m.addEventListener("click", () => { pausa = performance.now() + 12000; encender(i); })));
   encender(0);
 
-  // La librería 3D se descarga recién cuando la sección está cerca
-  const cerca = new IntersectionObserver(([e]) => {
-    if (!e.isIntersecting || !window.Mundo) return;
-    cerca.disconnect();
-    Mundo.montar(escena, { negocio: tabs[actual].dataset.negocio }).then((m) => {
-      mundo = m;
-      m.cambiar(tabs[actual].dataset.negocio);
-      encender(Math.max(0, paso));
-    }).catch(() => {});
-  }, { rootMargin: "900px" });
-  cerca.observe(escena);
   new IntersectionObserver(([e]) => (visible = e.isIntersecting), { threshold: 0.35 }).observe(escena);
   if (!REDUCED) setInterval(() => {
     if (!visible || document.hidden || performance.now() < pausa) return;
     encender((paso + 1) % $$(".rub__mod", panels[actual]).length);
   }, 2800);
-}
-
-/* ==========================================================================
-   De la servilleta a la pantalla: comparador que se arrastra
-   ========================================================================== */
-function initCmp() {
-  const root = $("[data-cmp]");
-  const range = $("input", root);
-  const set = (v) => root.style.setProperty("--p", `${v}%`);
-  range.addEventListener("input", () => { tween?.kill(); set(range.value); });
-  let tween = null;
-  set(range.value);
-  if (!ANIMATE) return;
-  const st = { v: 94 };
-  range.value = st.v; set(st.v);
-  tween = gsap.to(st, { v: 42, duration: 1.9, ease: "power3.inOut", scrollTrigger: { trigger: root, start: "top 62%", once: true }, onUpdate: () => { range.value = st.v; set(st.v.toFixed(2)); } });
 }
 
 function initStart() {
@@ -557,7 +536,6 @@ initWords();
 initReveals();
 initTimeline();
 initStory();
-initCmp();
 initDay();
 initRubros();
 initStart();

@@ -23,8 +23,16 @@
   <svg width="0" height="0" class="sprite" aria-hidden="true">
     <symbol id="i-out" viewBox="0 0 16 16"><path d="M4.500 11.500l7-7M5.500 4.500h6v6"/></symbol>
     <symbol id="i-check" viewBox="0 0 16 16"><path d="M3.500 8.500l3 3 6-7"/></symbol>
-    <symbol id="i-lados" viewBox="0 0 16 16"><path d="M5.500 4.500L2 8l3.500 3.500M10.500 4.500L14 8l-3.500 3.500"/></symbol>
     <symbol id="i-down" viewBox="0 0 16 16"><path d="M8 3v10M4 9l4 4 4-4"/></symbol>
+    <symbol id="u-web" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3 9h18M6 6.8h.01M8.5 6.8h.01M7 13h5M7 16h3"/></symbol>
+    <symbol id="u-agenda" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/></symbol>
+    <symbol id="u-chat" viewBox="0 0 24 24"><path d="M20.5 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.4a8 8 0 1 1 15-4.1zM9 11.5h.01M12.5 11.5h.01M16 11.5h.01"/></symbol>
+    <symbol id="u-ficha" viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="16" rx="2.5"/><path d="M9 4.5V3h6v1.5M9 10h6M9 13.5h6M9 17h3"/></symbol>
+    <symbol id="u-cobro" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2.5v2.5M20 14v6M14 20h3"/></symbol>
+    <symbol id="u-tablero" viewBox="0 0 24 24"><path d="M4 4v14a2 2 0 0 0 2 2h14M8.5 16v-4M13 16V7M17.5 16v-6"/></symbol>
+    <symbol id="u-kanban" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M7.5 8v8M12 8v4M16.5 8v6"/></symbol>
+    <symbol id="u-stock" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></symbol>
+    <symbol id="u-mapa" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
   </svg>
   <div class="grain" aria-hidden="true"></div>
 
@@ -42,8 +50,12 @@
   </header>
 
   <main id="main">
-    <section class="viaje" data-negocio="institutos" aria-label="Lo que podemos construir para un instituto">
-      <div class="viaje__escena mundo"><img class="mundo__foto" src="../assets/mundo/institutos.webp" alt="" width="1200" height="900" /></div>
+    <section class="viaje en-intro" data-negocio="institutos" aria-label="Lo que podemos construir para un instituto">
+      <div class="viaje__escena"><div class="fachada" aria-hidden="true">
+            <svg class="fachada__hilos" viewBox="0 0 120 90"><g><path pathLength="1" d="M18 17Q38 17 60 50"/><path class="pulso" pathLength="1" d="M18 17Q38 17 60 50"/></g><g><path pathLength="1" d="M102 17Q82 17 60 50"/><path class="pulso" pathLength="1" d="M102 17Q82 17 60 50"/></g><g><path pathLength="1" d="M7 45Q38 45 60 50"/><path class="pulso" pathLength="1" d="M7 45Q38 45 60 50"/></g><g><path pathLength="1" d="M113 45Q82 45 60 50"/><path class="pulso" pathLength="1" d="M113 45Q82 45 60 50"/></g><g><path pathLength="1" d="M15 74Q38 74 60 50"/><path class="pulso" pathLength="1" d="M15 74Q38 74 60 50"/></g><g><path pathLength="1" d="M105 74Q82 74 60 50"/><path class="pulso" pathLength="1" d="M105 74Q82 74 60 50"/></g></svg>
+            <img src="../assets/fachadas/institutos.webp" alt="" width="1200" height="900" />
+            <span class="nodo" style="left:15.0%;top:18.9%"><svg class="ico" aria-hidden="true"><use href="#u-tablero"/></svg></span><span class="nodo" style="left:85.0%;top:18.9%"><svg class="ico" aria-hidden="true"><use href="#u-web"/></svg></span><span class="nodo" style="left:5.8%;top:50.0%"><svg class="ico" aria-hidden="true"><use href="#u-ficha"/></svg></span><span class="nodo" style="left:94.2%;top:50.0%"><svg class="ico" aria-hidden="true"><use href="#u-agenda"/></svg></span><span class="nodo" style="left:12.5%;top:82.2%"><svg class="ico" aria-hidden="true"><use href="#u-cobro"/></svg></span><span class="nodo" style="left:87.5%;top:82.2%"><svg class="ico" aria-hidden="true"><use href="#u-chat"/></svg></span>
+          </div></div>
       <div class="viaje__pasos">
         <div class="paso paso--intro"><div class="container"><div class="paso__caja">
           <h1>Tu instituto, <span class="serif-accent">con todo encendido.</span></h1>
@@ -52,32 +64,32 @@
             <a class="btn btn--flame btn--lg" href="#paso-1">Encender las luces <svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></a>
           </div>
         </div></div></div>
-        <article class="paso" id="paso-1" data-area="3"><div class="container"><div class="paso__caja paso__carta">
+        <article class="paso" id="paso-1"><div class="container"><div class="paso__caja paso__carta">
           <h2>Campañas de inscripción</h2>
           <p>Una página por curso con anuncios que llevan a inscribirse. Ves qué curso se llena y cuál necesita empuje.</p>
           <div class="ui" aria-hidden="true"><div class="ui__barra">Inscripciones de abril</div><div class="ui__cuerpo"><div class="ui-num"><p><b>86</b>consultas</p><p><b>34</b>inscritos</p><p><b>4</b>cursos</p></div><div class="ui-barras"><i style="--h:28%"></i><i style="--h:40%"></i><i style="--h:52%"></i><i style="--h:48%"></i><i style="--h:70%"></i><i style="--h:94%"></i></div></div></div>
         </div></div></article>
-        <article class="paso" id="paso-2" data-area="0"><div class="container"><div class="paso__caja paso__carta">
+        <article class="paso" id="paso-2"><div class="container"><div class="paso__caja paso__carta">
           <h2>Inscripción en línea</h2>
           <p>El alumno elige curso y horario, sube sus documentos y paga la matrícula desde el celular.</p>
           <div class="ui" aria-hidden="true"><div class="ui__barra"><span>tuinstituto.com</span></div><div class="ui-web"><div><strong>Inglés, nivel inicial</strong><em>Inscribirme</em></div><ul><li>Mañana<b>6 cupos</b></li><li>Tarde<b>Lleno</b></li><li>Noche<b>2 cupos</b></li></ul></div></div>
         </div></div></article>
-        <article class="paso" id="paso-3" data-area="1"><div class="container"><div class="paso__caja paso__carta">
+        <article class="paso" id="paso-3"><div class="container"><div class="paso__caja paso__carta">
           <h2>Aula virtual propia</h2>
           <p>Clases, materiales, tareas y notas con tu marca. El alumno sabe siempre qué le toca.</p>
           <div class="ui" aria-hidden="true"><div class="ui__barra">Mis clases<span>Inglés inicial</span></div><div class="ui__cuerpo"><ul class="ui-filas"><li><span>Unidad 3: presente simple</span><span class="chip chip--ok">Completa</span></li><li><span>Tarea 3</span><span class="chip chip--hot">Entregar hoy</span></li><li><span>Unidad 4</span><span class="chip">Desde el lunes</span></li></ul></div></div>
         </div></div></article>
-        <article class="paso" id="paso-4" data-area="2"><div class="container"><div class="paso__caja paso__carta">
+        <article class="paso" id="paso-4"><div class="container"><div class="paso__caja paso__carta">
           <h2>Horarios, aulas y docentes</h2>
           <p>Grupos sin choques de aula ni de profesor, y la asistencia tomada desde el celular.</p>
           <div class="ui" aria-hidden="true"><div class="ui__barra">Lunes<span>3 aulas</span></div><div class="ui__cuerpo ui-agenda"><b></b><b>Aula 1</b><b>Aula 2</b><b>Aula 3</b><time>08:00</time><i class="on">Inglés A1</i><i class="on">Contabilidad</i><i class="">Libre</i><time>10:00</time><i class="new">Grupo nuevo</i><i class="on">Inglés B1</i><i class="no"></i><time>19:00</time><i class="on">Diseño</i><i class="">Libre</i><i class="on">Inglés A2</i></div></div>
         </div></div></article>
-        <article class="paso" id="paso-5" data-area="4"><div class="container"><div class="paso__caja paso__carta">
+        <article class="paso" id="paso-5"><div class="container"><div class="paso__caja paso__carta">
           <h2>Cuotas y mensualidades</h2>
           <p>Cada alumno con su plan de pagos. El recordatorio llega antes del vencimiento, con el QR para pagar.</p>
           <div class="ui" aria-hidden="true"><div class="ui__barra">Cuota de abril</div><div class="ui__cuerpo ui-qr"><svg viewBox="0 0 21 21" fill="#1a1a1a"><path d="M0 0h7v7h-7zM1 1v5h5v-5zM2 2h3v3h-3z" fill-rule="evenodd"/><path d="M14 0h7v7h-7zM15 1v5h5v-5zM16 2h3v3h-3z" fill-rule="evenodd"/><path d="M0 14h7v7h-7zM1 15v5h5v-5zM2 16h3v3h-3z" fill-rule="evenodd"/><path d="M8 0h1v1h-1zM10 0h1v1h-1zM8 2h1v1h-1zM10 2h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM11 4h1v1h-1zM12 4h1v1h-1zM8 5h1v1h-1zM10 5h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM1 8h1v1h-1zM2 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM1 9h1v1h-1zM2 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM11 9h1v1h-1zM12 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM0 10h1v1h-1zM3 10h1v1h-1zM5 10h1v1h-1zM8 10h1v1h-1zM10 10h1v1h-1zM13 10h1v1h-1zM15 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM0 12h1v1h-1zM3 12h1v1h-1zM5 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM13 12h1v1h-1zM15 12h1v1h-1zM18 12h1v1h-1zM20 12h1v1h-1zM11 13h1v1h-1zM12 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM8 15h1v1h-1zM10 15h1v1h-1zM13 15h1v1h-1zM15 15h1v1h-1zM18 15h1v1h-1zM20 15h1v1h-1zM8 17h1v1h-1zM10 17h1v1h-1zM13 17h1v1h-1zM15 17h1v1h-1zM18 17h1v1h-1zM20 17h1v1h-1zM11 18h1v1h-1zM12 18h1v1h-1zM16 18h1v1h-1zM17 18h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM16 19h1v1h-1zM17 19h1v1h-1zM8 20h1v1h-1zM10 20h1v1h-1zM13 20h1v1h-1zM15 20h1v1h-1zM18 20h1v1h-1zM20 20h1v1h-1z"/></svg><ul class="ui-filas"><li><span>Inglés inicial</span><span>Bs 350</span></li><li><span>Material</span><span>Bs 60</span></li><li><b>Total</b><b>Bs 410</b></li></ul></div></div>
         </div></div></article>
-        <article class="paso" id="paso-6" data-area="5"><div class="container"><div class="paso__caja paso__carta">
+        <article class="paso" id="paso-6"><div class="container"><div class="paso__caja paso__carta">
           <h2>Agente para alumnos y padres</h2>
           <p>Responde costos, fechas y requisitos, y da seguimiento a quien preguntó y no se inscribió.</p>
           <div class="ui" aria-hidden="true"><div class="ui-chat"><p class="yo">¿Cuándo empieza inglés en la noche?</p><p class="">El lunes 6, de 19:00 a 20:30. Quedan 2 cupos. ¿Te reservo uno?</p><p class="yo">Sí, por favor</p><div><b>Cupo reservado</b><span class="chip chip--ok">Inglés noche</span></div></div></div>
@@ -86,10 +98,10 @@
           <h2>Arma tu sistema</h2>
           <p>Enciende solo lo que necesitas hoy. Lo demás se puede sumar después.</p>
           <ul class="arma">
-            <li><label><input type="checkbox" role="switch" value="3" checked /><span>Campañas de inscripción</span></label></li>
-            <li><label><input type="checkbox" role="switch" value="0" checked /><span>Inscripción en línea</span></label></li>
-            <li><label><input type="checkbox" role="switch" value="1" checked /><span>Aula virtual propia</span></label></li>
-            <li><label><input type="checkbox" role="switch" value="2" checked /><span>Horarios, aulas y docentes</span></label></li>
+            <li><label><input type="checkbox" role="switch" value="0" checked /><span>Campañas de inscripción</span></label></li>
+            <li><label><input type="checkbox" role="switch" value="1" checked /><span>Inscripción en línea</span></label></li>
+            <li><label><input type="checkbox" role="switch" value="2" checked /><span>Aula virtual propia</span></label></li>
+            <li><label><input type="checkbox" role="switch" value="3" checked /><span>Horarios, aulas y docentes</span></label></li>
             <li><label><input type="checkbox" role="switch" value="4" checked /><span>Cuotas y mensualidades</span></label></li>
             <li><label><input type="checkbox" role="switch" value="5" checked /><span>Agente para alumnos y padres</span></label></li>
           </ul>
@@ -124,12 +136,13 @@
       <div class="container">
         <h2 class="h2">Otros negocios <span class="dim">por recorrer.</span></h2>
         <ul>
-          <li><a href="clinicas.html"><img src="../assets/mundo/clinicas.webp" alt="" width="1200" height="900" loading="lazy" /><span>Clínicas y consultorios</span></a></li>
-          <li><a href="restaurantes.html"><img src="../assets/mundo/restaurantes.webp" alt="" width="1200" height="900" loading="lazy" /><span>Restaurantes y cafés</span></a></li>
-          <li><a href="tiendas.html"><img src="../assets/mundo/tiendas.webp" alt="" width="1200" height="900" loading="lazy" /><span>Tiendas y comercios</span></a></li>
-          <li><a href="distribuidoras.html"><img src="../assets/mundo/distribuidoras.webp" alt="" width="1200" height="900" loading="lazy" /><span>Distribuidoras y mayoristas</span></a></li>
-          <li><a href="inmobiliarias.html"><img src="../assets/mundo/inmobiliarias.webp" alt="" width="1200" height="900" loading="lazy" /><span>Inmobiliarias y constructoras</span></a></li>
-          <li><a href="servicios.html"><img src="../assets/mundo/servicios.webp" alt="" width="1200" height="900" loading="lazy" /><span>Estudios y servicios profesionales</span></a></li>
+          <li><a href="clinicas.html"><img src="../assets/fachadas/clinicas.webp" alt="" width="1200" height="900" loading="lazy" /><span>Clínicas y consultorios</span></a></li>
+          <li><a href="veterinarias.html"><img src="../assets/fachadas/veterinarias.webp" alt="" width="1200" height="900" loading="lazy" /><span>Veterinarias y pet shops</span></a></li>
+          <li><a href="restaurantes.html"><img src="../assets/fachadas/restaurantes.webp" alt="" width="1200" height="900" loading="lazy" /><span>Restaurantes y cafés</span></a></li>
+          <li><a href="tiendas.html"><img src="../assets/fachadas/tiendas.webp" alt="" width="1200" height="900" loading="lazy" /><span>Tiendas y comercios</span></a></li>
+          <li><a href="distribuidoras.html"><img src="../assets/fachadas/distribuidoras.webp" alt="" width="1200" height="900" loading="lazy" /><span>Distribuidoras y mayoristas</span></a></li>
+          <li><a href="inmobiliarias.html"><img src="../assets/fachadas/inmobiliarias.webp" alt="" width="1200" height="900" loading="lazy" /><span>Inmobiliarias y constructoras</span></a></li>
+          <li><a href="servicios.html"><img src="../assets/fachadas/servicios.webp" alt="" width="1200" height="900" loading="lazy" /><span>Estudios y servicios profesionales</span></a></li>
         </ul>
       </div>
     </section>
@@ -167,7 +180,6 @@
     </div>
   </footer>
 
-  <script src="../mundo.js"></script>
   <script src="../rubro.js"></script>
 </body>
 </html>

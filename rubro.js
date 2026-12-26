@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Página de cada rubro: el scroll lleva la llama de un área a otra
+   Página de cada rubro: al bajar, cada pieza se conecta con el negocio
    ========================================================================== */
 (() => {
   const WHATSAPP = "59177229145";
@@ -17,23 +17,24 @@
   }));
 
   const viaje = $(".viaje"), pasos = $$(".paso", viaje), arma = $("[data-arma]"), pedir = $("[data-pedir]");
-  const areas = pasos.map((p) => (p.dataset.area ? +p.dataset.area : -1));
+  const escena = $(".fachada", viaje), nodos = $$(".nodo", escena), hilos = $$("g", escena), foto = $("img", escena);
   const llaves = $$("input", arma);
-  let mundo = null, actual = -1;
+  let actual = -1;
 
-  // Dónde se ve la escena: a la derecha del texto en pantallas anchas, arriba en el celular
-  const vista = () => {
-    const p = pasos[Math.max(0, actual)], intro = actual <= 0;
-    if (innerWidth > 900) return { cx: 0.69, cy: 0.53, w: intro || p === arma ? 0.6 : 0.5, h: 0.84 };
-    return intro ? { cx: 0.5, cy: 0.71, w: 1, h: 0.46 } : { cx: 0.5, cy: p === arma ? 0.23 : 0.26, w: 1, h: 0.36 };
+  // Cada pantalla de ejemplo entra por partes la primera vez que se ve
+  if (!QUIETO) {
+    viaje.classList.add("se-mueve");
+    $$(".ui", viaje).forEach((ui) => $$("p, li, i, time, .ui-qr svg, .ui-chat > div, .ui-web > div", ui).forEach((x, i) => x.style.setProperty("--i", i)));
+  }
+  // Enciende las piezas indicadas y conecta la actual con el negocio
+  const encender = (on, ahora) => {
+    escena.style.setProperty("--luz", 0.35 + (0.65 * on.length) / nodos.length);
+    [nodos, hilos].forEach((l) => l.forEach((n, i) => { n.classList.toggle("is-on", on.includes(i)); n.classList.toggle("is-now", i === ahora); }));
+    if (ahora >= 0 && !QUIETO) foto.animate([{ scale: 1 }, { scale: 1.025, offset: 0.4 }, { scale: 1 }], { duration: 600, delay: 350, easing: "ease-in-out" });
   };
-  const elegidas = () => llaves.filter((l) => l.checked).map((l) => +l.value);
   const aplicar = () => {
-    if (!mundo) return;
-    const p = pasos[actual];
-    if (p === arma) { mundo.enfocar(-1); mundo.luces(elegidas()); return; }
-    mundo.enfocar(areas[actual]);
-    mundo.luces(areas.slice(1, actual + 1));
+    if (pasos[actual] === arma) return encender(llaves.filter((l) => l.checked).map((l) => +l.value), -1);
+    encender(nodos.map((_, i) => i).filter((i) => i < actual), actual - 1);
   };
   const revisar = () => {
     let n = 0;
@@ -41,6 +42,7 @@
     if (n === actual) return;
     actual = n;
     viaje.classList.toggle("en-intro", n === 0);
+    pasos.slice(0, n + 1).forEach((p) => p.classList.add("is-vista"));
     aplicar();
   };
   const actualizarPedido = () => {
@@ -53,6 +55,4 @@
   revisar();
   addEventListener("scroll", revisar, { passive: true });
   addEventListener("resize", revisar);
-
-  window.Mundo?.montar($(".viaje__escena"), { negocio: viaje.dataset.negocio, vista }).then((m) => { mundo = m; aplicar(); }).catch(() => viaje.classList.add("sin-3d"));
 })();

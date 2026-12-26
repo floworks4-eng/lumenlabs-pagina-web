@@ -31,17 +31,25 @@ const UI = {
   tablero: (d) => `${barra(d)}<div class="ui__cuerpo"><div class="ui-num">${d.num.map(([a, b]) => `<p><b>${e(a)}</b>${e(b)}</p>`).join("")}</div><div class="ui-barras">${d.barras.map((h) => `<i style="--h:${h}%"></i>`).join("")}</div></div>`,
   kanban: (d) => `${barra(d)}<div class="ui__cuerpo ui-kan">${d.cols.map(([t, l]) => `<div><strong>${e(t)}</strong>${l.map((x) => { const [k, s] = marca(x); return `<p class="${k}">${e(s)}</p>`; }).join("")}</div>`).join("")}</div>`,
   stock: (d) => `${barra(d)}<ul class="ui__cuerpo ui-stock">${d.filas.map(([a, b, w]) => `<li${w < 25 ? ' class="bajo"' : ""}><p><span>${e(a)}</span><b>${e(b)}</b></p><u style="--w:${w}%"></u></li>`).join("")}</ul>`,
-  mapa: (d) => `${barra(d)}<div class="ui-mapa"><svg viewBox="0 0 400 128" fill="none"><path fill="#f0e8da" d="M0 0h400v128H0z"/><path stroke="#fff" stroke-width="11" d="M-5 34 410 66M-5 104 410 96M70-5 96 135M190-5 176 135M318-5 300 135"/><path stroke="#ee7308" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 9" d="M90 101 78 40 181 48 178 100 304 98 310 59"/><circle cx="90" cy="101" r="8" fill="#1a1a1a"/><circle cx="181" cy="48" r="8" fill="#4f8a57"/><circle cx="310" cy="59" r="10" fill="#ee7308" stroke="#fff" stroke-width="3"/></svg></div><div class="ui__cuerpo">${filas(d.filas)}</div>`,
+  mapa: (d) => `${barra(d)}<div class="ui-mapa"><svg viewBox="0 0 400 128" fill="none"><path fill="#f0e8da" d="M0 0h400v128H0z"/><path stroke="#fff" stroke-width="11" d="M-5 34 410 66M-5 104 410 96M70-5 96 135M190-5 176 135M318-5 300 135"/><path stroke="#ee7308" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 9" d="M90 101 78 40 181 48 178 100 304 98 310 59"/><circle cx="90" cy="101" r="8" fill="#1a1a1a"/><circle cx="181" cy="48" r="8" fill="#4f8a57"/><circle class="ruta" r="10" fill="#ee7308" stroke="#fff" stroke-width="3"/></svg></div><div class="ui__cuerpo">${filas(d.filas)}</div>`,
 };
 const pantalla = ([k, d]) => `<div class="ui" aria-hidden="true">${UI[k](d)}</div>`;
 
+/* ---------- Fachada con las seis piezas alrededor ---------- */
+const NODOS = [[18, 17], [102, 17], [7, 45], [113, 45], [15, 74], [105, 74]];
+const fachada = (r, base) => `<div class="fachada" aria-hidden="true">
+            <svg class="fachada__hilos" viewBox="0 0 120 90">${NODOS.map(([x, y]) => `<g><path pathLength="1" d="M${x} ${y}Q${x < 60 ? 38 : 82} ${y} 60 50"/><path class="pulso" pathLength="1" d="M${x} ${y}Q${x < 60 ? 38 : 82} ${y} 60 50"/></g>`).join("")}</svg>
+            <img src="${base}assets/fachadas/${r.id}.webp" alt="" width="1200" height="900" />
+            ${NODOS.map(([x, y], i) => `<span class="nodo" style="left:${(x / 1.2).toFixed(1)}%;top:${(y / 0.9).toFixed(1)}%">${ico(`u-${r.modulos[i].ui[0]}`)}</span>`).join("")}
+          </div>`;
+
 /* ---------- Bloque del index ---------- */
-const bloque = () => `    <!-- ================= TU NEGOCIO — maqueta 3D (se genera con herramientas/generar.mjs) ================= -->
+const bloque = () => `    <!-- ================= TU NEGOCIO — una fachada por rubro (se genera con herramientas/generar.mjs) ================= -->
     <section class="section rub" id="rubros">
       <div class="container" data-rub>
         <div class="split-head">
           <h2 class="h2">Elige tu negocio. <span class="dim">Mira qué construimos.</span></h2>
-          <p class="lead">Webs, sistemas a medida, campañas y agentes de IA. Cada área de la maqueta es una pieza de software que se puede encender.</p>
+          <p class="lead">Webs, sistemas a medida, campañas y agentes de IA. Cada pieza que sumas se conecta con las demás.</p>
         </div>
         <div class="rub__tabs" role="tablist" aria-label="Tipo de negocio">
 ${RUBROS.map((r, i) => `          <button class="rub__tab${i ? "" : " is-on"}" type="button" role="tab" id="rub-tab-${i}" data-negocio="${r.id}" aria-controls="rub-panel-${i}" aria-selected="${!i}"${i ? ' tabindex="-1"' : ""}>${e(r.tab)}</button>`).join("\n")}
@@ -51,13 +59,13 @@ ${RUBROS.map((r, i) => `          <button class="rub__tab${i ? "" : " is-on"}" t
 ${RUBROS.map((r, i) => `            <article class="rub__panel" role="tabpanel" id="rub-panel-${i}" aria-labelledby="rub-tab-${i}"${i ? " hidden" : ""}>
               <h3>Lo que construimos para ${e(r.una)}</h3>
               <ul class="rub__mods">
-${r.modulos.map((m) => `                <li><button class="rub__mod" type="button" aria-pressed="false" data-area="${m.area}" data-desc="${e(m.d)}">${e(m.t)}</button></li>`).join("\n")}
+${r.modulos.map((m) => `                <li><button class="rub__mod" type="button" aria-pressed="false" data-ico="u-${m.ui[0]}" data-desc="${e(m.d)}">${e(m.t)}</button></li>`).join("\n")}
               </ul>
               <p class="rub__desc">${e(r.modulos[0].d)}</p>
               <a class="btn btn--flame btn--lg" href="rubros/${r.id}.html">Recorrer ${e(r.tu)} ${ico("i-out", " arrow")}</a>
             </article>`).join("\n")}
           </div>
-          <div class="mundo"><img class="mundo__foto" src="assets/mundo/${RUBROS[0].id}.webp" alt="" width="1200" height="900" loading="lazy" /></div>
+          ${fachada(RUBROS[0], "")}
         </div>
         <p class="rub__other">¿Tu negocio no está aquí? <a data-wa="Hola Lumen Labs, mi negocio no aparece en la página. Les cuento qué hacemos:" href="#contacto">Cuéntanos qué haces</a>.</p>
       </div>
@@ -68,7 +76,7 @@ ${r.modulos.map((m) => `                <li><button class="rub__mod" type="butto
 const index = leer("index.html");
 const sprite = index.match(/<svg width="0"[\s\S]*?<\/svg>\n(?=\s*<div class="intro")/)[0].trim();
 const pie = index.match(/<footer[\s\S]*<\/footer>/)[0].replaceAll('href="#', 'href="../index.html#').replaceAll('src="assets', 'src="../assets');
-const fuentes = index.match(/<link href="https:\/\/fonts.googleapis[^>]*>/)[0].replace("family=Caveat:wght@500;700&", "");
+const fuentes = index.match(/<link href="https:\/\/fonts.googleapis[^>]*>/)[0];
 
 const pagina = (r) => {
   const Tu = r.tu[0].toUpperCase() + r.tu.slice(1);
@@ -112,8 +120,8 @@ const pagina = (r) => {
   </header>
 
   <main id="main">
-    <section class="viaje" data-negocio="${r.id}" aria-label="Lo que podemos construir para ${e(r.una)}">
-      <div class="viaje__escena mundo"><img class="mundo__foto" src="../assets/mundo/${r.id}.webp" alt="" width="1200" height="900" /></div>
+    <section class="viaje en-intro" data-negocio="${r.id}" aria-label="Lo que podemos construir para ${e(r.una)}">
+      <div class="viaje__escena">${fachada(r, "../")}</div>
       <div class="viaje__pasos">
         <div class="paso paso--intro"><div class="container"><div class="paso__caja">
           <h1>${e(Tu)}, <span class="serif-accent">con todo encendido.</span></h1>
@@ -122,7 +130,7 @@ const pagina = (r) => {
             <a class="btn btn--flame btn--lg" href="#paso-1">Encender las luces ${ico("i-down")}</a>
           </div>
         </div></div></div>
-${r.modulos.map((m, i) => `        <article class="paso" id="paso-${i + 1}" data-area="${m.area}"><div class="container"><div class="paso__caja paso__carta">
+${r.modulos.map((m, i) => `        <article class="paso" id="paso-${i + 1}"><div class="container"><div class="paso__caja paso__carta">
           <h2>${e(m.t)}</h2>
           <p>${e(m.d)}</p>
           ${pantalla(m.ui)}
@@ -131,7 +139,7 @@ ${r.modulos.map((m, i) => `        <article class="paso" id="paso-${i + 1}" data
           <h2>Arma tu sistema</h2>
           <p>Enciende solo lo que necesitas hoy. Lo demás se puede sumar después.</p>
           <ul class="arma">
-${r.modulos.map((m) => `            <li><label><input type="checkbox" role="switch" value="${m.area}" checked /><span>${e(m.t)}</span></label></li>`).join("\n")}
+${r.modulos.map((m, i) => `            <li><label><input type="checkbox" role="switch" value="${i}" checked /><span>${e(m.t)}</span></label></li>`).join("\n")}
           </ul>
           <a class="btn btn--flame btn--lg btn--block" data-pedir data-una="${e(r.una)}" href="../index.html#contacto">Pedir este sistema ${ico("i-out", " arrow")}</a>
           <p class="viaje__nota">Se abre WhatsApp con tu lista. Las pantallas del recorrido son ejemplos.</p>
@@ -160,7 +168,7 @@ ${r.suma.map((s) => `            <li>${e(s)}</li>`).join("\n")}
       <div class="container">
         <h2 class="h2">Otros negocios <span class="dim">por recorrer.</span></h2>
         <ul>
-${RUBROS.filter((o) => o !== r).map((o) => `          <li><a href="${o.id}.html"><img src="../assets/mundo/${o.id}.webp" alt="" width="1200" height="900" loading="lazy" /><span>${e(o.nombre)}</span></a></li>`).join("\n")}
+${RUBROS.filter((o) => o !== r).map((o) => `          <li><a href="${o.id}.html"><img src="../assets/fachadas/${o.id}.webp" alt="" width="1200" height="900" loading="lazy" /><span>${e(o.nombre)}</span></a></li>`).join("\n")}
         </ul>
       </div>
     </section>
@@ -176,7 +184,6 @@ ${RUBROS.filter((o) => o !== r).map((o) => `          <li><a href="${o.id}.html"
 
   ${pie}
 
-  <script src="../mundo.js"></script>
   <script src="../rubro.js"></script>
 </body>
 </html>
