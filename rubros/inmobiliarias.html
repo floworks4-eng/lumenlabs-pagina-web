@@ -4,19 +4,20 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Software para inmobiliarias y constructoras | Lumen Labs</title>
-  <meta name="description" content="Portal de propiedades, seguimiento de interesados, visitas y contratos en un mismo sistema." />
+  <meta name="description" content="Creamos el portal, el seguimiento y los contratos que tus asesores usan a diario." />
   <meta name="theme-color" content="#110c08" />
-  <meta property="og:title" content="Tu inmobiliaria, con todo encendido. | Lumen Labs" />
-  <meta property="og:description" content="Portal de propiedades, seguimiento de interesados, visitas y contratos en un mismo sistema." />
+  <meta property="og:title" content="Tu inmobiliaria sin interesados perdidos." />
+  <meta property="og:description" content="Creamos el portal, el seguimiento y los contratos que tus asesores usan a diario." />
   <meta property="og:url" content="https://lumenlabs.lat/rubros/inmobiliarias.html" />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://lumenlabs.lat/assets/hero-2.jpg" />
   <link rel="canonical" href="https://lumenlabs.lat/rubros/inmobiliarias.html" />
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400&family=Inter:wght@400;500;600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css" />
+  <link rel="preload" as="font" type="font/woff2" href="../assets/fuentes/outfit.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="../assets/fuentes/inter.woff2" crossorigin />
+  <script defer src="../rubro.js"></script>
+  <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*rubros/*"},"eagerness":"moderate"}]}</script>
 </head>
 <body>
   <a class="skip" href="#main">Saltar al contenido</a>
@@ -24,6 +25,8 @@
     <symbol id="i-out" viewBox="0 0 16 16"><path d="M4.500 11.500l7-7M5.500 4.500h6v6"/></symbol>
     <symbol id="i-check" viewBox="0 0 16 16"><path d="M3.500 8.500l3 3 6-7"/></symbol>
     <symbol id="i-down" viewBox="0 0 16 16"><path d="M8 3v10M4 9l4 4 4-4"/></symbol>
+    <symbol id="u-cuaderno" viewBox="0 0 24 24"><rect x="5.5" y="3.5" width="14" height="17" rx="2"/><path d="M3.5 7.5h4M3.5 12h4M3.5 16.5h4M11 8.5h5M11 12h5"/></symbol>
+    <symbol id="u-cuentas" viewBox="0 0 24 24"><rect x="4.5" y="3.5" width="15" height="17" rx="2.5"/><path d="M8 7.5h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h4"/></symbol>
     <symbol id="u-web" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3 9h18M6 6.8h.01M8.5 6.8h.01M7 13h5M7 16h3"/></symbol>
     <symbol id="u-agenda" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/></symbol>
     <symbol id="u-chat" viewBox="0 0 24 24"><path d="M20.5 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.4a8 8 0 1 1 15-4.1zM9 11.5h.01M12.5 11.5h.01M16 11.5h.01"/></symbol>
@@ -38,83 +41,142 @@
 
   <header class="nav glass">
     <a class="nav__brand" href="../index.html" aria-label="Lumen Labs, inicio">
-      <img src="../assets/isotipo.png" alt="" width="112" height="256" />
+      <img src="../assets/isotipo.webp" alt="" width="112" height="256" />
       <span>Lumen <b>Labs</b></span>
     </a>
     <nav class="nav__links" aria-label="Principal">
-      <a href="../index.html#rubros">Otros rubros</a>
-      <a href="../index.html#servicios">Servicios</a>
-      <a href="../index.html#faq">Preguntas</a>
+      <a href="#soluciones">Soluciones</a>
+      <a href="#beneficios">Beneficios</a>
+      <a href="#empezar">Cómo empezar</a>
+      <a href="#preguntas">Preguntas</a>
     </nav>
     <a class="btn btn--flame btn--sm" data-wa="Hola Lumen Labs, tengo una inmobiliaria y quiero ver qué podemos construir." href="../index.html#contacto">Hablemos <svg class="ico arrow" aria-hidden="true"><use href="#i-out"/></svg></a>
   </header>
 
   <main id="main">
-    <section class="viaje en-intro" data-negocio="inmobiliarias" aria-label="Lo que podemos construir para una inmobiliaria">
-      <div class="viaje__escena"><div class="fachada" aria-hidden="true">
-            <svg class="fachada__hilos" viewBox="0 0 120 90"><g><path pathLength="1" d="M18 17Q38 17 60 50"/><path class="pulso" pathLength="1" d="M18 17Q38 17 60 50"/></g><g><path pathLength="1" d="M102 17Q82 17 60 50"/><path class="pulso" pathLength="1" d="M102 17Q82 17 60 50"/></g><g><path pathLength="1" d="M7 45Q38 45 60 50"/><path class="pulso" pathLength="1" d="M7 45Q38 45 60 50"/></g><g><path pathLength="1" d="M113 45Q82 45 60 50"/><path class="pulso" pathLength="1" d="M113 45Q82 45 60 50"/></g><g><path pathLength="1" d="M15 74Q38 74 60 50"/><path class="pulso" pathLength="1" d="M15 74Q38 74 60 50"/></g><g><path pathLength="1" d="M105 74Q82 74 60 50"/><path class="pulso" pathLength="1" d="M105 74Q82 74 60 50"/></g></svg>
-            <img src="../assets/fachadas/inmobiliarias.webp" alt="" width="1200" height="900" />
-            <span class="nodo" style="left:15.0%;top:18.9%"><svg class="ico" aria-hidden="true"><use href="#u-web"/></svg></span><span class="nodo" style="left:85.0%;top:18.9%"><svg class="ico" aria-hidden="true"><use href="#u-tablero"/></svg></span><span class="nodo" style="left:5.8%;top:50.0%"><svg class="ico" aria-hidden="true"><use href="#u-kanban"/></svg></span><span class="nodo" style="left:94.2%;top:50.0%"><svg class="ico" aria-hidden="true"><use href="#u-chat"/></svg></span><span class="nodo" style="left:12.5%;top:82.2%"><svg class="ico" aria-hidden="true"><use href="#u-ficha"/></svg></span><span class="nodo" style="left:87.5%;top:82.2%"><svg class="ico" aria-hidden="true"><use href="#u-ficha"/></svg></span>
-          </div></div>
-      <div class="viaje__pasos">
-        <div class="paso paso--intro"><div class="container"><div class="paso__caja">
-          <h1>Tu inmobiliaria, <span class="serif-accent">con todo encendido.</span></h1>
-          <p>Portal de propiedades, seguimiento de interesados, visitas y contratos en un mismo sistema.</p>
+    <section class="port">
+      <div class="container port__grid">
+        <div>
+          <h1>Tu inmobiliaria sin interesados perdidos.</h1>
+          <p class="lead">Creamos el portal, el seguimiento y los contratos que tus asesores usan a diario.</p>
           <div class="btns">
-            <a class="btn btn--flame btn--lg" href="#paso-1">Encender las luces <svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></a>
+            <a class="btn btn--flame btn--lg" data-wa="Hola Lumen Labs, tengo una inmobiliaria y quiero ver qué podemos construir." href="../index.html#contacto">Hablemos de tu inmobiliaria <svg class="ico arrow" aria-hidden="true"><use href="#i-out"/></svg></a>
+            <a class="btn btn--glass btn--lg glass" href="#soluciones">Ver soluciones <svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></a>
           </div>
-        </div></div></div>
-        <article class="paso" id="paso-1"><div class="container"><div class="paso__caja paso__carta">
-          <h2>Portal de propiedades</h2>
-          <p>Tu propio sitio con fotos, mapa y filtros. Publicas una vez y se ve bien en cualquier celular.</p>
-          <div class="ui" aria-hidden="true"><div class="ui__barra"><span>tuinmobiliaria.com</span></div><div class="ui-web"><div><strong>Encuentra tu próxima casa</strong><em>Buscar</em></div><ul><li>Achumani<b>3 dorm.</b></li><li>Calacoto<b>2 dorm.</b></li><li>Sopocachi<b>1 dorm.</b></li></ul></div></div>
-        </div></div></article>
-        <article class="paso" id="paso-2"><div class="container"><div class="paso__caja paso__carta">
-          <h2>Campañas por propiedad</h2>
-          <p>Cada casa con su anuncio y su página. Sabes cuántas consultas trajo y cuáles valían la pena.</p>
-          <div class="ui" aria-hidden="true"><div class="ui__barra">Casa en Achumani</div><div class="ui__cuerpo"><div class="ui-num"><p><b>41</b>consultas</p><p><b>12</b>calificadas</p><p><b>5</b>visitas</p></div><div class="ui-barras"><i style="--h:30%"></i><i style="--h:44%"></i><i style="--h:58%"></i><i style="--h:50%"></i><i style="--h:76%"></i><i style="--h:92%"></i></div></div></div>
-        </div></div></article>
-        <article class="paso" id="paso-3"><div class="container"><div class="paso__caja paso__carta">
-          <h2>CRM de interesados</h2>
-          <p>Quién busca qué, con qué presupuesto y en qué zona. Cuando entra una propiedad que encaja, el sistema te lo dice.</p>
-          <div class="ui" aria-hidden="true"><div class="ui__barra">Interesados<span>Venta</span></div><div class="ui__cuerpo ui-kan"><div><strong>Nuevos</strong><p class="hot">Familia Peña, 3 dorm.</p><p class="">Luis, Calacoto</p></div><div><strong>Visita</strong><p class="">Andrea, 2 dorm.</p></div><div><strong>Oferta</strong><p class="ok">Carlos, Sopocachi</p></div></div></div>
-        </div></div></article>
-        <article class="paso" id="paso-4"><div class="container"><div class="paso__caja paso__carta">
-          <h2>Agente que califica y agenda visitas</h2>
-          <p>Pregunta presupuesto, zona y plazo, y reserva la visita en el calendario del asesor que corresponde.</p>
-          <div class="ui" aria-hidden="true"><div class="ui-chat"><p class="yo">Me interesa la casa de Achumani</p><p class="">¿Buscas para vivir o invertir? ¿Qué presupuesto tienes?</p><p class="yo">Para vivir. ¿Puedo verla el sábado?</p><p class="">Sí, a las 10:00 o 11:30.</p><div><b>Visita, sábado 10:00</b><span class="chip chip--ok">Agendada</span></div></div></div>
-        </div></div></article>
-        <article class="paso" id="paso-5"><div class="container"><div class="paso__caja paso__carta">
-          <h2>Contratos y documentos</h2>
-          <p>Los papeles de cada propiedad en su carpeta y los contratos armados desde tu plantilla, con los datos ya puestos.</p>
-          <div class="ui" aria-hidden="true"><div class="ui__barra">Casa en Achumani<span>Carpeta</span></div><div class="ui__cuerpo"><ul class="ui-filas"><li><span>Folio real</span><span class="chip chip--ok">Vigente</span></li><li><span>Plano aprobado</span><span class="chip chip--ok">Vigente</span></li><li><span>Contrato de compraventa</span><span class="chip chip--hot">Por firmar</span></li></ul></div></div>
-        </div></div></article>
-        <article class="paso" id="paso-6"><div class="container"><div class="paso__caja paso__carta">
-          <h2>Alquileres y cuotas</h2>
-          <p>Vencimientos, recordatorios y pagos de cada contrato. El propietario recibe su resumen cada mes.</p>
-          <div class="ui" aria-hidden="true"><div class="ui__barra">Alquileres de este mes<span>18 contratos</span></div><div class="ui__cuerpo"><ul class="ui-filas"><li><span>Depto. Calacoto</span><span class="chip chip--ok">Pagado</span></li><li><span>Oficina centro</span><span class="chip chip--hot">Vence mañana</span></li><li><span>Casa Obrajes</span><span class="chip">En 9 días</span></li></ul></div></div>
-        </div></div></article>
-        <div class="paso" id="arma" data-arma><div class="container"><div class="paso__caja paso__carta">
-          <h2>Arma tu sistema</h2>
-          <p>Enciende solo lo que necesitas hoy. Lo demás se puede sumar después.</p>
-          <ul class="arma">
-            <li><label><input type="checkbox" role="switch" value="0" checked /><span>Portal de propiedades</span></label></li>
-            <li><label><input type="checkbox" role="switch" value="1" checked /><span>Campañas por propiedad</span></label></li>
-            <li><label><input type="checkbox" role="switch" value="2" checked /><span>CRM de interesados</span></label></li>
-            <li><label><input type="checkbox" role="switch" value="3" checked /><span>Agente que califica y agenda visitas</span></label></li>
-            <li><label><input type="checkbox" role="switch" value="4" checked /><span>Contratos y documentos</span></label></li>
-            <li><label><input type="checkbox" role="switch" value="5" checked /><span>Alquileres y cuotas</span></label></li>
-          </ul>
-          <a class="btn btn--flame btn--lg btn--block" data-pedir data-una="una inmobiliaria" href="../index.html#contacto">Pedir este sistema <svg class="ico arrow" aria-hidden="true"><use href="#i-out"/></svg></a>
-          <p class="viaje__nota">Se abre WhatsApp con tu lista. Las pantallas del recorrido son ejemplos.</p>
-        </div></div></div>
+        </div>
+        <div class="fachada" aria-hidden="true">
+            <svg class="fachada__hilos" viewBox="0 0 120 90"><g><path pathLength="1" d="M18 17Q38 17 60 50"/></g><g><path pathLength="1" d="M102 17Q82 17 60 50"/></g><g><path pathLength="1" d="M7 45Q38 45 60 50"/></g><g><path pathLength="1" d="M113 45Q82 45 60 50"/></g><g><path pathLength="1" d="M15 74Q38 74 60 50"/></g><g><path pathLength="1" d="M105 74Q82 74 60 50"/></g></svg>
+            <img src="../assets/fachadas/inmobiliarias.webp" srcset="../assets/fachadas/inmobiliarias-640.webp 640w, ../assets/fachadas/inmobiliarias.webp 1200w" sizes="(max-width: 560px) 210px, (max-width: 900px) 420px, 600px" alt="" width="1200" height="900" fetchpriority="high" decoding="async" />
+            <span class="nodo" style="left:15.0%;top:18.9%"><svg class="ico" aria-hidden="true"><use href="#u-web"/></svg><b>Portal</b></span><span class="nodo" style="left:85.0%;top:18.9%"><svg class="ico" aria-hidden="true"><use href="#u-tablero"/></svg><b>Campañas</b></span><span class="nodo" style="left:5.8%;top:50.0%"><svg class="ico" aria-hidden="true"><use href="#u-kanban"/></svg><b>Interesados</b></span><span class="nodo" style="left:94.2%;top:50.0%"><svg class="ico" aria-hidden="true"><use href="#u-chat"/></svg><b>Agente de IA</b></span><span class="nodo" style="left:12.5%;top:82.2%"><svg class="ico" aria-hidden="true"><use href="#u-ficha"/></svg><b>Contratos</b></span><span class="nodo" style="left:87.5%;top:82.2%"><svg class="ico" aria-hidden="true"><use href="#u-ficha"/></svg><b>Alquileres</b></span>
+          </div>
       </div>
     </section>
 
-    <section class="section suma theme-light">
-      <div class="container suma__grid">
-        <div>
-          <h2 class="h2">También se <span class="dim">puede sumar.</span></h2>
+    <section class="section hoy theme-light">
+      <div class="container">
+        <h2 class="h2">¿Te pasa esto <span class="dim">en tu inmobiliaria?</span></h2>
+        <ul class="hoy__lista">
+          <li data-ve><h3>Los interesados quedan en el celular del asesor</h3><p><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Cada consulta entra al sistema con su presupuesto, zona y plazo.</span></p></li>
+          <li data-ve><h3>Nadie hace seguimiento después de la visita</h3><p><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Tareas y mensajes programados hasta que haya una respuesta.</span></p></li>
+          <li data-ve><h3>Las propiedades están en varias planillas</h3><p><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Un solo inventario con fotos, precio y estado.</span></p></li>
+          <li data-ve><h3>Los contratos se arman copiando otro</h3><p><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Tu plantilla se completa con los datos de la propiedad y el cliente.</span></p></li>
+          <li data-ve><h3>Los alquileres se cobran de memoria</h3><p><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Vencimientos, pagos y recordatorios en un calendario.</span></p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section piezas" id="soluciones">
+      <div class="container">
+        <h2 class="h2">Así ayudamos <span class="dim">a tu inmobiliaria.</span></h2>
+        <nav class="piezas__ir" aria-label="Soluciones">
+          <a href="#pieza-1"><svg class="ico" aria-hidden="true"><use href="#u-web"/></svg>Portal</a>
+          <a href="#pieza-2"><svg class="ico" aria-hidden="true"><use href="#u-tablero"/></svg>Campañas</a>
+          <a href="#pieza-3"><svg class="ico" aria-hidden="true"><use href="#u-kanban"/></svg>Interesados</a>
+          <a href="#pieza-4"><svg class="ico" aria-hidden="true"><use href="#u-chat"/></svg>Agente de IA</a>
+          <a href="#pieza-5"><svg class="ico" aria-hidden="true"><use href="#u-ficha"/></svg>Contratos</a>
+          <a href="#pieza-6"><svg class="ico" aria-hidden="true"><use href="#u-ficha"/></svg>Alquileres</a>
+        </nav>
+        <article class="pieza" id="pieza-1" data-ve>
+          <div class="pieza__texto">
+            <h3>Portal de propiedades</h3>
+            <p class="pieza__gana">Tu catálogo tiene tu marca y siempre está al día.</p>
+            <p>Tu propio sitio con fotos, mapa y filtros. Publicas una vez y se ve bien en cualquier celular.</p>
+            <ul class="lista">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Fotos, mapa y filtros</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Ficha para compartir por WhatsApp</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Estado: disponible, reservada o vendida</li>
+            </ul>
+          </div>
+          <div class="pieza__vista"><div class="ui" aria-hidden="true"><div class="ui__barra"><span>tuinmobiliaria.com</span></div><div class="ui-web"><div><strong>Encuentra tu próxima casa</strong><em>Buscar</em></div><ul><li>Achumani<b>3 dorm.</b></li><li>Calacoto<b>2 dorm.</b></li><li>Sopocachi<b>1 dorm.</b></li></ul></div></div></div>
+        </article>
+        <article class="pieza" id="pieza-2" data-ve>
+          <div class="pieza__texto">
+            <h3>Campañas por propiedad</h3>
+            <p class="pieza__gana">Inviertes en las propiedades que generan visitas.</p>
+            <p>Cada casa con su anuncio y su página. Sabes cuántas consultas trajo y cuáles valían la pena.</p>
+            <ul class="lista">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Página propia por inmueble</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Consultas por anuncio</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Costo por interesado</li>
+            </ul>
+          </div>
+          <div class="pieza__vista"><div class="ui" aria-hidden="true"><div class="ui__barra">Casa en Achumani</div><div class="ui__cuerpo"><div class="ui-num"><p><b>41</b>consultas</p><p><b>12</b>calificadas</p><p><b>5</b>visitas</p></div><div class="ui-barras"><i style="--h:30%"></i><i style="--h:44%"></i><i style="--h:58%"></i><i style="--h:50%"></i><i style="--h:76%"></i><i style="--h:92%"></i></div></div></div></div>
+        </article>
+        <article class="pieza" id="pieza-3" data-ve>
+          <div class="pieza__texto">
+            <h3>CRM de interesados</h3>
+            <p class="pieza__gana">Cuando entra una casa, ya sabes a quién llamar.</p>
+            <p>Quién busca qué, con qué presupuesto y en qué zona. Cuando entra una propiedad que encaja, el sistema te lo dice.</p>
+            <ul class="lista">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Presupuesto, zona y necesidad</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Etapas del proceso de venta</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Coincidencias con propiedades nuevas</li>
+            </ul>
+          </div>
+          <div class="pieza__vista"><div class="ui" aria-hidden="true"><div class="ui__barra">Interesados<span>Venta</span></div><div class="ui__cuerpo ui-kan"><div><strong>Nuevos</strong><p class="hot">Familia Peña, 3 dorm.</p><p class="">Luis, Calacoto</p></div><div><strong>Visita</strong><p class="">Andrea, 2 dorm.</p></div><div><strong>Oferta</strong><p class="ok">Carlos, Sopocachi</p></div></div></div></div>
+        </article>
+        <article class="pieza" id="pieza-4" data-ve>
+          <div class="pieza__texto">
+            <h3>Agente que califica y agenda visitas</h3>
+            <p class="pieza__gana">Tus asesores hablan con quien sí puede comprar.</p>
+            <p>Pregunta presupuesto, zona y plazo, y reserva la visita en el calendario del asesor que corresponde.</p>
+            <ul class="lista">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Preguntas de calificación</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Visitas en el calendario del asesor</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Respuesta fuera de horario</li>
+            </ul>
+          </div>
+          <div class="pieza__vista"><div class="ui" aria-hidden="true"><div class="ui-chat"><p class="yo">Me interesa la casa de Achumani</p><p class="">¿Buscas para vivir o invertir? ¿Qué presupuesto tienes?</p><p class="yo">Para vivir. ¿Puedo verla el sábado?</p><p class="">Sí, a las 10:00 o 11:30.</p><div><b>Visita, sábado 10:00</b><span class="chip chip--ok">Agendada</span></div></div></div></div>
+        </article>
+        <article class="pieza" id="pieza-5" data-ve>
+          <div class="pieza__texto">
+            <h3>Contratos y documentos</h3>
+            <p class="pieza__gana">Un contrato deja de tomar una tarde.</p>
+            <p>Los papeles de cada propiedad en su carpeta y los contratos armados desde tu plantilla, con los datos ya puestos.</p>
+            <ul class="lista">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Carpeta por propiedad</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Plantillas con datos automáticos</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Aviso de documentos faltantes</li>
+            </ul>
+          </div>
+          <div class="pieza__vista"><div class="ui" aria-hidden="true"><div class="ui__barra">Casa en Achumani<span>Carpeta</span></div><div class="ui__cuerpo"><ul class="ui-filas"><li><span>Folio real</span><span class="chip chip--ok">Vigente</span></li><li><span>Plano aprobado</span><span class="chip chip--ok">Vigente</span></li><li><span>Contrato de compraventa</span><span class="chip chip--hot">Por firmar</span></li></ul></div></div></div>
+        </article>
+        <article class="pieza" id="pieza-6" data-ve>
+          <div class="pieza__texto">
+            <h3>Alquileres y cuotas</h3>
+            <p class="pieza__gana">El propietario se informa sin tener que preguntarte.</p>
+            <p>Vencimientos, recordatorios y pagos de cada contrato. El propietario recibe su resumen cada mes.</p>
+            <ul class="lista">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Calendario de vencimientos</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Recordatorio con QR</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Resumen mensual al propietario</li>
+            </ul>
+          </div>
+          <div class="pieza__vista"><div class="ui" aria-hidden="true"><div class="ui__barra">Alquileres de este mes<span>18 contratos</span></div><div class="ui__cuerpo"><ul class="ui-filas"><li><span>Depto. Calacoto</span><span class="chip chip--ok">Pagado</span></li><li><span>Oficina centro</span><span class="chip chip--hot">Vence mañana</span></li><li><span>Casa Obrajes</span><span class="chip">En 9 días</span></li></ul></div></div></div>
+        </article>
+        <p class="piezas__nota">Las pantallas son ejemplos. La tuya se diseña con tus pasos y tus nombres.</p>
+        <div class="extra">
+          <h3>También podemos sumar</h3>
           <ul>
             <li>Plano interactivo de lotes o departamentos disponibles</li>
             <li>Acceso para propietarios</li>
@@ -123,26 +185,129 @@
             <li>Seguimiento a quien visitó y no respondió</li>
           </ul>
         </div>
-        <div class="suma__uno">
-          <h2>Empezaríamos por el seguimiento de interesados.</h2>
-          <p>Cada consulta que ya pagaste con anuncios queda registrada y con un próximo paso. El portal y los contratos se conectan después.</p>
-          <p>Un flujo simple puede estar operando en 2 semanas. Una integración de varios sistemas toma entre 4 y 8.</p>
-          <a class="btn btn--lg" href="https://lumenlabs.lat/formulario" target="_blank" rel="noopener">Pedir diagnóstico gratis <svg class="ico arrow" aria-hidden="true"><use href="#i-out"/></svg></a>
+      </div>
+    </section>
+
+    <section class="section benef theme-light" id="beneficios">
+      <div class="container">
+        <h2 class="h2">Lo que cambia <span class="dim">para cada persona.</span></h2>
+        <div class="benef__grid">
+          <div>
+            <h3>Para ti</h3>
+            <ul class="lista">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Ves en qué etapa está cada negocio</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Los contactos son de la empresa</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Comparas resultados por asesor y campaña</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Para tu equipo</h3>
+            <ul class="lista">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Interesados ya calificados</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Visitas ordenadas en su calendario</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Documentos a mano en la reunión</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Para compradores y propietarios</h3>
+            <ul class="lista">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Encuentran propiedades con filtros claros</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Agendan visitas sin esperar</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Reciben su resumen de alquiler</li>
+            </ul>
+          </div>
         </div>
+      </div>
+    </section>
+
+    <section class="section camino">
+      <div class="container">
+        <h2 class="h2">El camino de un interesado.</h2>
+        <ol data-ve>
+          <li style="--i:0"><span aria-hidden="true">1</span><h3>Consulta</h3><p>Ve un anuncio y escribe.</p></li>
+          <li style="--i:1"><span aria-hidden="true">2</span><h3>Califica</h3><p>El agente pregunta zona, plazo y presupuesto.</p></li>
+          <li style="--i:2"><span aria-hidden="true">3</span><h3>Visita</h3><p>La cita entra al calendario del asesor.</p></li>
+          <li style="--i:3"><span aria-hidden="true">4</span><h3>Decide</h3><p>El seguimiento continúa hasta su respuesta.</p></li>
+          <li style="--i:4"><span aria-hidden="true">5</span><h3>Firma</h3><p>El contrato sale con los datos cargados.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section arma-sec" id="arma" data-arma>
+      <div class="container arma-sec__grid">
+        <div>
+          <h2 class="h2">Arma tu sistema.</h2>
+          <p class="lead">Enciende lo que necesitas hoy. Lo demás se suma después.</p>
+          <ul class="arma">
+            <li><label><input type="checkbox" role="switch" value="0" checked /><span>Portal de propiedades</span></label></li>
+            <li><label><input type="checkbox" role="switch" value="1" checked /><span>Campañas por propiedad</span></label></li>
+            <li><label><input type="checkbox" role="switch" value="2" checked /><span>CRM de interesados</span></label></li>
+            <li><label><input type="checkbox" role="switch" value="3" checked /><span>Agente que califica y agenda visitas</span></label></li>
+            <li><label><input type="checkbox" role="switch" value="4" checked /><span>Contratos y documentos</span></label></li>
+            <li><label><input type="checkbox" role="switch" value="5" checked /><span>Alquileres y cuotas</span></label></li>
+          </ul>
+          <a class="btn btn--flame btn--lg" data-pedir data-una="una inmobiliaria" href="../index.html#contacto">Pedir este sistema <svg class="ico arrow" aria-hidden="true"><use href="#i-out"/></svg></a>
+        </div>
+        <div class="fachada" aria-hidden="true">
+            <svg class="fachada__hilos" viewBox="0 0 120 90"><g><path pathLength="1" d="M18 17Q38 17 60 50"/></g><g><path pathLength="1" d="M102 17Q82 17 60 50"/></g><g><path pathLength="1" d="M7 45Q38 45 60 50"/></g><g><path pathLength="1" d="M113 45Q82 45 60 50"/></g><g><path pathLength="1" d="M15 74Q38 74 60 50"/></g><g><path pathLength="1" d="M105 74Q82 74 60 50"/></g></svg>
+            <img src="../assets/fachadas/inmobiliarias.webp" srcset="../assets/fachadas/inmobiliarias-640.webp 640w, ../assets/fachadas/inmobiliarias.webp 1200w" sizes="(max-width: 560px) 210px, (max-width: 900px) 420px, 600px" alt="" width="1200" height="900" loading="lazy" decoding="async" />
+            <span class="nodo" style="left:15.0%;top:18.9%"><svg class="ico" aria-hidden="true"><use href="#u-web"/></svg><b>Portal</b></span><span class="nodo" style="left:85.0%;top:18.9%"><svg class="ico" aria-hidden="true"><use href="#u-tablero"/></svg><b>Campañas</b></span><span class="nodo" style="left:5.8%;top:50.0%"><svg class="ico" aria-hidden="true"><use href="#u-kanban"/></svg><b>Interesados</b></span><span class="nodo" style="left:94.2%;top:50.0%"><svg class="ico" aria-hidden="true"><use href="#u-chat"/></svg><b>Agente de IA</b></span><span class="nodo" style="left:12.5%;top:82.2%"><svg class="ico" aria-hidden="true"><use href="#u-ficha"/></svg><b>Contratos</b></span><span class="nodo" style="left:87.5%;top:82.2%"><svg class="ico" aria-hidden="true"><use href="#u-ficha"/></svg><b>Alquileres</b></span>
+          </div>
+      </div>
+    </section>
+
+    <section class="section empezar theme-light" id="empezar">
+      <div class="container empezar__grid">
+        <div>
+          <h2 class="h2">Empezaríamos por <span class="dim">el seguimiento de interesados.</span></h2>
+          <p class="lead">Cada consulta que ya pagaste con anuncios queda registrada y con un próximo paso. El portal y los contratos se conectan después.</p>
+          <a class="btn btn--dark btn--lg" href="https://lumenlabs.lat/formulario" target="_blank" rel="noopener">Pedir diagnóstico gratis <svg class="ico arrow" aria-hidden="true"><use href="#i-out"/></svg></a>
+        </div>
+        <ol>
+          <li><h3>Diagnóstico</h3><p>Conversamos 30 minutos, sin costo, para entender cómo trabajas.</p></li>
+          <li><h3>Propuesta</h3><p>Recibes qué se construye, en qué orden y en cuánto tiempo.</p></li>
+          <li><h3>Construcción</h3><p>Un flujo simple puede estar operando en 2 semanas. Una integración de varios sistemas toma entre 4 y 8.</p></li>
+          <li><h3>Acompañamiento</h3><p>Monitoreamos las primeras semanas y respondemos cualquier incidencia en menos de 24 horas.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section faq theme-light" id="preguntas">
+      <div class="container">
+        <h2 class="h2">Preguntas frecuentes</h2>
+        <div class="faq__lista">
+          <details class="faq__item">
+            <summary>¿Puedo seguir publicando en otros portales?<span aria-hidden="true"></span></summary>
+            <p>Sí. Tu portal es tu base. Vemos cuáles de los que usas permiten sincronizar y cuáles se cargan a mano.</p>
+          </details>
+          <details class="faq__item">
+            <summary>¿Sirve para vender lotes o departamentos en preventa?<span aria-hidden="true"></span></summary>
+            <p>Sí. Se puede sumar un plano interactivo que muestre las unidades disponibles, reservadas y vendidas.</p>
+          </details>
+          <details class="faq__item">
+            <summary>¿Los contratos tienen validez legal?<span aria-hidden="true"></span></summary>
+            <p>El sistema completa la plantilla que tú y tu abogado aprobaron. La revisión y la firma siguen siendo tuyas.</p>
+          </details>
+          <details class="faq__item">
+            <summary>¿Qué pasa si un asesor se va?<span aria-hidden="true"></span></summary>
+            <p>Sus contactos y su historial se quedan en el sistema y se reasignan a otra persona.</p>
+          </details>
+        </div>
+        <p class="faq__mas">¿Tienes otra duda? <a class="link" data-wa="Hola Lumen Labs, tengo una inmobiliaria y una pregunta:" href="../index.html#contacto">Escríbenos por WhatsApp</a></p>
       </div>
     </section>
 
     <section class="section otros">
       <div class="container">
-        <h2 class="h2">Otros negocios <span class="dim">por recorrer.</span></h2>
+        <h2 class="h2">Otros negocios</h2>
         <ul>
-          <li><a href="clinicas.html"><img src="../assets/fachadas/clinicas.webp" alt="" width="1200" height="900" loading="lazy" /><span>Clínicas y consultorios</span></a></li>
-          <li><a href="veterinarias.html"><img src="../assets/fachadas/veterinarias.webp" alt="" width="1200" height="900" loading="lazy" /><span>Veterinarias y pet shops</span></a></li>
-          <li><a href="restaurantes.html"><img src="../assets/fachadas/restaurantes.webp" alt="" width="1200" height="900" loading="lazy" /><span>Restaurantes y cafés</span></a></li>
-          <li><a href="tiendas.html"><img src="../assets/fachadas/tiendas.webp" alt="" width="1200" height="900" loading="lazy" /><span>Tiendas y comercios</span></a></li>
-          <li><a href="distribuidoras.html"><img src="../assets/fachadas/distribuidoras.webp" alt="" width="1200" height="900" loading="lazy" /><span>Distribuidoras y mayoristas</span></a></li>
-          <li><a href="institutos.html"><img src="../assets/fachadas/institutos.webp" alt="" width="1200" height="900" loading="lazy" /><span>Institutos y academias</span></a></li>
-          <li><a href="servicios.html"><img src="../assets/fachadas/servicios.webp" alt="" width="1200" height="900" loading="lazy" /><span>Estudios y servicios profesionales</span></a></li>
+          <li><a href="clinicas.html"><img src="../assets/fachadas/clinicas-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async" /><span>Clínicas y consultorios</span></a></li>
+          <li><a href="veterinarias.html"><img src="../assets/fachadas/veterinarias-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async" /><span>Veterinarias y pet shops</span></a></li>
+          <li><a href="restaurantes.html"><img src="../assets/fachadas/restaurantes-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async" /><span>Restaurantes y cafés</span></a></li>
+          <li><a href="tiendas.html"><img src="../assets/fachadas/tiendas-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async" /><span>Tiendas y comercios</span></a></li>
+          <li><a href="distribuidoras.html"><img src="../assets/fachadas/distribuidoras-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async" /><span>Distribuidoras y mayoristas</span></a></li>
+          <li><a href="institutos.html"><img src="../assets/fachadas/institutos-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async" /><span>Institutos y academias</span></a></li>
+          <li><a href="servicios.html"><img src="../assets/fachadas/servicios-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async" /><span>Estudios y servicios profesionales</span></a></li>
         </ul>
       </div>
     </section>
@@ -160,12 +325,12 @@
     <div class="container">
       <div class="footer__top">
         <div class="footer__brand">
-          <img src="../assets/logo-horizontal.png" alt="Lumen Labs" width="347" height="160" />
+          <img src="../assets/logo-horizontal.webp" alt="Lumen Labs" width="347" height="160" loading="lazy" decoding="async" />
           <p>La luz que tu negocio necesita.</p>
         </div>
         <nav class="footer__nav" aria-label="Pie de página">
           <a href="../index.html#como-funciona">Cómo funciona</a>
-          <a href="../index.html#rubros">Tu rubro</a>
+          <a href="../index.html#rubros">Tu negocio</a>
           <a href="../index.html#servicios">Servicios</a>
           <a href="../index.html#faq">Preguntas</a>
           <a href="https://www.instagram.com/lumen_labss/" target="_blank" rel="noopener">Instagram</a>
@@ -180,6 +345,5 @@
     </div>
   </footer>
 
-  <script src="../rubro.js"></script>
 </body>
 </html>

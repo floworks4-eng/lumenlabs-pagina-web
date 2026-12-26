@@ -4,19 +4,20 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Software para institutos y academias | Lumen Labs</title>
-  <meta name="description" content="Inscripciones, aula virtual, horarios y cuotas en un mismo sistema, desde la primera consulta hasta el certificado." />
+  <meta name="description" content="Creamos el sistema que une a alumnos, docentes y administración." />
   <meta name="theme-color" content="#110c08" />
-  <meta property="og:title" content="Tu instituto, con todo encendido. | Lumen Labs" />
-  <meta property="og:description" content="Inscripciones, aula virtual, horarios y cuotas en un mismo sistema, desde la primera consulta hasta el certificado." />
+  <meta property="og:title" content="Tu instituto organizado, de la inscripción al certificado." />
+  <meta property="og:description" content="Creamos el sistema que une a alumnos, docentes y administración." />
   <meta property="og:url" content="https://lumenlabs.lat/rubros/institutos.html" />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://lumenlabs.lat/assets/hero-2.jpg" />
   <link rel="canonical" href="https://lumenlabs.lat/rubros/institutos.html" />
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400&family=Inter:wght@400;500;600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css" />
+  <link rel="preload" as="font" type="font/woff2" href="../assets/fuentes/outfit.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="../assets/fuentes/inter.woff2" crossorigin />
+  <script defer src="../rubro.js"></script>
+  <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*rubros/*"},"eagerness":"moderate"}]}</script>
 </head>
 <body>
   <a class="skip" href="#main">Saltar al contenido</a>
@@ -24,6 +25,8 @@
     <symbol id="i-out" viewBox="0 0 16 16"><path d="M4.500 11.500l7-7M5.500 4.500h6v6"/></symbol>
     <symbol id="i-check" viewBox="0 0 16 16"><path d="M3.500 8.500l3 3 6-7"/></symbol>
     <symbol id="i-down" viewBox="0 0 16 16"><path d="M8 3v10M4 9l4 4 4-4"/></symbol>
+    <symbol id="u-cuaderno" viewBox="0 0 24 24"><rect x="5.5" y="3.5" width="14" height="17" rx="2"/><path d="M3.5 7.5h4M3.5 12h4M3.5 16.5h4M11 8.5h5M11 12h5"/></symbol>
+    <symbol id="u-cuentas" viewBox="0 0 24 24"><rect x="4.5" y="3.5" width="15" height="17" rx="2.5"/><path d="M8 7.5h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h4"/></symbol>
     <symbol id="u-web" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3 9h18M6 6.8h.01M8.5 6.8h.01M7 13h5M7 16h3"/></symbol>
     <symbol id="u-agenda" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/></symbol>
     <symbol id="u-chat" viewBox="0 0 24 24"><path d="M20.5 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.4a8 8 0 1 1 15-4.1zM9 11.5h.01M12.5 11.5h.01M16 11.5h.01"/></symbol>
@@ -38,83 +41,142 @@
 
   <header class="nav glass">
     <a class="nav__brand" href="../index.html" aria-label="Lumen Labs, inicio">
-      <img src="../assets/isotipo.png" alt="" width="112" height="256" />
+      <img src="../assets/isotipo.webp" alt="" width="112" height="256" />
       <span>Lumen <b>Labs</b></span>
     </a>
     <nav class="nav__links" aria-label="Principal">
-      <a href="../index.html#rubros">Otros rubros</a>
-      <a href="../index.html#servicios">Servicios</a>
-      <a href="../index.html#faq">Preguntas</a>
+      <a href="#soluciones">Soluciones</a>
+      <a href="#beneficios">Beneficios</a>
+      <a href="#empezar">Cómo empezar</a>
+      <a href="#preguntas">Preguntas</a>
     </nav>
     <a class="btn btn--flame btn--sm" data-wa="Hola Lumen Labs, tengo un instituto y quiero ver qué podemos construir." href="../index.html#contacto">Hablemos <svg class="ico arrow" aria-hidden="true"><use href="#i-out"/></svg></a>
   </header>
 
   <main id="main">
-    <section class="viaje en-intro" data-negocio="institutos" aria-label="Lo que podemos construir para un instituto">
-      <div class="viaje__escena"><div class="fachada" aria-hidden="true">
-            <svg class="fachada__hilos" viewBox="0 0 120 90"><g><path pathLength="1" d="M18 17Q38 17 60 50"/><path class="pulso" pathLength="1" d="M18 17Q38 17 60 50"/></g><g><path pathLength="1" d="M102 17Q82 17 60 50"/><path class="pulso" pathLength="1" d="M102 17Q82 17 60 50"/></g><g><path pathLength="1" d="M7 45Q38 45 60 50"/><path class="pulso" pathLength="1" d="M7 45Q38 45 60 50"/></g><g><path pathLength="1" d="M113 45Q82 45 60 50"/><path class="pulso" pathLength="1" d="M113 45Q82 45 60 50"/></g><g><path pathLength="1" d="M15 74Q38 74 60 50"/><path class="pulso" pathLength="1" d="M15 74Q38 74 60 50"/></g><g><path pathLength="1" d="M105 74Q82 74 60 50"/><path class="pulso" pathLength="1" d="M105 74Q82 74 60 50"/></g></svg>
-            <img src="../assets/fachadas/institutos.webp" alt="" width="1200" height="900" />
-            <span class="nodo" style="left:15.0%;top:18.9%"><svg class="ico" aria-hidden="true"><use href="#u-tablero"/></svg></span><span class="nodo" style="left:85.0%;top:18.9%"><svg class="ico" aria-hidden="true"><use href="#u-web"/></svg></span><span class="nodo" style="left:5.8%;top:50.0%"><svg class="ico" aria-hidden="true"><use href="#u-ficha"/></svg></span><span class="nodo" style="left:94.2%;top:50.0%"><svg class="ico" aria-hidden="true"><use href="#u-agenda"/></svg></span><span class="nodo" style="left:12.5%;top:82.2%"><svg class="ico" aria-hidden="true"><use href="#u-cobro"/></svg></span><span class="nodo" style="left:87.5%;top:82.2%"><svg class="ico" aria-hidden="true"><use href="#u-chat"/></svg></span>
-          </div></div>
-      <div class="viaje__pasos">
-        <div class="paso paso--intro"><div class="container"><div class="paso__caja">
-          <h1>Tu instituto, <span class="serif-accent">con todo encendido.</span></h1>
-          <p>Inscripciones, aula virtual, horarios y cuotas en un mismo sistema, desde la primera consulta hasta el certificado.</p>
+    <section class="port">
+      <div class="container port__grid">
+        <div>
+          <h1>Tu instituto organizado, de la inscripción al certificado.</h1>
+          <p class="lead">Creamos el sistema que une a alumnos, docentes y administración.</p>
           <div class="btns">
-            <a class="btn btn--flame btn--lg" href="#paso-1">Encender las luces <svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></a>
+            <a class="btn btn--flame btn--lg" data-wa="Hola Lumen Labs, tengo un instituto y quiero ver qué podemos construir." href="../index.html#contacto">Hablemos de tu instituto <svg class="ico arrow" aria-hidden="true"><use href="#i-out"/></svg></a>
+            <a class="btn btn--glass btn--lg glass" href="#soluciones">Ver soluciones <svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></a>
           </div>
-        </div></div></div>
-        <article class="paso" id="paso-1"><div class="container"><div class="paso__caja paso__carta">
-          <h2>Campañas de inscripción</h2>
-          <p>Una página por curso con anuncios que llevan a inscribirse. Ves qué curso se llena y cuál necesita empuje.</p>
-          <div class="ui" aria-hidden="true"><div class="ui__barra">Inscripciones de abril</div><div class="ui__cuerpo"><div class="ui-num"><p><b>86</b>consultas</p><p><b>34</b>inscritos</p><p><b>4</b>cursos</p></div><div class="ui-barras"><i style="--h:28%"></i><i style="--h:40%"></i><i style="--h:52%"></i><i style="--h:48%"></i><i style="--h:70%"></i><i style="--h:94%"></i></div></div></div>
-        </div></div></article>
-        <article class="paso" id="paso-2"><div class="container"><div class="paso__caja paso__carta">
-          <h2>Inscripción en línea</h2>
-          <p>El alumno elige curso y horario, sube sus documentos y paga la matrícula desde el celular.</p>
-          <div class="ui" aria-hidden="true"><div class="ui__barra"><span>tuinstituto.com</span></div><div class="ui-web"><div><strong>Inglés, nivel inicial</strong><em>Inscribirme</em></div><ul><li>Mañana<b>6 cupos</b></li><li>Tarde<b>Lleno</b></li><li>Noche<b>2 cupos</b></li></ul></div></div>
-        </div></div></article>
-        <article class="paso" id="paso-3"><div class="container"><div class="paso__caja paso__carta">
-          <h2>Aula virtual propia</h2>
-          <p>Clases, materiales, tareas y notas con tu marca. El alumno sabe siempre qué le toca.</p>
-          <div class="ui" aria-hidden="true"><div class="ui__barra">Mis clases<span>Inglés inicial</span></div><div class="ui__cuerpo"><ul class="ui-filas"><li><span>Unidad 3: presente simple</span><span class="chip chip--ok">Completa</span></li><li><span>Tarea 3</span><span class="chip chip--hot">Entregar hoy</span></li><li><span>Unidad 4</span><span class="chip">Desde el lunes</span></li></ul></div></div>
-        </div></div></article>
-        <article class="paso" id="paso-4"><div class="container"><div class="paso__caja paso__carta">
-          <h2>Horarios, aulas y docentes</h2>
-          <p>Grupos sin choques de aula ni de profesor, y la asistencia tomada desde el celular.</p>
-          <div class="ui" aria-hidden="true"><div class="ui__barra">Lunes<span>3 aulas</span></div><div class="ui__cuerpo ui-agenda"><b></b><b>Aula 1</b><b>Aula 2</b><b>Aula 3</b><time>08:00</time><i class="on">Inglés A1</i><i class="on">Contabilidad</i><i class="">Libre</i><time>10:00</time><i class="new">Grupo nuevo</i><i class="on">Inglés B1</i><i class="no"></i><time>19:00</time><i class="on">Diseño</i><i class="">Libre</i><i class="on">Inglés A2</i></div></div>
-        </div></div></article>
-        <article class="paso" id="paso-5"><div class="container"><div class="paso__caja paso__carta">
-          <h2>Cuotas y mensualidades</h2>
-          <p>Cada alumno con su plan de pagos. El recordatorio llega antes del vencimiento, con el QR para pagar.</p>
-          <div class="ui" aria-hidden="true"><div class="ui__barra">Cuota de abril</div><div class="ui__cuerpo ui-qr"><svg viewBox="0 0 21 21" fill="#1a1a1a"><path d="M0 0h7v7h-7zM1 1v5h5v-5zM2 2h3v3h-3z" fill-rule="evenodd"/><path d="M14 0h7v7h-7zM15 1v5h5v-5zM16 2h3v3h-3z" fill-rule="evenodd"/><path d="M0 14h7v7h-7zM1 15v5h5v-5zM2 16h3v3h-3z" fill-rule="evenodd"/><path d="M8 0h1v1h-1zM10 0h1v1h-1zM8 2h1v1h-1zM10 2h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM11 4h1v1h-1zM12 4h1v1h-1zM8 5h1v1h-1zM10 5h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM1 8h1v1h-1zM2 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM1 9h1v1h-1zM2 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM11 9h1v1h-1zM12 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM0 10h1v1h-1zM3 10h1v1h-1zM5 10h1v1h-1zM8 10h1v1h-1zM10 10h1v1h-1zM13 10h1v1h-1zM15 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM0 12h1v1h-1zM3 12h1v1h-1zM5 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM13 12h1v1h-1zM15 12h1v1h-1zM18 12h1v1h-1zM20 12h1v1h-1zM11 13h1v1h-1zM12 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM8 15h1v1h-1zM10 15h1v1h-1zM13 15h1v1h-1zM15 15h1v1h-1zM18 15h1v1h-1zM20 15h1v1h-1zM8 17h1v1h-1zM10 17h1v1h-1zM13 17h1v1h-1zM15 17h1v1h-1zM18 17h1v1h-1zM20 17h1v1h-1zM11 18h1v1h-1zM12 18h1v1h-1zM16 18h1v1h-1zM17 18h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM16 19h1v1h-1zM17 19h1v1h-1zM8 20h1v1h-1zM10 20h1v1h-1zM13 20h1v1h-1zM15 20h1v1h-1zM18 20h1v1h-1zM20 20h1v1h-1z"/></svg><ul class="ui-filas"><li><span>Inglés inicial</span><span>Bs 350</span></li><li><span>Material</span><span>Bs 60</span></li><li><b>Total</b><b>Bs 410</b></li></ul></div></div>
-        </div></div></article>
-        <article class="paso" id="paso-6"><div class="container"><div class="paso__caja paso__carta">
-          <h2>Agente para alumnos y padres</h2>
-          <p>Responde costos, fechas y requisitos, y da seguimiento a quien preguntó y no se inscribió.</p>
-          <div class="ui" aria-hidden="true"><div class="ui-chat"><p class="yo">¿Cuándo empieza inglés en la noche?</p><p class="">El lunes 6, de 19:00 a 20:30. Quedan 2 cupos. ¿Te reservo uno?</p><p class="yo">Sí, por favor</p><div><b>Cupo reservado</b><span class="chip chip--ok">Inglés noche</span></div></div></div>
-        </div></div></article>
-        <div class="paso" id="arma" data-arma><div class="container"><div class="paso__caja paso__carta">
-          <h2>Arma tu sistema</h2>
-          <p>Enciende solo lo que necesitas hoy. Lo demás se puede sumar después.</p>
-          <ul class="arma">
-            <li><label><input type="checkbox" role="switch" value="0" checked /><span>Campañas de inscripción</span></label></li>
-            <li><label><input type="checkbox" role="switch" value="1" checked /><span>Inscripción en línea</span></label></li>
-            <li><label><input type="checkbox" role="switch" value="2" checked /><span>Aula virtual propia</span></label></li>
-            <li><label><input type="checkbox" role="switch" value="3" checked /><span>Horarios, aulas y docentes</span></label></li>
-            <li><label><input type="checkbox" role="switch" value="4" checked /><span>Cuotas y mensualidades</span></label></li>
-            <li><label><input type="checkbox" role="switch" value="5" checked /><span>Agente para alumnos y padres</span></label></li>
-          </ul>
-          <a class="btn btn--flame btn--lg btn--block" data-pedir data-una="un instituto" href="../index.html#contacto">Pedir este sistema <svg class="ico arrow" aria-hidden="true"><use href="#i-out"/></svg></a>
-          <p class="viaje__nota">Se abre WhatsApp con tu lista. Las pantallas del recorrido son ejemplos.</p>
-        </div></div></div>
+        </div>
+        <div class="fachada" aria-hidden="true">
+            <svg class="fachada__hilos" viewBox="0 0 120 90"><g><path pathLength="1" d="M18 17Q38 17 60 50"/></g><g><path pathLength="1" d="M102 17Q82 17 60 50"/></g><g><path pathLength="1" d="M7 45Q38 45 60 50"/></g><g><path pathLength="1" d="M113 45Q82 45 60 50"/></g><g><path pathLength="1" d="M15 74Q38 74 60 50"/></g><g><path pathLength="1" d="M105 74Q82 74 60 50"/></g></svg>
+            <img src="../assets/fachadas/institutos.webp" srcset="../assets/fachadas/institutos-640.webp 640w, ../assets/fachadas/institutos.webp 1200w" sizes="(max-width: 560px) 210px, (max-width: 900px) 420px, 600px" alt="" width="1200" height="900" fetchpriority="high" decoding="async" />
+            <span class="nodo" style="left:15.0%;top:18.9%"><svg class="ico" aria-hidden="true"><use href="#u-tablero"/></svg><b>Campañas</b></span><span class="nodo" style="left:85.0%;top:18.9%"><svg class="ico" aria-hidden="true"><use href="#u-web"/></svg><b>Inscripción</b></span><span class="nodo" style="left:5.8%;top:50.0%"><svg class="ico" aria-hidden="true"><use href="#u-ficha"/></svg><b>Aula virtual</b></span><span class="nodo" style="left:94.2%;top:50.0%"><svg class="ico" aria-hidden="true"><use href="#u-agenda"/></svg><b>Horarios</b></span><span class="nodo" style="left:12.5%;top:82.2%"><svg class="ico" aria-hidden="true"><use href="#u-cobro"/></svg><b>Cuotas</b></span><span class="nodo" style="left:87.5%;top:82.2%"><svg class="ico" aria-hidden="true"><use href="#u-chat"/></svg><b>Agente de IA</b></span>
+          </div>
       </div>
     </section>
 
-    <section class="section suma theme-light">
-      <div class="container suma__grid">
-        <div>
-          <h2 class="h2">También se <span class="dim">puede sumar.</span></h2>
+    <section class="section hoy theme-light">
+      <div class="container">
+        <h2 class="h2">¿Te pasa esto <span class="dim">en tu instituto?</span></h2>
+        <ul class="hoy__lista">
+          <li data-ve><h3>Las inscripciones se hacen en filas y papeles</h3><p><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>El alumno se inscribe, sube documentos y paga desde el celular.</span></p></li>
+          <li data-ve><h3>Nadie sabe quién debe la cuota</h3><p><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Un estado de cuenta por alumno, con recordatorio antes de la fecha.</span></p></li>
+          <li data-ve><h3>Dos grupos caen en la misma aula</h3><p><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>El horario avisa el choque antes de guardarlo.</span></p></li>
+          <li data-ve><h3>Los materiales se pierden en grupos de chat</h3><p><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Un aula virtual con clases, tareas y notas en orden.</span></p></li>
+          <li data-ve><h3>Preguntan los mismos costos cada día</h3><p><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Un agente responde fechas, precios y requisitos.</span></p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section piezas" id="soluciones">
+      <div class="container">
+        <h2 class="h2">Así ayudamos <span class="dim">a tu instituto.</span></h2>
+        <nav class="piezas__ir" aria-label="Soluciones">
+          <a href="#pieza-1"><svg class="ico" aria-hidden="true"><use href="#u-tablero"/></svg>Campañas</a>
+          <a href="#pieza-2"><svg class="ico" aria-hidden="true"><use href="#u-web"/></svg>Inscripción</a>
+          <a href="#pieza-3"><svg class="ico" aria-hidden="true"><use href="#u-ficha"/></svg>Aula virtual</a>
+          <a href="#pieza-4"><svg class="ico" aria-hidden="true"><use href="#u-agenda"/></svg>Horarios</a>
+          <a href="#pieza-5"><svg class="ico" aria-hidden="true"><use href="#u-cobro"/></svg>Cuotas</a>
+          <a href="#pieza-6"><svg class="ico" aria-hidden="true"><use href="#u-chat"/></svg>Agente de IA</a>
+        </nav>
+        <article class="pieza" id="pieza-1" data-ve>
+          <div class="pieza__texto">
+            <h3>Campañas de inscripción</h3>
+            <p class="pieza__gana">Abres cursos sabiendo cuánta gente está interesada.</p>
+            <p>Una página por curso con anuncios que llevan a inscribirse. Ves qué curso se llena y cuál necesita empuje.</p>
+            <ul class="lista">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Página por curso o carrera</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Formulario conectado al sistema</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Interesados por anuncio</li>
+            </ul>
+          </div>
+          <div class="pieza__vista"><div class="ui" aria-hidden="true"><div class="ui__barra">Inscripciones de abril</div><div class="ui__cuerpo"><div class="ui-num"><p><b>86</b>consultas</p><p><b>34</b>inscritos</p><p><b>4</b>cursos</p></div><div class="ui-barras"><i style="--h:28%"></i><i style="--h:40%"></i><i style="--h:52%"></i><i style="--h:48%"></i><i style="--h:70%"></i><i style="--h:94%"></i></div></div></div></div>
+        </article>
+        <article class="pieza" id="pieza-2" data-ve>
+          <div class="pieza__texto">
+            <h3>Inscripción en línea</h3>
+            <p class="pieza__gana">El inicio de curso deja de ser una fila.</p>
+            <p>El alumno elige curso y horario, sube sus documentos y paga la matrícula desde el celular.</p>
+            <ul class="lista">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Elección de curso y horario</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Carga de documentos</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Pago de matrícula</li>
+            </ul>
+          </div>
+          <div class="pieza__vista"><div class="ui" aria-hidden="true"><div class="ui__barra"><span>tuinstituto.com</span></div><div class="ui-web"><div><strong>Inglés, nivel inicial</strong><em>Inscribirme</em></div><ul><li>Mañana<b>6 cupos</b></li><li>Tarde<b>Lleno</b></li><li>Noche<b>2 cupos</b></li></ul></div></div></div>
+        </article>
+        <article class="pieza" id="pieza-3" data-ve>
+          <div class="pieza__texto">
+            <h3>Aula virtual propia</h3>
+            <p class="pieza__gana">El alumno siempre sabe qué sigue.</p>
+            <p>Clases, materiales, tareas y notas con tu marca. El alumno sabe siempre qué le toca.</p>
+            <ul class="lista">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Clases y materiales por módulo</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Tareas, exámenes y notas</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Acceso desde el celular</li>
+            </ul>
+          </div>
+          <div class="pieza__vista"><div class="ui" aria-hidden="true"><div class="ui__barra">Mis clases<span>Inglés inicial</span></div><div class="ui__cuerpo"><ul class="ui-filas"><li><span>Unidad 3: presente simple</span><span class="chip chip--ok">Completa</span></li><li><span>Tarea 3</span><span class="chip chip--hot">Entregar hoy</span></li><li><span>Unidad 4</span><span class="chip">Desde el lunes</span></li></ul></div></div></div>
+        </article>
+        <article class="pieza" id="pieza-4" data-ve>
+          <div class="pieza__texto">
+            <h3>Horarios, aulas y docentes</h3>
+            <p class="pieza__gana">Armas el semestre sin mover papelitos en una pared.</p>
+            <p>Grupos sin choques de aula ni de profesor, y la asistencia tomada desde el celular.</p>
+            <ul class="lista">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Aulas, grupos y docentes</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Aviso de choques</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Asistencia desde el celular</li>
+            </ul>
+          </div>
+          <div class="pieza__vista"><div class="ui" aria-hidden="true"><div class="ui__barra">Lunes<span>3 aulas</span></div><div class="ui__cuerpo ui-agenda"><b></b><b>Aula 1</b><b>Aula 2</b><b>Aula 3</b><time>08:00</time><i class="on">Inglés A1</i><i class="on">Contabilidad</i><i class="">Libre</i><time>10:00</time><i class="new">Grupo nuevo</i><i class="on">Inglés B1</i><i class="no"></i><time>19:00</time><i class="on">Diseño</i><i class="">Libre</i><i class="on">Inglés A2</i></div></div></div>
+        </article>
+        <article class="pieza" id="pieza-5" data-ve>
+          <div class="pieza__texto">
+            <h3>Cuotas y mensualidades</h3>
+            <p class="pieza__gana">Sabes cuánto entra este mes y cuánto falta.</p>
+            <p>Cada alumno con su plan de pagos. El recordatorio llega antes del vencimiento, con el QR para pagar.</p>
+            <ul class="lista">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Plan de pagos por alumno</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Becas y descuentos</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Recordatorio con QR</li>
+            </ul>
+          </div>
+          <div class="pieza__vista"><div class="ui" aria-hidden="true"><div class="ui__barra">Cuota de abril</div><div class="ui__cuerpo ui-qr"><svg viewBox="0 0 21 21" fill="#1a1a1a"><path d="M0 0h7v7h-7zM1 1v5h5v-5zM2 2h3v3h-3z" fill-rule="evenodd"/><path d="M14 0h7v7h-7zM15 1v5h5v-5zM16 2h3v3h-3z" fill-rule="evenodd"/><path d="M0 14h7v7h-7zM1 15v5h5v-5zM2 16h3v3h-3z" fill-rule="evenodd"/><path d="M8 0h1v1h-1zM10 0h1v1h-1zM8 2h1v1h-1zM10 2h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM11 4h1v1h-1zM12 4h1v1h-1zM8 5h1v1h-1zM10 5h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM1 8h1v1h-1zM2 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM1 9h1v1h-1zM2 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM11 9h1v1h-1zM12 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM0 10h1v1h-1zM3 10h1v1h-1zM5 10h1v1h-1zM8 10h1v1h-1zM10 10h1v1h-1zM13 10h1v1h-1zM15 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM0 12h1v1h-1zM3 12h1v1h-1zM5 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM13 12h1v1h-1zM15 12h1v1h-1zM18 12h1v1h-1zM20 12h1v1h-1zM11 13h1v1h-1zM12 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM8 15h1v1h-1zM10 15h1v1h-1zM13 15h1v1h-1zM15 15h1v1h-1zM18 15h1v1h-1zM20 15h1v1h-1zM8 17h1v1h-1zM10 17h1v1h-1zM13 17h1v1h-1zM15 17h1v1h-1zM18 17h1v1h-1zM20 17h1v1h-1zM11 18h1v1h-1zM12 18h1v1h-1zM16 18h1v1h-1zM17 18h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM16 19h1v1h-1zM17 19h1v1h-1zM8 20h1v1h-1zM10 20h1v1h-1zM13 20h1v1h-1zM15 20h1v1h-1zM18 20h1v1h-1zM20 20h1v1h-1z"/></svg><ul class="ui-filas"><li><span>Inglés inicial</span><span>Bs 350</span></li><li><span>Material</span><span>Bs 60</span></li><li><b>Total</b><b>Bs 410</b></li></ul></div></div></div>
+        </article>
+        <article class="pieza" id="pieza-6" data-ve>
+          <div class="pieza__texto">
+            <h3>Agente para alumnos y padres</h3>
+            <p class="pieza__gana">Quien preguntó en la noche tiene respuesta esa misma noche.</p>
+            <p>Responde costos, fechas y requisitos, y da seguimiento a quien preguntó y no se inscribió.</p>
+            <ul class="lista">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Costos, fechas y requisitos</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Seguimiento a quien no se inscribió</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Pase a una persona del equipo</li>
+            </ul>
+          </div>
+          <div class="pieza__vista"><div class="ui" aria-hidden="true"><div class="ui-chat"><p class="yo">¿Cuándo empieza inglés en la noche?</p><p class="">El lunes 6, de 19:00 a 20:30. Quedan 2 cupos. ¿Te reservo uno?</p><p class="yo">Sí, por favor</p><div><b>Cupo reservado</b><span class="chip chip--ok">Inglés noche</span></div></div></div></div>
+        </article>
+        <p class="piezas__nota">Las pantallas son ejemplos. La tuya se diseña con tus pasos y tus nombres.</p>
+        <div class="extra">
+          <h3>También podemos sumar</h3>
           <ul>
             <li>Certificados con código de verificación</li>
             <li>Libreta de notas y reportes para padres</li>
@@ -123,26 +185,129 @@
             <li>Seguimiento a alumnos que dejaron de asistir</li>
           </ul>
         </div>
-        <div class="suma__uno">
-          <h2>Empezaríamos por la inscripción y las cuotas.</h2>
-          <p>Es donde se junta el trabajo cada inicio de curso. Con los alumnos ya cargados, el aula virtual y los horarios parten completos.</p>
-          <p>Un flujo simple puede estar operando en 2 semanas. Una integración de varios sistemas toma entre 4 y 8.</p>
-          <a class="btn btn--lg" href="https://lumenlabs.lat/formulario" target="_blank" rel="noopener">Pedir diagnóstico gratis <svg class="ico arrow" aria-hidden="true"><use href="#i-out"/></svg></a>
+      </div>
+    </section>
+
+    <section class="section benef theme-light" id="beneficios">
+      <div class="container">
+        <h2 class="h2">Lo que cambia <span class="dim">para cada persona.</span></h2>
+        <div class="benef__grid">
+          <div>
+            <h3>Para ti</h3>
+            <ul class="lista">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Ingresos por curso y por mes</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Alumnos activos, nuevos y en riesgo</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Tu marca en cada pantalla</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Para tu equipo</h3>
+            <ul class="lista">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Listas y notas en un solo lugar</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Menos consultas repetidas en secretaría</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Horarios sin choques</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Para alumnos y padres</h3>
+            <ul class="lista">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Se inscriben desde su casa</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Encuentran clases y tareas ordenadas</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Pagan antes de que venza</li>
+            </ul>
+          </div>
         </div>
+      </div>
+    </section>
+
+    <section class="section camino">
+      <div class="container">
+        <h2 class="h2">El camino de un alumno.</h2>
+        <ol data-ve>
+          <li style="--i:0"><span aria-hidden="true">1</span><h3>Pregunta</h3><p>Consulta por un curso en WhatsApp.</p></li>
+          <li style="--i:1"><span aria-hidden="true">2</span><h3>Se inscribe</h3><p>Elige horario y paga la matrícula.</p></li>
+          <li style="--i:2"><span aria-hidden="true">3</span><h3>Estudia</h3><p>Entra al aula virtual con su cuenta.</p></li>
+          <li style="--i:3"><span aria-hidden="true">4</span><h3>Avanza</h3><p>Ve sus notas, tareas y cuotas.</p></li>
+          <li style="--i:4"><span aria-hidden="true">5</span><h3>Se certifica</h3><p>Recibe su certificado al aprobar.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section arma-sec" id="arma" data-arma>
+      <div class="container arma-sec__grid">
+        <div>
+          <h2 class="h2">Arma tu sistema.</h2>
+          <p class="lead">Enciende lo que necesitas hoy. Lo demás se suma después.</p>
+          <ul class="arma">
+            <li><label><input type="checkbox" role="switch" value="0" checked /><span>Campañas de inscripción</span></label></li>
+            <li><label><input type="checkbox" role="switch" value="1" checked /><span>Inscripción en línea</span></label></li>
+            <li><label><input type="checkbox" role="switch" value="2" checked /><span>Aula virtual propia</span></label></li>
+            <li><label><input type="checkbox" role="switch" value="3" checked /><span>Horarios, aulas y docentes</span></label></li>
+            <li><label><input type="checkbox" role="switch" value="4" checked /><span>Cuotas y mensualidades</span></label></li>
+            <li><label><input type="checkbox" role="switch" value="5" checked /><span>Agente para alumnos y padres</span></label></li>
+          </ul>
+          <a class="btn btn--flame btn--lg" data-pedir data-una="un instituto" href="../index.html#contacto">Pedir este sistema <svg class="ico arrow" aria-hidden="true"><use href="#i-out"/></svg></a>
+        </div>
+        <div class="fachada" aria-hidden="true">
+            <svg class="fachada__hilos" viewBox="0 0 120 90"><g><path pathLength="1" d="M18 17Q38 17 60 50"/></g><g><path pathLength="1" d="M102 17Q82 17 60 50"/></g><g><path pathLength="1" d="M7 45Q38 45 60 50"/></g><g><path pathLength="1" d="M113 45Q82 45 60 50"/></g><g><path pathLength="1" d="M15 74Q38 74 60 50"/></g><g><path pathLength="1" d="M105 74Q82 74 60 50"/></g></svg>
+            <img src="../assets/fachadas/institutos.webp" srcset="../assets/fachadas/institutos-640.webp 640w, ../assets/fachadas/institutos.webp 1200w" sizes="(max-width: 560px) 210px, (max-width: 900px) 420px, 600px" alt="" width="1200" height="900" loading="lazy" decoding="async" />
+            <span class="nodo" style="left:15.0%;top:18.9%"><svg class="ico" aria-hidden="true"><use href="#u-tablero"/></svg><b>Campañas</b></span><span class="nodo" style="left:85.0%;top:18.9%"><svg class="ico" aria-hidden="true"><use href="#u-web"/></svg><b>Inscripción</b></span><span class="nodo" style="left:5.8%;top:50.0%"><svg class="ico" aria-hidden="true"><use href="#u-ficha"/></svg><b>Aula virtual</b></span><span class="nodo" style="left:94.2%;top:50.0%"><svg class="ico" aria-hidden="true"><use href="#u-agenda"/></svg><b>Horarios</b></span><span class="nodo" style="left:12.5%;top:82.2%"><svg class="ico" aria-hidden="true"><use href="#u-cobro"/></svg><b>Cuotas</b></span><span class="nodo" style="left:87.5%;top:82.2%"><svg class="ico" aria-hidden="true"><use href="#u-chat"/></svg><b>Agente de IA</b></span>
+          </div>
+      </div>
+    </section>
+
+    <section class="section empezar theme-light" id="empezar">
+      <div class="container empezar__grid">
+        <div>
+          <h2 class="h2">Empezaríamos por <span class="dim">la inscripción y las cuotas.</span></h2>
+          <p class="lead">Es donde se junta el trabajo cada inicio de curso. Con los alumnos ya cargados, el aula virtual y los horarios parten completos.</p>
+          <a class="btn btn--dark btn--lg" href="https://lumenlabs.lat/formulario" target="_blank" rel="noopener">Pedir diagnóstico gratis <svg class="ico arrow" aria-hidden="true"><use href="#i-out"/></svg></a>
+        </div>
+        <ol>
+          <li><h3>Diagnóstico</h3><p>Conversamos 30 minutos, sin costo, para entender cómo trabajas.</p></li>
+          <li><h3>Propuesta</h3><p>Recibes qué se construye, en qué orden y en cuánto tiempo.</p></li>
+          <li><h3>Construcción</h3><p>Un flujo simple puede estar operando en 2 semanas. Una integración de varios sistemas toma entre 4 y 8.</p></li>
+          <li><h3>Acompañamiento</h3><p>Monitoreamos las primeras semanas y respondemos cualquier incidencia en menos de 24 horas.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section faq theme-light" id="preguntas">
+      <div class="container">
+        <h2 class="h2">Preguntas frecuentes</h2>
+        <div class="faq__lista">
+          <details class="faq__item">
+            <summary>¿Sirve para clases presenciales?<span aria-hidden="true"></span></summary>
+            <p>Sí. El aula virtual es opcional. Inscripción, horarios, asistencia y cuotas funcionan igual en modalidad presencial.</p>
+          </details>
+          <details class="faq__item">
+            <summary>¿Puedo cargar a mis alumnos actuales?<span aria-hidden="true"></span></summary>
+            <p>Sí. Con una planilla de alumnos, cursos y saldos hacemos la carga inicial y la revisamos contigo.</p>
+          </details>
+          <details class="faq__item">
+            <summary>¿Los padres pueden ver el avance?<span aria-hidden="true"></span></summary>
+            <p>Sí. Se puede dar un acceso para padres con notas, asistencia y cuotas.</p>
+          </details>
+          <details class="faq__item">
+            <summary>¿Cuándo conviene empezar?<span aria-hidden="true"></span></summary>
+            <p>Antes de tu próximo periodo de inscripciones, para que el curso arranque con los datos completos.</p>
+          </details>
+        </div>
+        <p class="faq__mas">¿Tienes otra duda? <a class="link" data-wa="Hola Lumen Labs, tengo un instituto y una pregunta:" href="../index.html#contacto">Escríbenos por WhatsApp</a></p>
       </div>
     </section>
 
     <section class="section otros">
       <div class="container">
-        <h2 class="h2">Otros negocios <span class="dim">por recorrer.</span></h2>
+        <h2 class="h2">Otros negocios</h2>
         <ul>
-          <li><a href="clinicas.html"><img src="../assets/fachadas/clinicas.webp" alt="" width="1200" height="900" loading="lazy" /><span>Clínicas y consultorios</span></a></li>
-          <li><a href="veterinarias.html"><img src="../assets/fachadas/veterinarias.webp" alt="" width="1200" height="900" loading="lazy" /><span>Veterinarias y pet shops</span></a></li>
-          <li><a href="restaurantes.html"><img src="../assets/fachadas/restaurantes.webp" alt="" width="1200" height="900" loading="lazy" /><span>Restaurantes y cafés</span></a></li>
-          <li><a href="tiendas.html"><img src="../assets/fachadas/tiendas.webp" alt="" width="1200" height="900" loading="lazy" /><span>Tiendas y comercios</span></a></li>
-          <li><a href="distribuidoras.html"><img src="../assets/fachadas/distribuidoras.webp" alt="" width="1200" height="900" loading="lazy" /><span>Distribuidoras y mayoristas</span></a></li>
-          <li><a href="inmobiliarias.html"><img src="../assets/fachadas/inmobiliarias.webp" alt="" width="1200" height="900" loading="lazy" /><span>Inmobiliarias y constructoras</span></a></li>
-          <li><a href="servicios.html"><img src="../assets/fachadas/servicios.webp" alt="" width="1200" height="900" loading="lazy" /><span>Estudios y servicios profesionales</span></a></li>
+          <li><a href="clinicas.html"><img src="../assets/fachadas/clinicas-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async" /><span>Clínicas y consultorios</span></a></li>
+          <li><a href="veterinarias.html"><img src="../assets/fachadas/veterinarias-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async" /><span>Veterinarias y pet shops</span></a></li>
+          <li><a href="restaurantes.html"><img src="../assets/fachadas/restaurantes-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async" /><span>Restaurantes y cafés</span></a></li>
+          <li><a href="tiendas.html"><img src="../assets/fachadas/tiendas-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async" /><span>Tiendas y comercios</span></a></li>
+          <li><a href="distribuidoras.html"><img src="../assets/fachadas/distribuidoras-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async" /><span>Distribuidoras y mayoristas</span></a></li>
+          <li><a href="inmobiliarias.html"><img src="../assets/fachadas/inmobiliarias-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async" /><span>Inmobiliarias y constructoras</span></a></li>
+          <li><a href="servicios.html"><img src="../assets/fachadas/servicios-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async" /><span>Estudios y servicios profesionales</span></a></li>
         </ul>
       </div>
     </section>
@@ -160,12 +325,12 @@
     <div class="container">
       <div class="footer__top">
         <div class="footer__brand">
-          <img src="../assets/logo-horizontal.png" alt="Lumen Labs" width="347" height="160" />
+          <img src="../assets/logo-horizontal.webp" alt="Lumen Labs" width="347" height="160" loading="lazy" decoding="async" />
           <p>La luz que tu negocio necesita.</p>
         </div>
         <nav class="footer__nav" aria-label="Pie de página">
           <a href="../index.html#como-funciona">Cómo funciona</a>
-          <a href="../index.html#rubros">Tu rubro</a>
+          <a href="../index.html#rubros">Tu negocio</a>
           <a href="../index.html#servicios">Servicios</a>
           <a href="../index.html#faq">Preguntas</a>
           <a href="https://www.instagram.com/lumen_labss/" target="_blank" rel="noopener">Instagram</a>
@@ -180,6 +345,5 @@
     </div>
   </footer>
 
-  <script src="../rubro.js"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Página de cada rubro: al bajar, cada pieza se conecta con el negocio
+   Página de cada rubro
    ========================================================================== */
 (() => {
   const WHATSAPP = "59177229145";
@@ -9,50 +9,41 @@
 
   $("#year").textContent = new Date().getFullYear();
   $$("[data-wa]").forEach((a) => wa(a, a.dataset.wa || "Hola Lumen Labs, quiero conversar sobre mi negocio."));
-  $$('a[href^="#"]').forEach((a) => a.addEventListener("click", (e) => {
-    const el = $(a.getAttribute("href"));
-    if (!el) return;
-    e.preventDefault();
-    el.scrollIntoView({ behavior: QUIETO ? "auto" : "smooth", block: el.classList.contains("paso") ? "end" : "start" });
-  }));
 
-  const viaje = $(".viaje"), pasos = $$(".paso", viaje), arma = $("[data-arma]"), pedir = $("[data-pedir]");
-  const escena = $(".fachada", viaje), nodos = $$(".nodo", escena), hilos = $$("g", escena), foto = $("img", escena);
-  const llaves = $$("input", arma);
-  let actual = -1;
+  // Enciende las piezas indicadas alrededor de una fachada
+  const encender = (escena, on) => {
+    const nodos = $$(".nodo", escena), hilos = $$("g", escena);
+    escena.style.setProperty("--luz", on.length / nodos.length);
+    [nodos, hilos].forEach((l) => l.forEach((n, i) => n.classList.toggle("is-on", on.includes(i))));
+  };
 
-  // Cada pantalla de ejemplo entra por partes la primera vez que se ve
-  if (!QUIETO) {
-    viaje.classList.add("se-mueve");
-    $$(".ui", viaje).forEach((ui) => $$("p, li, i, time, .ui-qr svg, .ui-chat > div, .ui-web > div", ui).forEach((x, i) => x.style.setProperty("--i", i)));
+  // Portada: las piezas se conectan una tras otra
+  const portada = $(".port .fachada"), todas = [0, 1, 2, 3, 4, 5];
+  if (QUIETO) encender(portada, todas);
+  else {
+    encender(portada, []);
+    const conectar = () => todas.forEach((i) => setTimeout(() => encender(portada, todas.slice(0, i + 1)), 500 + i * 220));
+    // Si el navegador preparó la página por adelantado, espera a que la persona la abra
+    if (document.prerendering) document.addEventListener("prerenderingchange", conectar, { once: true });
+    else conectar();
   }
-  // Enciende las piezas indicadas y conecta la actual con el negocio
-  const encender = (on, ahora) => {
-    escena.style.setProperty("--luz", 0.35 + (0.65 * on.length) / nodos.length);
-    [nodos, hilos].forEach((l) => l.forEach((n, i) => { n.classList.toggle("is-on", on.includes(i)); n.classList.toggle("is-now", i === ahora); }));
-    if (ahora >= 0 && !QUIETO) foto.animate([{ scale: 1 }, { scale: 1.025, offset: 0.4 }, { scale: 1 }], { duration: 600, delay: 350, easing: "ease-in-out" });
+
+  // Cada pantalla de ejemplo se arma por partes la primera vez que se ve
+  if (!QUIETO && "IntersectionObserver" in window) {
+    document.documentElement.classList.add("se-mueve");
+    $$(".ui").forEach((ui) => $$("p, li, i, time, .ui-qr svg, .ui-chat > div, .ui-web > div", ui).forEach((x, i) => x.style.setProperty("--i", i)));
+    const io = new IntersectionObserver((l) => l.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-vista"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -22% 0px" });
+    $$("[data-ve]").forEach((x) => io.observe(x));
+  }
+
+  // Arma tu sistema: los interruptores encienden la fachada y escriben el mensaje
+  const arma = $("[data-arma]"), pedir = $("[data-pedir]"), llaves = $$("input", arma);
+  const actualizar = () => {
+    const on = llaves.filter((l) => l.checked);
+    encender($(".fachada", arma), on.map((l) => +l.value));
+    const lista = on.map((l) => `- ${l.closest("label").textContent.trim()}`).join("\n");
+    wa(pedir, on.length ? `Hola Lumen Labs, tengo ${pedir.dataset.una} y quiero encender esto:\n${lista}\n\n¿Por dónde empezamos?` : `Hola Lumen Labs, tengo ${pedir.dataset.una} y no sé por dónde empezar.`);
   };
-  const aplicar = () => {
-    if (pasos[actual] === arma) return encender(llaves.filter((l) => l.checked).map((l) => +l.value), -1);
-    encender(nodos.map((_, i) => i).filter((i) => i < actual), actual - 1);
-  };
-  const revisar = () => {
-    let n = 0;
-    pasos.forEach((p, i) => { if (p.getBoundingClientRect().top < innerHeight * 0.55) n = i; });
-    if (n === actual) return;
-    actual = n;
-    viaje.classList.toggle("en-intro", n === 0);
-    pasos.slice(0, n + 1).forEach((p) => p.classList.add("is-vista"));
-    aplicar();
-  };
-  const actualizarPedido = () => {
-    const l = llaves.filter((x) => x.checked).map((x) => `- ${x.closest("label").textContent.trim()}`);
-    wa(pedir, l.length ? `Hola Lumen Labs, tengo ${pedir.dataset.una} y quiero encender esto:\n${l.join("\n")}\n\n¿Por dónde empezamos?` : `Hola Lumen Labs, tengo ${pedir.dataset.una} y no sé por dónde empezar.`);
-    if (pasos[actual] === arma) aplicar();
-  };
-  llaves.forEach((l) => l.addEventListener("change", actualizarPedido));
-  actualizarPedido();
-  revisar();
-  addEventListener("scroll", revisar, { passive: true });
-  addEventListener("resize", revisar);
+  llaves.forEach((l) => l.addEventListener("change", actualizar));
+  actualizar();
 })();

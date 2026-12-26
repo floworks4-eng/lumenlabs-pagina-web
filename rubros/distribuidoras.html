@@ -4,19 +4,20 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Software para distribuidoras y mayoristas | Lumen Labs</title>
-  <meta name="description" content="Pedidos, almacén, rutas y cobranza en un mismo sistema, desde que el cliente pide hasta que paga." />
+  <meta name="description" content="Creamos el sistema que une a vendedores, almacén, choferes y cobranza." />
   <meta name="theme-color" content="#110c08" />
-  <meta property="og:title" content="Tu distribuidora, con todo encendido. | Lumen Labs" />
-  <meta property="og:description" content="Pedidos, almacén, rutas y cobranza en un mismo sistema, desde que el cliente pide hasta que paga." />
+  <meta property="og:title" content="Tu distribuidora conectada, del pedido al cobro." />
+  <meta property="og:description" content="Creamos el sistema que une a vendedores, almacén, choferes y cobranza." />
   <meta property="og:url" content="https://lumenlabs.lat/rubros/distribuidoras.html" />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://lumenlabs.lat/assets/hero-2.jpg" />
   <link rel="canonical" href="https://lumenlabs.lat/rubros/distribuidoras.html" />
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400&family=Inter:wght@400;500;600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css" />
+  <link rel="preload" as="font" type="font/woff2" href="../assets/fuentes/outfit.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="../assets/fuentes/inter.woff2" crossorigin />
+  <script defer src="../rubro.js"></script>
+  <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*rubros/*"},"eagerness":"moderate"}]}</script>
 </head>
 <body>
   <a class="skip" href="#main">Saltar al contenido</a>
@@ -24,6 +25,8 @@
     <symbol id="i-out" viewBox="0 0 16 16"><path d="M4.500 11.500l7-7M5.500 4.500h6v6"/></symbol>
     <symbol id="i-check" viewBox="0 0 16 16"><path d="M3.500 8.500l3 3 6-7"/></symbol>
     <symbol id="i-down" viewBox="0 0 16 16"><path d="M8 3v10M4 9l4 4 4-4"/></symbol>
+    <symbol id="u-cuaderno" viewBox="0 0 24 24"><rect x="5.5" y="3.5" width="14" height="17" rx="2"/><path d="M3.5 7.5h4M3.5 12h4M3.5 16.5h4M11 8.5h5M11 12h5"/></symbol>
+    <symbol id="u-cuentas" viewBox="0 0 24 24"><rect x="4.5" y="3.5" width="15" height="17" rx="2.5"/><path d="M8 7.5h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h4"/></symbol>
     <symbol id="u-web" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3 9h18M6 6.8h.01M8.5 6.8h.01M7 13h5M7 16h3"/></symbol>
     <symbol id="u-agenda" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/></symbol>
     <symbol id="u-chat" viewBox="0 0 24 24"><path d="M20.5 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.4a8 8 0 1 1 15-4.1zM9 11.5h.01M12.5 11.5h.01M16 11.5h.01"/></symbol>
@@ -38,83 +41,142 @@
 
   <header class="nav glass">
     <a class="nav__brand" href="../index.html" aria-label="Lumen Labs, inicio">
-      <img src="../assets/isotipo.png" alt="" width="112" height="256" />
+      <img src="../assets/isotipo.webp" alt="" width="112" height="256" />
       <span>Lumen <b>Labs</b></span>
     </a>
     <nav class="nav__links" aria-label="Principal">
-      <a href="../index.html#rubros">Otros rubros</a>
-      <a href="../index.html#servicios">Servicios</a>
-      <a href="../index.html#faq">Preguntas</a>
+      <a href="#soluciones">Soluciones</a>
+      <a href="#beneficios">Beneficios</a>
+      <a href="#empezar">Cómo empezar</a>
+      <a href="#preguntas">Preguntas</a>
     </nav>
     <a class="btn btn--flame btn--sm" data-wa="Hola Lumen Labs, tengo una distribuidora y quiero ver qué podemos construir." href="../index.html#contacto">Hablemos <svg class="ico arrow" aria-hidden="true"><use href="#i-out"/></svg></a>
   </header>
 
   <main id="main">
-    <section class="viaje en-intro" data-negocio="distribuidoras" aria-label="Lo que podemos construir para una distribuidora">
-      <div class="viaje__escena"><div class="fachada" aria-hidden="true">
-            <svg class="fachada__hilos" viewBox="0 0 120 90"><g><path pathLength="1" d="M18 17Q38 17 60 50"/><path class="pulso" pathLength="1" d="M18 17Q38 17 60 50"/></g><g><path pathLength="1" d="M102 17Q82 17 60 50"/><path class="pulso" pathLength="1" d="M102 17Q82 17 60 50"/></g><g><path pathLength="1" d="M7 45Q38 45 60 50"/><path class="pulso" pathLength="1" d="M7 45Q38 45 60 50"/></g><g><path pathLength="1" d="M113 45Q82 45 60 50"/><path class="pulso" pathLength="1" d="M113 45Q82 45 60 50"/></g><g><path pathLength="1" d="M15 74Q38 74 60 50"/><path class="pulso" pathLength="1" d="M15 74Q38 74 60 50"/></g><g><path pathLength="1" d="M105 74Q82 74 60 50"/><path class="pulso" pathLength="1" d="M105 74Q82 74 60 50"/></g></svg>
-            <img src="../assets/fachadas/distribuidoras.webp" alt="" width="1200" height="900" />
-            <span class="nodo" style="left:15.0%;top:18.9%"><svg class="ico" aria-hidden="true"><use href="#u-chat"/></svg></span><span class="nodo" style="left:85.0%;top:18.9%"><svg class="ico" aria-hidden="true"><use href="#u-web"/></svg></span><span class="nodo" style="left:5.8%;top:50.0%"><svg class="ico" aria-hidden="true"><use href="#u-stock"/></svg></span><span class="nodo" style="left:94.2%;top:50.0%"><svg class="ico" aria-hidden="true"><use href="#u-kanban"/></svg></span><span class="nodo" style="left:12.5%;top:82.2%"><svg class="ico" aria-hidden="true"><use href="#u-mapa"/></svg></span><span class="nodo" style="left:87.5%;top:82.2%"><svg class="ico" aria-hidden="true"><use href="#u-ficha"/></svg></span>
-          </div></div>
-      <div class="viaje__pasos">
-        <div class="paso paso--intro"><div class="container"><div class="paso__caja">
-          <h1>Tu distribuidora, <span class="serif-accent">con todo encendido.</span></h1>
-          <p>Pedidos, almacén, rutas y cobranza en un mismo sistema, desde que el cliente pide hasta que paga.</p>
+    <section class="port">
+      <div class="container port__grid">
+        <div>
+          <h1>Tu distribuidora conectada, del pedido al cobro.</h1>
+          <p class="lead">Creamos el sistema que une a vendedores, almacén, choferes y cobranza.</p>
           <div class="btns">
-            <a class="btn btn--flame btn--lg" href="#paso-1">Encender las luces <svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></a>
+            <a class="btn btn--flame btn--lg" data-wa="Hola Lumen Labs, tengo una distribuidora y quiero ver qué podemos construir." href="../index.html#contacto">Hablemos de tu distribuidora <svg class="ico arrow" aria-hidden="true"><use href="#i-out"/></svg></a>
+            <a class="btn btn--glass btn--lg glass" href="#soluciones">Ver soluciones <svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></a>
           </div>
-        </div></div></div>
-        <article class="paso" id="paso-1"><div class="container"><div class="paso__caja paso__carta">
-          <h2>Pedidos desde WhatsApp al sistema</h2>
-          <p>Tus clientes piden como siempre: texto, audio o foto de la lista. El pedido queda escrito y listo para revisar.</p>
-          <div class="ui" aria-hidden="true"><div class="ui-chat"><p class="yo">Audio de 0:14</p><p class="">Anoté 10 cajas de aceite y 5 de arroz para mañana. ¿Está bien?</p><p class="yo">Sí, gracias</p><div><b>Pedido de Tienda Mary</b><span class="chip chip--ok">Por revisar</span></div></div></div>
-        </div></div></article>
-        <article class="paso" id="paso-2"><div class="container"><div class="paso__caja paso__carta">
-          <h2>Portal para clientes y vendedores</h2>
-          <p>Cada cliente ve sus precios y repite su último pedido. Tu vendedor toma pedidos en la calle desde el celular.</p>
-          <div class="ui" aria-hidden="true"><div class="ui__barra"><span>pedidos.tudistribuidora.com</span></div><div class="ui-web"><div><strong>Repite tu último pedido</strong><em>Pedir de nuevo</em></div><ul><li>Aceite 1 L<b>10 cajas</b></li><li>Arroz 5 kg<b>5 bolsas</b></li><li>Azúcar<b>8 bolsas</b></li></ul></div></div>
-        </div></div></article>
-        <article class="paso" id="paso-3"><div class="container"><div class="paso__caja paso__carta">
-          <h2>Almacén con lotes y vencimientos</h2>
-          <p>Existencias por ubicación, lote y fecha. Sale primero lo que vence primero.</p>
-          <div class="ui" aria-hidden="true"><div class="ui__barra">Almacén central<span>Por lote</span></div><ul class="ui__cuerpo ui-stock"><li><p><span>Aceite 1 L</span><b>340 cajas</b></p><u style="--w:82%"></u></li><li class="bajo"><p><span>Arroz 5 kg</span><b>46 bolsas</b></p><u style="--w:20%"></u></li><li><p><span>Azúcar</span><b>150 bolsas</b></p><u style="--w:58%"></u></li></ul></div>
-        </div></div></article>
-        <article class="paso" id="paso-4"><div class="container"><div class="paso__caja paso__carta">
-          <h2>Preparación de pedidos</h2>
-          <p>El equipo de almacén ve qué juntar y en qué orden. Lo que falta se avisa antes de que salga el camión.</p>
-          <div class="ui" aria-hidden="true"><div class="ui__barra">Salidas de mañana<span>Zona Sur</span></div><div class="ui__cuerpo ui-kan"><div><strong>Por juntar</strong><p class="hot">Tienda Mary</p><p class="">Mercado Rosas</p></div><div><strong>Listo</strong><p class="">Minimarket Sol</p></div><div><strong>Cargado</strong><p class="ok">Tienda Luz</p><p class="ok">Kiosco 12</p></div></div></div>
-        </div></div></article>
-        <article class="paso" id="paso-5"><div class="container"><div class="paso__caja paso__carta">
-          <h2>Rutas y entregas</h2>
-          <p>Las paradas ordenadas en el mapa y la entrega confirmada con foto o firma desde el celular del chofer.</p>
-          <div class="ui" aria-hidden="true"><div class="ui__barra">Ruta Zona Sur<span>Camión 2</span></div><div class="ui-mapa"><svg viewBox="0 0 400 128" fill="none"><path fill="#f0e8da" d="M0 0h400v128H0z"/><path stroke="#fff" stroke-width="11" d="M-5 34 410 66M-5 104 410 96M70-5 96 135M190-5 176 135M318-5 300 135"/><path stroke="#ee7308" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 9" d="M90 101 78 40 181 48 178 100 304 98 310 59"/><circle cx="90" cy="101" r="8" fill="#1a1a1a"/><circle cx="181" cy="48" r="8" fill="#4f8a57"/><circle class="ruta" r="10" fill="#ee7308" stroke="#fff" stroke-width="3"/></svg></div><div class="ui__cuerpo"><ul class="ui-filas"><li><span>Tienda Mary</span><span class="chip chip--hot">Siguiente</span></li><li><span>Minimarket Sol</span><span class="chip chip--ok">Entregado</span></li></ul></div></div>
-        </div></div></article>
-        <article class="paso" id="paso-6"><div class="container"><div class="paso__caja paso__carta">
-          <h2>Cobranza y crédito</h2>
-          <p>Quién debe, cuánto y desde cuándo. Los recordatorios salen solos y el vendedor ve el límite de crédito antes de vender.</p>
-          <div class="ui" aria-hidden="true"><div class="ui__barra">Cuentas por cobrar<span>Esta semana</span></div><div class="ui__cuerpo"><ul class="ui-filas"><li><span>Mercado Rosas</span><span class="chip chip--hot">Vence hoy</span></li><li><span>Tienda Luz</span><span class="chip chip--ok">Pagado</span></li><li><span>Kiosco 12</span><span class="chip">En 6 días</span></li></ul></div></div>
-        </div></div></article>
-        <div class="paso" id="arma" data-arma><div class="container"><div class="paso__caja paso__carta">
-          <h2>Arma tu sistema</h2>
-          <p>Enciende solo lo que necesitas hoy. Lo demás se puede sumar después.</p>
-          <ul class="arma">
-            <li><label><input type="checkbox" role="switch" value="0" checked /><span>Pedidos desde WhatsApp al sistema</span></label></li>
-            <li><label><input type="checkbox" role="switch" value="1" checked /><span>Portal para clientes y vendedores</span></label></li>
-            <li><label><input type="checkbox" role="switch" value="2" checked /><span>Almacén con lotes y vencimientos</span></label></li>
-            <li><label><input type="checkbox" role="switch" value="3" checked /><span>Preparación de pedidos</span></label></li>
-            <li><label><input type="checkbox" role="switch" value="4" checked /><span>Rutas y entregas</span></label></li>
-            <li><label><input type="checkbox" role="switch" value="5" checked /><span>Cobranza y crédito</span></label></li>
-          </ul>
-          <a class="btn btn--flame btn--lg btn--block" data-pedir data-una="una distribuidora" href="../index.html#contacto">Pedir este sistema <svg class="ico arrow" aria-hidden="true"><use href="#i-out"/></svg></a>
-          <p class="viaje__nota">Se abre WhatsApp con tu lista. Las pantallas del recorrido son ejemplos.</p>
-        </div></div></div>
+        </div>
+        <div class="fachada" aria-hidden="true">
+            <svg class="fachada__hilos" viewBox="0 0 120 90"><g><path pathLength="1" d="M18 17Q38 17 60 50"/></g><g><path pathLength="1" d="M102 17Q82 17 60 50"/></g><g><path pathLength="1" d="M7 45Q38 45 60 50"/></g><g><path pathLength="1" d="M113 45Q82 45 60 50"/></g><g><path pathLength="1" d="M15 74Q38 74 60 50"/></g><g><path pathLength="1" d="M105 74Q82 74 60 50"/></g></svg>
+            <img src="../assets/fachadas/distribuidoras.webp" srcset="../assets/fachadas/distribuidoras-640.webp 640w, ../assets/fachadas/distribuidoras.webp 1200w" sizes="(max-width: 560px) 210px, (max-width: 900px) 420px, 600px" alt="" width="1200" height="900" fetchpriority="high" decoding="async" />
+            <span class="nodo" style="left:15.0%;top:18.9%"><svg class="ico" aria-hidden="true"><use href="#u-chat"/></svg><b>Pedidos</b></span><span class="nodo" style="left:85.0%;top:18.9%"><svg class="ico" aria-hidden="true"><use href="#u-web"/></svg><b>Portal</b></span><span class="nodo" style="left:5.8%;top:50.0%"><svg class="ico" aria-hidden="true"><use href="#u-stock"/></svg><b>Almacén</b></span><span class="nodo" style="left:94.2%;top:50.0%"><svg class="ico" aria-hidden="true"><use href="#u-kanban"/></svg><b>Preparación</b></span><span class="nodo" style="left:12.5%;top:82.2%"><svg class="ico" aria-hidden="true"><use href="#u-mapa"/></svg><b>Rutas</b></span><span class="nodo" style="left:87.5%;top:82.2%"><svg class="ico" aria-hidden="true"><use href="#u-ficha"/></svg><b>Cobranza</b></span>
+          </div>
       </div>
     </section>
 
-    <section class="section suma theme-light">
-      <div class="container suma__grid">
-        <div>
-          <h2 class="h2">También se <span class="dim">puede sumar.</span></h2>
+    <section class="section hoy theme-light">
+      <div class="container">
+        <h2 class="h2">¿Te pasa esto <span class="dim">en tu distribuidora?</span></h2>
+        <ul class="hoy__lista">
+          <li data-ve><h3>Los pedidos se copian del chat a una planilla</h3><p><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>El pedido entra al sistema tal como llega: texto, audio o foto.</span></p></li>
+          <li data-ve><h3>El almacén arma con papeles</h3><p><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Una lista clara de qué juntar, dónde está y en qué orden.</span></p></li>
+          <li data-ve><h3>La mercadería vence sin que nadie lo note</h3><p><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Lotes y fechas a la vista. Sale primero lo que vence antes.</span></p></li>
+          <li data-ve><h3>Los choferes llaman para pedir direcciones</h3><p><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>La ruta ordenada en el celular, con la entrega confirmada.</span></p></li>
+          <li data-ve><h3>No se sabe cuánto deben los clientes</h3><p><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Saldos y límites de crédito al día, con recordatorios automáticos.</span></p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section piezas" id="soluciones">
+      <div class="container">
+        <h2 class="h2">Así ayudamos <span class="dim">a tu distribuidora.</span></h2>
+        <nav class="piezas__ir" aria-label="Soluciones">
+          <a href="#pieza-1"><svg class="ico" aria-hidden="true"><use href="#u-chat"/></svg>Pedidos</a>
+          <a href="#pieza-2"><svg class="ico" aria-hidden="true"><use href="#u-web"/></svg>Portal</a>
+          <a href="#pieza-3"><svg class="ico" aria-hidden="true"><use href="#u-stock"/></svg>Almacén</a>
+          <a href="#pieza-4"><svg class="ico" aria-hidden="true"><use href="#u-kanban"/></svg>Preparación</a>
+          <a href="#pieza-5"><svg class="ico" aria-hidden="true"><use href="#u-mapa"/></svg>Rutas</a>
+          <a href="#pieza-6"><svg class="ico" aria-hidden="true"><use href="#u-ficha"/></svg>Cobranza</a>
+        </nav>
+        <article class="pieza" id="pieza-1" data-ve>
+          <div class="pieza__texto">
+            <h3>Pedidos desde WhatsApp al sistema</h3>
+            <p class="pieza__gana">Tu equipo revisa pedidos, ya no los transcribe.</p>
+            <p>Tus clientes piden como siempre: texto, audio o foto de la lista. El pedido queda escrito y listo para revisar.</p>
+            <ul class="lista">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Lectura de textos, audios y fotos</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Revisión antes de confirmar</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Precios según el cliente</li>
+            </ul>
+          </div>
+          <div class="pieza__vista"><div class="ui" aria-hidden="true"><div class="ui-chat"><p class="yo">Audio de 0:14</p><p class="">Anoté 10 cajas de aceite y 5 de arroz para mañana. ¿Está bien?</p><p class="yo">Sí, gracias</p><div><b>Pedido de Tienda Mary</b><span class="chip chip--ok">Por revisar</span></div></div></div></div>
+        </article>
+        <article class="pieza" id="pieza-2" data-ve>
+          <div class="pieza__texto">
+            <h3>Portal para clientes y vendedores</h3>
+            <p class="pieza__gana">El cliente pide cuando quiere y el vendedor visita para vender.</p>
+            <p>Cada cliente ve sus precios y repite su último pedido. Tu vendedor toma pedidos en la calle desde el celular.</p>
+            <ul class="lista">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Catálogo con precios propios</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Repetir el último pedido</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Vista para vendedores en la calle</li>
+            </ul>
+          </div>
+          <div class="pieza__vista"><div class="ui" aria-hidden="true"><div class="ui__barra"><span>pedidos.tudistribuidora.com</span></div><div class="ui-web"><div><strong>Repite tu último pedido</strong><em>Pedir de nuevo</em></div><ul><li>Aceite 1 L<b>10 cajas</b></li><li>Arroz 5 kg<b>5 bolsas</b></li><li>Azúcar<b>8 bolsas</b></li></ul></div></div></div>
+        </article>
+        <article class="pieza" id="pieza-3" data-ve>
+          <div class="pieza__texto">
+            <h3>Almacén con lotes y vencimientos</h3>
+            <p class="pieza__gana">Lo que dice el sistema es lo que hay en el estante.</p>
+            <p>Existencias por ubicación, lote y fecha. Sale primero lo que vence primero.</p>
+            <ul class="lista">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Ubicación, lote y vencimiento</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Entradas, salidas y mermas</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Conteos desde el celular</li>
+            </ul>
+          </div>
+          <div class="pieza__vista"><div class="ui" aria-hidden="true"><div class="ui__barra">Almacén central<span>Por lote</span></div><ul class="ui__cuerpo ui-stock"><li><p><span>Aceite 1 L</span><b>340 cajas</b></p><u style="--w:82%"></u></li><li class="bajo"><p><span>Arroz 5 kg</span><b>46 bolsas</b></p><u style="--w:20%"></u></li><li><p><span>Azúcar</span><b>150 bolsas</b></p><u style="--w:58%"></u></li></ul></div></div>
+        </article>
+        <article class="pieza" id="pieza-4" data-ve>
+          <div class="pieza__texto">
+            <h3>Preparación de pedidos</h3>
+            <p class="pieza__gana">El camión sale con lo que el cliente pidió.</p>
+            <p>El equipo de almacén ve qué juntar y en qué orden. Lo que falta se avisa antes de que salga el camión.</p>
+            <ul class="lista">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Pedidos agrupados por ruta</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Faltantes avisados a tiempo</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Control antes de cargar</li>
+            </ul>
+          </div>
+          <div class="pieza__vista"><div class="ui" aria-hidden="true"><div class="ui__barra">Salidas de mañana<span>Zona Sur</span></div><div class="ui__cuerpo ui-kan"><div><strong>Por juntar</strong><p class="hot">Tienda Mary</p><p class="">Mercado Rosas</p></div><div><strong>Listo</strong><p class="">Minimarket Sol</p></div><div><strong>Cargado</strong><p class="ok">Tienda Luz</p><p class="ok">Kiosco 12</p></div></div></div></div>
+        </article>
+        <article class="pieza" id="pieza-5" data-ve>
+          <div class="pieza__texto">
+            <h3>Rutas y entregas</h3>
+            <p class="pieza__gana">Sabes qué se entregó sin llamar al chofer.</p>
+            <p>Las paradas ordenadas en el mapa y la entrega confirmada con foto o firma desde el celular del chofer.</p>
+            <ul class="lista">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Paradas ordenadas en el mapa</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Foto o firma de entrega</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Seguimiento desde la oficina</li>
+            </ul>
+          </div>
+          <div class="pieza__vista"><div class="ui" aria-hidden="true"><div class="ui__barra">Ruta Zona Sur<span>Camión 2</span></div><div class="ui-mapa"><svg viewBox="0 0 400 128" fill="none"><path fill="#f0e8da" d="M0 0h400v128H0z"/><path stroke="#fff" stroke-width="11" d="M-5 34 410 66M-5 104 410 96M70-5 96 135M190-5 176 135M318-5 300 135"/><path stroke="#ee7308" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 9" d="M90 101 78 40 181 48 178 100 304 98 310 59"/><circle cx="90" cy="101" r="8" fill="#1a1a1a"/><circle cx="181" cy="48" r="8" fill="#4f8a57"/><circle class="ruta" r="10" fill="#ee7308" stroke="#fff" stroke-width="3"/></svg></div><div class="ui__cuerpo"><ul class="ui-filas"><li><span>Tienda Mary</span><span class="chip chip--hot">Siguiente</span></li><li><span>Minimarket Sol</span><span class="chip chip--ok">Entregado</span></li></ul></div></div></div>
+        </article>
+        <article class="pieza" id="pieza-6" data-ve>
+          <div class="pieza__texto">
+            <h3>Cobranza y crédito</h3>
+            <p class="pieza__gana">Cobras antes y decides a quién seguir dando crédito.</p>
+            <p>Quién debe, cuánto y desde cuándo. Los recordatorios salen solos y el vendedor ve el límite de crédito antes de vender.</p>
+            <ul class="lista">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Saldos por cliente y antigüedad</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Límite de crédito al vender</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Recordatorios automáticos</li>
+            </ul>
+          </div>
+          <div class="pieza__vista"><div class="ui" aria-hidden="true"><div class="ui__barra">Cuentas por cobrar<span>Esta semana</span></div><div class="ui__cuerpo"><ul class="ui-filas"><li><span>Mercado Rosas</span><span class="chip chip--hot">Vence hoy</span></li><li><span>Tienda Luz</span><span class="chip chip--ok">Pagado</span></li><li><span>Kiosco 12</span><span class="chip">En 6 días</span></li></ul></div></div></div>
+        </article>
+        <p class="piezas__nota">Las pantallas son ejemplos. La tuya se diseña con tus pasos y tus nombres.</p>
+        <div class="extra">
+          <h3>También podemos sumar</h3>
           <ul>
             <li>Listas de precios por tipo de cliente</li>
             <li>Compras y reposición a proveedores</li>
@@ -123,26 +185,129 @@
             <li>Conexión con el sistema contable que ya usas</li>
           </ul>
         </div>
-        <div class="suma__uno">
-          <h2>Empezaríamos por los pedidos que hoy llegan por WhatsApp.</h2>
-          <p>Es donde más se copia a mano. Cuando el pedido nace ordenado, almacén, rutas y cobranza trabajan con el mismo dato.</p>
-          <p>Un flujo simple puede estar operando en 2 semanas. Una integración de varios sistemas toma entre 4 y 8.</p>
-          <a class="btn btn--lg" href="https://lumenlabs.lat/formulario" target="_blank" rel="noopener">Pedir diagnóstico gratis <svg class="ico arrow" aria-hidden="true"><use href="#i-out"/></svg></a>
+      </div>
+    </section>
+
+    <section class="section benef theme-light" id="beneficios">
+      <div class="container">
+        <h2 class="h2">Lo que cambia <span class="dim">para cada persona.</span></h2>
+        <div class="benef__grid">
+          <div>
+            <h3>Para ti</h3>
+            <ul class="lista">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Ventas por zona, vendedor y producto</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Deuda total siempre visible</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Menos mercadería perdida por vencimiento</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Para tu equipo</h3>
+            <ul class="lista">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Pedidos que se escriben una sola vez</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Listas claras para juntar y cargar</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Rutas ordenadas en el celular</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Para tus clientes</h3>
+            <ul class="lista">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Piden como siempre, por WhatsApp</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Ven sus precios y su saldo</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Saben cuándo llega su pedido</li>
+            </ul>
+          </div>
         </div>
+      </div>
+    </section>
+
+    <section class="section camino">
+      <div class="container">
+        <h2 class="h2">El camino de un pedido.</h2>
+        <ol data-ve>
+          <li style="--i:0"><span aria-hidden="true">1</span><h3>Llega</h3><p>El cliente manda un audio con su lista.</p></li>
+          <li style="--i:1"><span aria-hidden="true">2</span><h3>Se registra</h3><p>El sistema lo escribe y tu equipo lo revisa.</p></li>
+          <li style="--i:2"><span aria-hidden="true">3</span><h3>Se prepara</h3><p>El almacén junta según ubicación y lote.</p></li>
+          <li style="--i:3"><span aria-hidden="true">4</span><h3>Se entrega</h3><p>El chofer confirma con una foto.</p></li>
+          <li style="--i:4"><span aria-hidden="true">5</span><h3>Se cobra</h3><p>El saldo se actualiza y sale el recordatorio.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section arma-sec" id="arma" data-arma>
+      <div class="container arma-sec__grid">
+        <div>
+          <h2 class="h2">Arma tu sistema.</h2>
+          <p class="lead">Enciende lo que necesitas hoy. Lo demás se suma después.</p>
+          <ul class="arma">
+            <li><label><input type="checkbox" role="switch" value="0" checked /><span>Pedidos desde WhatsApp al sistema</span></label></li>
+            <li><label><input type="checkbox" role="switch" value="1" checked /><span>Portal para clientes y vendedores</span></label></li>
+            <li><label><input type="checkbox" role="switch" value="2" checked /><span>Almacén con lotes y vencimientos</span></label></li>
+            <li><label><input type="checkbox" role="switch" value="3" checked /><span>Preparación de pedidos</span></label></li>
+            <li><label><input type="checkbox" role="switch" value="4" checked /><span>Rutas y entregas</span></label></li>
+            <li><label><input type="checkbox" role="switch" value="5" checked /><span>Cobranza y crédito</span></label></li>
+          </ul>
+          <a class="btn btn--flame btn--lg" data-pedir data-una="una distribuidora" href="../index.html#contacto">Pedir este sistema <svg class="ico arrow" aria-hidden="true"><use href="#i-out"/></svg></a>
+        </div>
+        <div class="fachada" aria-hidden="true">
+            <svg class="fachada__hilos" viewBox="0 0 120 90"><g><path pathLength="1" d="M18 17Q38 17 60 50"/></g><g><path pathLength="1" d="M102 17Q82 17 60 50"/></g><g><path pathLength="1" d="M7 45Q38 45 60 50"/></g><g><path pathLength="1" d="M113 45Q82 45 60 50"/></g><g><path pathLength="1" d="M15 74Q38 74 60 50"/></g><g><path pathLength="1" d="M105 74Q82 74 60 50"/></g></svg>
+            <img src="../assets/fachadas/distribuidoras.webp" srcset="../assets/fachadas/distribuidoras-640.webp 640w, ../assets/fachadas/distribuidoras.webp 1200w" sizes="(max-width: 560px) 210px, (max-width: 900px) 420px, 600px" alt="" width="1200" height="900" loading="lazy" decoding="async" />
+            <span class="nodo" style="left:15.0%;top:18.9%"><svg class="ico" aria-hidden="true"><use href="#u-chat"/></svg><b>Pedidos</b></span><span class="nodo" style="left:85.0%;top:18.9%"><svg class="ico" aria-hidden="true"><use href="#u-web"/></svg><b>Portal</b></span><span class="nodo" style="left:5.8%;top:50.0%"><svg class="ico" aria-hidden="true"><use href="#u-stock"/></svg><b>Almacén</b></span><span class="nodo" style="left:94.2%;top:50.0%"><svg class="ico" aria-hidden="true"><use href="#u-kanban"/></svg><b>Preparación</b></span><span class="nodo" style="left:12.5%;top:82.2%"><svg class="ico" aria-hidden="true"><use href="#u-mapa"/></svg><b>Rutas</b></span><span class="nodo" style="left:87.5%;top:82.2%"><svg class="ico" aria-hidden="true"><use href="#u-ficha"/></svg><b>Cobranza</b></span>
+          </div>
+      </div>
+    </section>
+
+    <section class="section empezar theme-light" id="empezar">
+      <div class="container empezar__grid">
+        <div>
+          <h2 class="h2">Empezaríamos por <span class="dim">los pedidos que hoy llegan por WhatsApp.</span></h2>
+          <p class="lead">Es donde más se copia a mano. Cuando el pedido nace ordenado, almacén, rutas y cobranza trabajan con el mismo dato.</p>
+          <a class="btn btn--dark btn--lg" href="https://lumenlabs.lat/formulario" target="_blank" rel="noopener">Pedir diagnóstico gratis <svg class="ico arrow" aria-hidden="true"><use href="#i-out"/></svg></a>
+        </div>
+        <ol>
+          <li><h3>Diagnóstico</h3><p>Conversamos 30 minutos, sin costo, para entender cómo trabajas.</p></li>
+          <li><h3>Propuesta</h3><p>Recibes qué se construye, en qué orden y en cuánto tiempo.</p></li>
+          <li><h3>Construcción</h3><p>Un flujo simple puede estar operando en 2 semanas. Una integración de varios sistemas toma entre 4 y 8.</p></li>
+          <li><h3>Acompañamiento</h3><p>Monitoreamos las primeras semanas y respondemos cualquier incidencia en menos de 24 horas.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section faq theme-light" id="preguntas">
+      <div class="container">
+        <h2 class="h2">Preguntas frecuentes</h2>
+        <div class="faq__lista">
+          <details class="faq__item">
+            <summary>¿Se conecta con mi sistema contable?<span aria-hidden="true"></span></summary>
+            <p>Depende de cuál uses. En el diagnóstico revisamos si permite conexión directa o si conviene intercambiar archivos.</p>
+          </details>
+          <details class="faq__item">
+            <summary>¿Mis clientes tienen que aprender algo nuevo?<span aria-hidden="true"></span></summary>
+            <p>No. Pueden seguir pidiendo por WhatsApp. El portal es para quien prefiera hacerlo solo.</p>
+          </details>
+          <details class="faq__item">
+            <summary>¿Funciona sin señal en ruta?<span aria-hidden="true"></span></summary>
+            <p>Se puede preparar la app del chofer para guardar las entregas y enviarlas cuando recupere señal.</p>
+          </details>
+          <details class="faq__item">
+            <summary>¿Y si el sistema entiende mal un audio?<span aria-hidden="true"></span></summary>
+            <p>Nada se confirma solo si tú no quieres. El pedido queda en revisión y tu equipo corrige lo que haga falta.</p>
+          </details>
+        </div>
+        <p class="faq__mas">¿Tienes otra duda? <a class="link" data-wa="Hola Lumen Labs, tengo una distribuidora y una pregunta:" href="../index.html#contacto">Escríbenos por WhatsApp</a></p>
       </div>
     </section>
 
     <section class="section otros">
       <div class="container">
-        <h2 class="h2">Otros negocios <span class="dim">por recorrer.</span></h2>
+        <h2 class="h2">Otros negocios</h2>
         <ul>
-          <li><a href="clinicas.html"><img src="../assets/fachadas/clinicas.webp" alt="" width="1200" height="900" loading="lazy" /><span>Clínicas y consultorios</span></a></li>
-          <li><a href="veterinarias.html"><img src="../assets/fachadas/veterinarias.webp" alt="" width="1200" height="900" loading="lazy" /><span>Veterinarias y pet shops</span></a></li>
-          <li><a href="restaurantes.html"><img src="../assets/fachadas/restaurantes.webp" alt="" width="1200" height="900" loading="lazy" /><span>Restaurantes y cafés</span></a></li>
-          <li><a href="tiendas.html"><img src="../assets/fachadas/tiendas.webp" alt="" width="1200" height="900" loading="lazy" /><span>Tiendas y comercios</span></a></li>
-          <li><a href="inmobiliarias.html"><img src="../assets/fachadas/inmobiliarias.webp" alt="" width="1200" height="900" loading="lazy" /><span>Inmobiliarias y constructoras</span></a></li>
-          <li><a href="institutos.html"><img src="../assets/fachadas/institutos.webp" alt="" width="1200" height="900" loading="lazy" /><span>Institutos y academias</span></a></li>
-          <li><a href="servicios.html"><img src="../assets/fachadas/servicios.webp" alt="" width="1200" height="900" loading="lazy" /><span>Estudios y servicios profesionales</span></a></li>
+          <li><a href="clinicas.html"><img src="../assets/fachadas/clinicas-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async" /><span>Clínicas y consultorios</span></a></li>
+          <li><a href="veterinarias.html"><img src="../assets/fachadas/veterinarias-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async" /><span>Veterinarias y pet shops</span></a></li>
+          <li><a href="restaurantes.html"><img src="../assets/fachadas/restaurantes-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async" /><span>Restaurantes y cafés</span></a></li>
+          <li><a href="tiendas.html"><img src="../assets/fachadas/tiendas-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async" /><span>Tiendas y comercios</span></a></li>
+          <li><a href="inmobiliarias.html"><img src="../assets/fachadas/inmobiliarias-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async" /><span>Inmobiliarias y constructoras</span></a></li>
+          <li><a href="institutos.html"><img src="../assets/fachadas/institutos-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async" /><span>Institutos y academias</span></a></li>
+          <li><a href="servicios.html"><img src="../assets/fachadas/servicios-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async" /><span>Estudios y servicios profesionales</span></a></li>
         </ul>
       </div>
     </section>
@@ -160,12 +325,12 @@
     <div class="container">
       <div class="footer__top">
         <div class="footer__brand">
-          <img src="../assets/logo-horizontal.png" alt="Lumen Labs" width="347" height="160" />
+          <img src="../assets/logo-horizontal.webp" alt="Lumen Labs" width="347" height="160" loading="lazy" decoding="async" />
           <p>La luz que tu negocio necesita.</p>
         </div>
         <nav class="footer__nav" aria-label="Pie de página">
           <a href="../index.html#como-funciona">Cómo funciona</a>
-          <a href="../index.html#rubros">Tu rubro</a>
+          <a href="../index.html#rubros">Tu negocio</a>
           <a href="../index.html#servicios">Servicios</a>
           <a href="../index.html#faq">Preguntas</a>
           <a href="https://www.instagram.com/lumen_labss/" target="_blank" rel="noopener">Instagram</a>
@@ -180,6 +345,5 @@
     </div>
   </footer>
 
-  <script src="../rubro.js"></script>
 </body>
 </html>

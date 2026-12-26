@@ -54,7 +54,8 @@ $$('a[href^="#"]').forEach((a) => {
     const el = id.length > 1 && $(id);
     if (!el) return;
     e.preventDefault();
-    if (lenis) lenis.scrollTo(el, { offset: -10 });
+    const margen = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+    if (lenis) lenis.scrollTo(el, { offset: -margen });
     else el.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" });
   });
 });
@@ -105,11 +106,8 @@ function initHero() {
   const media = $("[data-hero-media]");
   const imgs = { 1: $('.hero__img[data-state="1"]'), 2: $('.hero__img[data-state="2"]'), 3: $('.hero__img[data-state="3"]') };
   const heat = $(".hero__heat");
-  const stageEl = $("[data-stage]");
-  const stageBar = $(".stage-bar span");
   const canvas = $(".hero__embers");
   const ctx = canvas.getContext("2d");
-  const STAGES = [[0, "Procesos manuales"], [0.36, "Primeros flujos"], [0.7, "Todo conectado"]];
 
   // Qué imágenes existen realmente (si falta una variante, la página igual funciona)
   const ok = { 1: false, 2: false, 3: false };
@@ -120,13 +118,6 @@ function initHero() {
   })));
 
   let progress = 0;
-  const setStage = (p) => {
-    let label = STAGES[0][1];
-    for (const [th, l] of STAGES) if (p >= th) label = l;
-    if (stageEl.textContent !== label) stageEl.textContent = label;
-    stageBar.style.transform = `scaleX(${lerp(0.08, 1, p).toFixed(3)})`;
-  };
-
   /* --- Brasas (canvas ligero) --- */
   let W = 0, H = 0, dpr = 1;
   const embers = [];
@@ -138,36 +129,38 @@ function initHero() {
   };
   resize();
   addEventListener("resize", resize);
-  let last = performance.now(), visible = true;
+  let last = 0, visible = false;
   const tick = (now) => {
+    if (!visible) return;
     const dt = Math.min((now - last) / 1000, 0.05);
     last = now;
-    if (visible) {
-      ctx.clearRect(0, 0, W, H);
-      const fx = isMobile() ? W * 0.6 : W * 0.66, fy = isMobile() ? H * 0.2 : H * 0.36;
-      const rate = lerp(6, 40, progress);
-      if (Math.random() < rate * dt && embers.length < 80) {
-        embers.push({ x: fx + (Math.random() - 0.5) * W * 0.08, y: fy + (Math.random() - 0.3) * H * 0.12, vx: (Math.random() - 0.5) * 20, vy: -(25 + Math.random() * 55), life: 0, max: 2 + Math.random() * 2, r: 0.6 + Math.random() * 1.8 });
-      }
-      ctx.globalCompositeOperation = "lighter";
-      for (let i = embers.length - 1; i >= 0; i--) {
-        const m = embers[i];
-        m.life += dt;
-        if (m.life > m.max) { embers.splice(i, 1); continue; }
-        m.x += (m.vx + Math.sin(now / 500 + m.y * 0.02) * 12) * dt;
-        m.y += m.vy * dt;
-        const a = (1 - m.life / m.max) * lerp(0.4, 0.95, progress);
-        ctx.fillStyle = `rgba(255,${(190 - progress * 70) | 0},${(90 - progress * 60) | 0},${a})`;
-        ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2); ctx.fill();
-      }
+    ctx.clearRect(0, 0, W, H);
+    const fx = isMobile() ? W * 0.6 : W * 0.66, fy = isMobile() ? H * 0.2 : H * 0.36;
+    const rate = lerp(6, 40, progress);
+    if (Math.random() < rate * dt && embers.length < 80) {
+      embers.push({ x: fx + (Math.random() - 0.5) * W * 0.08, y: fy + (Math.random() - 0.3) * H * 0.12, vx: (Math.random() - 0.5) * 20, vy: -(25 + Math.random() * 55), life: 0, max: 2 + Math.random() * 2, r: 0.6 + Math.random() * 1.8 });
+    }
+    ctx.globalCompositeOperation = "lighter";
+    for (let i = embers.length - 1; i >= 0; i--) {
+      const m = embers[i];
+      m.life += dt;
+      if (m.life > m.max) { embers.splice(i, 1); continue; }
+      m.x += (m.vx + Math.sin(now / 500 + m.y * 0.02) * 12) * dt;
+      m.y += m.vy * dt;
+      const a = (1 - m.life / m.max) * lerp(0.4, 0.95, progress);
+      ctx.fillStyle = `rgba(255,${(190 - progress * 70) | 0},${(90 - progress * 60) | 0},${a})`;
+      ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2); ctx.fill();
     }
     requestAnimationFrame(tick);
   };
-  if (!REDUCED) requestAnimationFrame(tick);
-  new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(hero);
+  // Fuera de la portada el bucle se detiene del todo
+  if (!REDUCED) new IntersectionObserver(([e]) => {
+    if (e.isIntersecting === visible) return;
+    visible = e.isIntersecting;
+    if (visible) { last = performance.now(); requestAnimationFrame(tick); }
+  }).observe(hero);
 
   if (!ANIMATE) {
-    setStage(0.5);
     return { intro: (cb) => cb && cb() };
   }
 
@@ -195,10 +188,11 @@ function initHero() {
       scrub: 0.8,
       anticipatePin: 1,
       refreshPriority: 3,
-      onUpdate: (st) => { progress = st.progress; setStage(st.progress); },
+      onUpdate: (st) => { progress = st.progress; },
     },
   });
   tl.to(media, { scale: 1.08, duration: 1 }, 0);
+  gsap.set(imgs[1], { opacity: 1 }); gsap.set(imgs[2], { opacity: 0 });
   loaded.then(() => {
     const first = ok[1] ? imgs[1] : imgs[2];
     $$(".hero__img").forEach((i) => gsap.set(i, { opacity: i === first ? 1 : 0 }));
@@ -219,13 +213,15 @@ function initHero() {
   return {
     intro(onDone) {
       const tl = gsap.timeline({ onComplete: onDone });
-      tl.to(".intro img", { scale: 1.25, opacity: 0, duration: 0.6, ease: "power2.out", delay: 0.15 })
-        .to(".intro", { opacity: 0, duration: 0.5, onComplete: () => $(".intro")?.remove() }, "-=0.15")
+      // Si la conexión fue lenta, el logo ya se vio bastante: se abre el telón enseguida
+      const corta = performance.now() > 1200;
+      tl.to(".intro img", { scale: 1.25, opacity: 0, duration: corta ? 0.3 : 0.6, ease: "power2.out", delay: corta ? 0 : 0.15 })
+        .to(".intro", { opacity: 0, duration: corta ? 0.3 : 0.5, onComplete: () => $(".intro")?.remove() }, "-=0.15")
         .from(media, { scale: 1.18, duration: 1.8, ease: "expo.out", clearProps: "scale" }, "-=0.5")
         .from("[data-hero-title] .line > span", { yPercent: 110, duration: 1.1, stagger: 0.1, ease: "expo.out" }, "-=1.5")
         .from("[data-hero-in]", { y: 24, opacity: 0, duration: 0.9, stagger: 0.08, ease: "power3.out" }, "-=0.9")
         .from(".nav", { y: -30, opacity: 0, duration: 0.8, ease: "power3.out", clearProps: "transform,opacity" }, "-=0.9")
-        .from(".hero__stats .stats, .hero__stage", { y: 30, opacity: 0, duration: 0.9, ease: "power3.out" }, "-=0.7");
+        .from(".hero__stats .stats", { y: 30, opacity: 0, duration: 0.9, ease: "power3.out" }, "-=0.7");
     },
   };
 }
@@ -421,17 +417,23 @@ function initRubros() {
   const root = $("[data-rub]");
   if (!root) return;
   const tabs = $$(".rub__tab", root), panels = $$(".rub__panel", root), escena = $(".fachada", root), foto = $("img", escena), nodos = $$(".nodo", escena), hilos = $$("g", escena);
-  let actual = 0, paso = -1, visible = false, pausa = 0;
+  let actual = 0, turno = 0, vista = false;
 
-  // Enciende un área; las anteriores del recorrido quedan encendidas
-  const encender = (k) => {
-    const mods = $$(".rub__mod", panels[actual]);
-    paso = k;
-    mods.forEach((m, i) => { m.classList.toggle("is-on", i === k); m.classList.toggle("is-lit", i <= k); m.setAttribute("aria-pressed", String(i === k)); });
-    $(".rub__desc", panels[actual]).textContent = mods[k].dataset.desc;
-    escena.style.setProperty("--luz", (k + 1) / mods.length);
-    [nodos, hilos].forEach((l) => l.forEach((n, i) => { n.classList.toggle("is-on", i <= k); n.classList.toggle("is-now", i === k); }));
-    nodos.forEach((n, i) => $("use", n).setAttribute("href", `#${mods[i].dataset.ico}`));
+  // Las seis piezas se conectan una tras otra
+  const conectar = () => {
+    const t = ++turno;
+    [...nodos, ...hilos].forEach((n) => n.classList.remove("is-on"));
+    escena.style.setProperty("--luz", 0.2);
+    nodos.forEach((n, i) => setTimeout(() => {
+      if (t !== turno) return;
+      n.classList.add("is-on"); hilos[i].classList.add("is-on");
+      escena.style.setProperty("--luz", (i + 1) / nodos.length);
+    }, REDUCED ? 0 : 350 + i * 170));
+  };
+  const cargar = (t) => {
+    const i = new Image(), ruta = `assets/fachadas/${t.dataset.negocio}`;
+    i.sizes = foto.sizes; i.srcset = `${ruta}-640.webp 640w, ${ruta}.webp 1200w`; i.src = `${ruta}.webp`;
+    return i;
   };
   const show = (n) => {
     actual = n;
@@ -440,17 +442,19 @@ function initRubros() {
     const list = tabs[n].parentElement, t = tabs[n];
     if (list.scrollWidth > list.clientWidth) list.scrollTo({ left: t.offsetLeft - (list.clientWidth - t.offsetWidth) / 2, behavior: REDUCED ? "auto" : "smooth" });
     // Se carga antes de cambiarla, para que no parpadee
-    const nueva = new Image();
-    nueva.src = `assets/fachadas/${tabs[n].dataset.negocio}.webp`;
+    const nueva = cargar(t);
     nueva.decode().catch(() => {}).then(() => {
       if (actual !== n) return;
-      foto.src = nueva.src;
+      foto.srcset = nueva.srcset; foto.src = nueva.src;
+      const iconos = t.dataset.iconos.split("|"), nombres = t.dataset.nombres.split("|");
+      nodos.forEach((x, i) => { $("use", x).setAttribute("href", `#u-${iconos[i]}`); $("b", x).textContent = nombres[i]; });
       if (!REDUCED) foto.animate([{ opacity: 0, transform: "translateY(18px) scale(0.95)" }, { opacity: 1, transform: "none" }], { duration: 480, easing: "cubic-bezier(0.23, 1, 0.32, 1)" });
+      conectar();
     });
-    encender(0);
   };
   tabs.forEach((t, i) => {
-    t.addEventListener("click", () => { pausa = 0; show(i); });
+    t.addEventListener("click", () => show(i));
+    t.addEventListener("pointerenter", () => cargar(t), { once: true }); // la fachada ya está lista al hacer clic
     t.addEventListener("keydown", (e) => {
       const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
       if (!d) return;
@@ -460,37 +464,7 @@ function initRubros() {
       tabs[n].focus({ preventScroll: true });
     });
   });
-  panels.forEach((p) => $$(".rub__mod", p).forEach((m, i) => m.addEventListener("click", () => { pausa = performance.now() + 12000; encender(i); })));
-  encender(0);
-
-  new IntersectionObserver(([e]) => (visible = e.isIntersecting), { threshold: 0.35 }).observe(escena);
-  if (!REDUCED) setInterval(() => {
-    if (!visible || document.hidden || performance.now() < pausa) return;
-    encender((paso + 1) % $$(".rub__mod", panels[actual]).length);
-  }, 2800);
-}
-
-function initStart() {
-  const root = $("[data-start]");
-  const picks = $$("input", root), list = $("ul", root), empty = $(".start__empty", root), send = $("[data-start-send]", root);
-  const update = () => {
-    picks.forEach((p) => {
-      const li = $(`li[data-i="${p.value}"]`, list);
-      if (p.checked && !li) {
-        const n = document.createElement("li");
-        n.dataset.i = p.value;
-        n.textContent = p.dataset.fix;
-        list.append(n);
-      } else if (!p.checked && li) li.remove();
-    });
-    const chosen = picks.filter((p) => p.checked);
-    empty.hidden = chosen.length > 0;
-    send.hidden = chosen.length === 0;
-    send.href = waLink(`Hola Lumen Labs, esto es lo que me pasa hoy:\n${chosen.map((p) => `- ${p.closest("label").textContent.trim()}`).join("\n")}\n\n¿Por dónde empezamos?`);
-  };
-  send.target = "_blank"; send.rel = "noopener";
-  picks.forEach((p) => p.addEventListener("change", update));
-  update();
+  new IntersectionObserver(([e], o) => { if (e.isIntersecting && !vista) { vista = true; o.disconnect(); conectar(); } }, { threshold: 0.35 }).observe(escena);
 }
 
 /* ==========================================================================
@@ -504,7 +478,7 @@ function initForm() {
   const check = (f) => {
     const err = $(`#e-${f.name}`);
     const blank = f.required && !f.value.trim();
-    const text = blank ? MISSING[f.name] : f.validity.typeMismatch ? "Revisa el email: debe tener la forma nombre@dominio.com." : "";
+    const text = blank ? MISSING[f.name] : "";
     err.textContent = text;
     err.hidden = !text;
     f.setAttribute("aria-invalid", Boolean(text));
@@ -516,7 +490,7 @@ function initForm() {
     const bad = fields.filter((f) => !check(f));
     if (bad.length) { status.textContent = ""; bad[0].focus(); return; }
     const d = Object.fromEntries(new FormData(form));
-    const msg = `Hola Lumen Labs, soy ${d.nombre}.\n\n${d.mensaje}\n${d.email ? `\nEmail: ${d.email}` : ""}\nWhatsApp: ${d.whatsapp}`;
+    const msg = `Hola Lumen Labs, soy ${d.nombre}.\n\n${d.mensaje}\n\nWhatsApp: ${d.whatsapp}`;
     if (CONFIG.leadWebhook) {
       fetch(CONFIG.leadWebhook, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...d, origen: "landing", fecha: new Date().toISOString() }) }).catch(() => {});
     }
@@ -538,7 +512,6 @@ initTimeline();
 initStory();
 initDay();
 initRubros();
-initStart();
 initForm();
 
 const runCounters = () => $$("[data-count]").forEach((el) => {

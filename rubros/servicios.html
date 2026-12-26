@@ -4,19 +4,20 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Software para estudios y servicios profesionales | Lumen Labs</title>
-  <meta name="description" content="Clientes, propuestas, expedientes y agenda en un mismo sistema, para abogados, contadores, consultores y arquitectos." />
+  <meta name="description" content="Creamos el sistema para abogados, contadores, consultores y arquitectos que venden su tiempo." />
   <meta name="theme-color" content="#110c08" />
-  <meta property="og:title" content="Tu estudio, con todo encendido. | Lumen Labs" />
-  <meta property="og:description" content="Clientes, propuestas, expedientes y agenda en un mismo sistema, para abogados, contadores, consultores y arquitectos." />
+  <meta property="og:title" content="Tu estudio con cada caso, plazo y cobro a la vista." />
+  <meta property="og:description" content="Creamos el sistema para abogados, contadores, consultores y arquitectos que venden su tiempo." />
   <meta property="og:url" content="https://lumenlabs.lat/rubros/servicios.html" />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://lumenlabs.lat/assets/hero-2.jpg" />
   <link rel="canonical" href="https://lumenlabs.lat/rubros/servicios.html" />
   <link rel="icon" type="image/png" href="../assets/favicon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400&family=Inter:wght@400;500;600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css" />
+  <link rel="preload" as="font" type="font/woff2" href="../assets/fuentes/outfit.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="../assets/fuentes/inter.woff2" crossorigin />
+  <script defer src="../rubro.js"></script>
+  <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*rubros/*"},"eagerness":"moderate"}]}</script>
 </head>
 <body>
   <a class="skip" href="#main">Saltar al contenido</a>
@@ -24,6 +25,8 @@
     <symbol id="i-out" viewBox="0 0 16 16"><path d="M4.500 11.500l7-7M5.500 4.500h6v6"/></symbol>
     <symbol id="i-check" viewBox="0 0 16 16"><path d="M3.500 8.500l3 3 6-7"/></symbol>
     <symbol id="i-down" viewBox="0 0 16 16"><path d="M8 3v10M4 9l4 4 4-4"/></symbol>
+    <symbol id="u-cuaderno" viewBox="0 0 24 24"><rect x="5.5" y="3.5" width="14" height="17" rx="2"/><path d="M3.5 7.5h4M3.5 12h4M3.5 16.5h4M11 8.5h5M11 12h5"/></symbol>
+    <symbol id="u-cuentas" viewBox="0 0 24 24"><rect x="4.5" y="3.5" width="15" height="17" rx="2.5"/><path d="M8 7.5h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h4"/></symbol>
     <symbol id="u-web" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3 9h18M6 6.8h.01M8.5 6.8h.01M7 13h5M7 16h3"/></symbol>
     <symbol id="u-agenda" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/></symbol>
     <symbol id="u-chat" viewBox="0 0 24 24"><path d="M20.5 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.4a8 8 0 1 1 15-4.1zM9 11.5h.01M12.5 11.5h.01M16 11.5h.01"/></symbol>
@@ -38,83 +41,142 @@
 
   <header class="nav glass">
     <a class="nav__brand" href="../index.html" aria-label="Lumen Labs, inicio">
-      <img src="../assets/isotipo.png" alt="" width="112" height="256" />
+      <img src="../assets/isotipo.webp" alt="" width="112" height="256" />
       <span>Lumen <b>Labs</b></span>
     </a>
     <nav class="nav__links" aria-label="Principal">
-      <a href="../index.html#rubros">Otros rubros</a>
-      <a href="../index.html#servicios">Servicios</a>
-      <a href="../index.html#faq">Preguntas</a>
+      <a href="#soluciones">Soluciones</a>
+      <a href="#beneficios">Beneficios</a>
+      <a href="#empezar">Cómo empezar</a>
+      <a href="#preguntas">Preguntas</a>
     </nav>
     <a class="btn btn--flame btn--sm" data-wa="Hola Lumen Labs, tengo un estudio profesional y quiero ver qué podemos construir." href="../index.html#contacto">Hablemos <svg class="ico arrow" aria-hidden="true"><use href="#i-out"/></svg></a>
   </header>
 
   <main id="main">
-    <section class="viaje en-intro" data-negocio="servicios" aria-label="Lo que podemos construir para un estudio profesional">
-      <div class="viaje__escena"><div class="fachada" aria-hidden="true">
-            <svg class="fachada__hilos" viewBox="0 0 120 90"><g><path pathLength="1" d="M18 17Q38 17 60 50"/><path class="pulso" pathLength="1" d="M18 17Q38 17 60 50"/></g><g><path pathLength="1" d="M102 17Q82 17 60 50"/><path class="pulso" pathLength="1" d="M102 17Q82 17 60 50"/></g><g><path pathLength="1" d="M7 45Q38 45 60 50"/><path class="pulso" pathLength="1" d="M7 45Q38 45 60 50"/></g><g><path pathLength="1" d="M113 45Q82 45 60 50"/><path class="pulso" pathLength="1" d="M113 45Q82 45 60 50"/></g><g><path pathLength="1" d="M15 74Q38 74 60 50"/><path class="pulso" pathLength="1" d="M15 74Q38 74 60 50"/></g><g><path pathLength="1" d="M105 74Q82 74 60 50"/><path class="pulso" pathLength="1" d="M105 74Q82 74 60 50"/></g></svg>
-            <img src="../assets/fachadas/servicios.webp" alt="" width="1200" height="900" />
-            <span class="nodo" style="left:15.0%;top:18.9%"><svg class="ico" aria-hidden="true"><use href="#u-web"/></svg></span><span class="nodo" style="left:85.0%;top:18.9%"><svg class="ico" aria-hidden="true"><use href="#u-kanban"/></svg></span><span class="nodo" style="left:5.8%;top:50.0%"><svg class="ico" aria-hidden="true"><use href="#u-ficha"/></svg></span><span class="nodo" style="left:94.2%;top:50.0%"><svg class="ico" aria-hidden="true"><use href="#u-ficha"/></svg></span><span class="nodo" style="left:12.5%;top:82.2%"><svg class="ico" aria-hidden="true"><use href="#u-agenda"/></svg></span><span class="nodo" style="left:87.5%;top:82.2%"><svg class="ico" aria-hidden="true"><use href="#u-tablero"/></svg></span>
-          </div></div>
-      <div class="viaje__pasos">
-        <div class="paso paso--intro"><div class="container"><div class="paso__caja">
-          <h1>Tu estudio, <span class="serif-accent">con todo encendido.</span></h1>
-          <p>Clientes, propuestas, expedientes y agenda en un mismo sistema, para abogados, contadores, consultores y arquitectos.</p>
+    <section class="port">
+      <div class="container port__grid">
+        <div>
+          <h1>Tu estudio con cada caso, plazo y cobro a la vista.</h1>
+          <p class="lead">Creamos el sistema para abogados, contadores, consultores y arquitectos que venden su tiempo.</p>
           <div class="btns">
-            <a class="btn btn--flame btn--lg" href="#paso-1">Encender las luces <svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></a>
+            <a class="btn btn--flame btn--lg" data-wa="Hola Lumen Labs, tengo un estudio profesional y quiero ver qué podemos construir." href="../index.html#contacto">Hablemos de tu estudio <svg class="ico arrow" aria-hidden="true"><use href="#i-out"/></svg></a>
+            <a class="btn btn--glass btn--lg glass" href="#soluciones">Ver soluciones <svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></a>
           </div>
-        </div></div></div>
-        <article class="paso" id="paso-1"><div class="container"><div class="paso__caja paso__carta">
-          <h2>Página web con portal de clientes</h2>
-          <p>Tu cliente entra con su cuenta, ve el avance de su caso y sube los documentos que faltan.</p>
-          <div class="ui" aria-hidden="true"><div class="ui__barra"><span>tuestudio.com/clientes</span></div><div class="ui-web"><div><strong>Tu trámite avanza</strong><em>Subir documento</em></div><ul><li>Revisión<b>Listo</b></li><li>Presentación<b>En curso</b></li><li>Resolución<b>Sigue</b></li></ul></div></div>
-        </div></div></article>
-        <article class="paso" id="paso-2"><div class="container"><div class="paso__caja paso__carta">
-          <h2>CRM de clientes y consultas</h2>
-          <p>Cada consulta entra con su tema y su urgencia, y nadie la pierde en un chat personal.</p>
-          <div class="ui" aria-hidden="true"><div class="ui__barra">Consultas<span>Esta semana</span></div><div class="ui__cuerpo ui-kan"><div><strong>Nuevas</strong><p class="hot">Constituir empresa</p><p class="">Revisión de contrato</p></div><div><strong>Propuesta</strong><p class="">Auditoría anual</p></div><div><strong>Cliente</strong><p class="ok">Trámite de marca</p></div></div></div>
-        </div></div></article>
-        <article class="paso" id="paso-3"><div class="container"><div class="paso__caja paso__carta">
-          <h2>Propuestas listas en minutos</h2>
-          <p>Eliges el servicio, se completa tu plantilla y el cliente la acepta en línea. Sabes cuándo la abrió.</p>
-          <div class="ui" aria-hidden="true"><div class="ui__barra">Propuesta: auditoría anual<span>Versión 2</span></div><div class="ui__cuerpo"><ul class="ui-filas"><li><span>Enviada</span><span class="chip chip--ok">Lunes</span></li><li><span>Abierta por el cliente</span><span class="chip chip--ok">Hoy 11:20</span></li><li><span>Aceptación</span><span class="chip chip--hot">Pendiente</span></li></ul></div></div>
-        </div></div></article>
-        <article class="paso" id="paso-4"><div class="container"><div class="paso__caja paso__carta">
-          <h2>Expedientes ordenados</h2>
-          <p>Documentos, plazos y notas de cada caso en un lugar, con buscador y permisos por persona.</p>
-          <div class="ui" aria-hidden="true"><div class="ui__barra">Caso 118<span>3 personas con acceso</span></div><div class="ui__cuerpo"><ul class="ui-filas"><li><span>Memorial de respuesta</span><span class="chip chip--hot">Vence viernes</span></li><li><span>Poder notariado</span><span class="chip chip--ok">Archivado</span></li><li><span>Notas de la reunión</span><span class="chip">2 páginas</span></li></ul></div></div>
-        </div></div></article>
-        <article class="paso" id="paso-5"><div class="container"><div class="paso__caja paso__carta">
-          <h2>Agenda con plazos</h2>
-          <p>Reuniones reservadas en línea y avisos antes de cada vencimiento, para ti y para tu equipo.</p>
-          <div class="ui" aria-hidden="true"><div class="ui__barra">Miércoles<span>Equipo</span></div><div class="ui__cuerpo ui-agenda"><b></b><b>Paula</b><b>Diego</b><b>Inés</b><time>09:00</time><i class="on">Reunión</i><i class="">Libre</i><i class="on">Audiencia</i><time>11:00</time><i class="new">Cita nueva</i><i class="on">Entrega</i><i class="">Libre</i><time>16:00</time><i class="">Libre</i><i class="on">Plazo final</i><i class="on">Reunión</i></div></div>
-        </div></div></article>
-        <article class="paso" id="paso-6"><div class="container"><div class="paso__caja paso__carta">
-          <h2>Horas, cobros y rentabilidad</h2>
-          <p>Cuánto tiempo toma cada caso y cuánto deja. Los cobros pendientes no dependen de tu memoria.</p>
-          <div class="ui" aria-hidden="true"><div class="ui__barra">Este mes</div><div class="ui__cuerpo"><div class="ui-num"><p><b>148</b>horas</p><p><b>11</b>casos activos</p><p><b>3</b>por cobrar</p></div><div class="ui-barras"><i style="--h:52%"></i><i style="--h:44%"></i><i style="--h:63%"></i><i style="--h:58%"></i><i style="--h:80%"></i><i style="--h:72%"></i></div></div></div>
-        </div></div></article>
-        <div class="paso" id="arma" data-arma><div class="container"><div class="paso__caja paso__carta">
-          <h2>Arma tu sistema</h2>
-          <p>Enciende solo lo que necesitas hoy. Lo demás se puede sumar después.</p>
-          <ul class="arma">
-            <li><label><input type="checkbox" role="switch" value="0" checked /><span>Página web con portal de clientes</span></label></li>
-            <li><label><input type="checkbox" role="switch" value="1" checked /><span>CRM de clientes y consultas</span></label></li>
-            <li><label><input type="checkbox" role="switch" value="2" checked /><span>Propuestas listas en minutos</span></label></li>
-            <li><label><input type="checkbox" role="switch" value="3" checked /><span>Expedientes ordenados</span></label></li>
-            <li><label><input type="checkbox" role="switch" value="4" checked /><span>Agenda con plazos</span></label></li>
-            <li><label><input type="checkbox" role="switch" value="5" checked /><span>Horas, cobros y rentabilidad</span></label></li>
-          </ul>
-          <a class="btn btn--flame btn--lg btn--block" data-pedir data-una="un estudio profesional" href="../index.html#contacto">Pedir este sistema <svg class="ico arrow" aria-hidden="true"><use href="#i-out"/></svg></a>
-          <p class="viaje__nota">Se abre WhatsApp con tu lista. Las pantallas del recorrido son ejemplos.</p>
-        </div></div></div>
+        </div>
+        <div class="fachada" aria-hidden="true">
+            <svg class="fachada__hilos" viewBox="0 0 120 90"><g><path pathLength="1" d="M18 17Q38 17 60 50"/></g><g><path pathLength="1" d="M102 17Q82 17 60 50"/></g><g><path pathLength="1" d="M7 45Q38 45 60 50"/></g><g><path pathLength="1" d="M113 45Q82 45 60 50"/></g><g><path pathLength="1" d="M15 74Q38 74 60 50"/></g><g><path pathLength="1" d="M105 74Q82 74 60 50"/></g></svg>
+            <img src="../assets/fachadas/servicios.webp" srcset="../assets/fachadas/servicios-640.webp 640w, ../assets/fachadas/servicios.webp 1200w" sizes="(max-width: 560px) 210px, (max-width: 900px) 420px, 600px" alt="" width="1200" height="900" fetchpriority="high" decoding="async" />
+            <span class="nodo" style="left:15.0%;top:18.9%"><svg class="ico" aria-hidden="true"><use href="#u-web"/></svg><b>Portal</b></span><span class="nodo" style="left:85.0%;top:18.9%"><svg class="ico" aria-hidden="true"><use href="#u-kanban"/></svg><b>Clientes</b></span><span class="nodo" style="left:5.8%;top:50.0%"><svg class="ico" aria-hidden="true"><use href="#u-ficha"/></svg><b>Propuestas</b></span><span class="nodo" style="left:94.2%;top:50.0%"><svg class="ico" aria-hidden="true"><use href="#u-ficha"/></svg><b>Expedientes</b></span><span class="nodo" style="left:12.5%;top:82.2%"><svg class="ico" aria-hidden="true"><use href="#u-agenda"/></svg><b>Agenda</b></span><span class="nodo" style="left:87.5%;top:82.2%"><svg class="ico" aria-hidden="true"><use href="#u-tablero"/></svg><b>Cobros</b></span>
+          </div>
       </div>
     </section>
 
-    <section class="section suma theme-light">
-      <div class="container suma__grid">
-        <div>
-          <h2 class="h2">También se <span class="dim">puede sumar.</span></h2>
+    <section class="section hoy theme-light">
+      <div class="container">
+        <h2 class="h2">¿Te pasa esto <span class="dim">en tu estudio?</span></h2>
+        <ul class="hoy__lista">
+          <li data-ve><h3>Los documentos están en correos y chats</h3><p><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Un expediente por caso, con buscador y permisos.</span></p></li>
+          <li data-ve><h3>Los plazos dependen de tu memoria</h3><p><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Avisos antes de cada vencimiento, para ti y tu equipo.</span></p></li>
+          <li data-ve><h3>Cada propuesta empieza de cero</h3><p><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Eliges el servicio y tu plantilla se completa sola.</span></p></li>
+          <li data-ve><h3>El cliente llama para saber cómo va</h3><p><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Un portal donde ve el avance y sube lo que falta.</span></p></li>
+          <li data-ve><h3>No sabes qué casos dejan ganancia</h3><p><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Horas, honorarios y cobros por caso en una vista.</span></p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section piezas" id="soluciones">
+      <div class="container">
+        <h2 class="h2">Así ayudamos <span class="dim">a tu estudio.</span></h2>
+        <nav class="piezas__ir" aria-label="Soluciones">
+          <a href="#pieza-1"><svg class="ico" aria-hidden="true"><use href="#u-web"/></svg>Portal</a>
+          <a href="#pieza-2"><svg class="ico" aria-hidden="true"><use href="#u-kanban"/></svg>Clientes</a>
+          <a href="#pieza-3"><svg class="ico" aria-hidden="true"><use href="#u-ficha"/></svg>Propuestas</a>
+          <a href="#pieza-4"><svg class="ico" aria-hidden="true"><use href="#u-ficha"/></svg>Expedientes</a>
+          <a href="#pieza-5"><svg class="ico" aria-hidden="true"><use href="#u-agenda"/></svg>Agenda</a>
+          <a href="#pieza-6"><svg class="ico" aria-hidden="true"><use href="#u-tablero"/></svg>Cobros</a>
+        </nav>
+        <article class="pieza" id="pieza-1" data-ve>
+          <div class="pieza__texto">
+            <h3>Página web con portal de clientes</h3>
+            <p class="pieza__gana">Tus clientes se informan sin interrumpirte.</p>
+            <p>Tu cliente entra con su cuenta, ve el avance de su caso y sube los documentos que faltan.</p>
+            <ul class="lista">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Avance de cada caso</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Subida segura de documentos</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Acceso con cuenta propia</li>
+            </ul>
+          </div>
+          <div class="pieza__vista"><div class="ui" aria-hidden="true"><div class="ui__barra"><span>tuestudio.com/clientes</span></div><div class="ui-web"><div><strong>Tu trámite avanza</strong><em>Subir documento</em></div><ul><li>Revisión<b>Listo</b></li><li>Presentación<b>En curso</b></li><li>Resolución<b>Sigue</b></li></ul></div></div></div>
+        </article>
+        <article class="pieza" id="pieza-2" data-ve>
+          <div class="pieza__texto">
+            <h3>CRM de clientes y consultas</h3>
+            <p class="pieza__gana">Ninguna consulta se queda en un chat personal.</p>
+            <p>Cada consulta entra con su tema y su urgencia, y nadie la pierde en un chat personal.</p>
+            <ul class="lista">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Consultas por tema y urgencia</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Responsable y próximo paso</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Historial de conversaciones</li>
+            </ul>
+          </div>
+          <div class="pieza__vista"><div class="ui" aria-hidden="true"><div class="ui__barra">Consultas<span>Esta semana</span></div><div class="ui__cuerpo ui-kan"><div><strong>Nuevas</strong><p class="hot">Constituir empresa</p><p class="">Revisión de contrato</p></div><div><strong>Propuesta</strong><p class="">Auditoría anual</p></div><div><strong>Cliente</strong><p class="ok">Trámite de marca</p></div></div></div></div>
+        </article>
+        <article class="pieza" id="pieza-3" data-ve>
+          <div class="pieza__texto">
+            <h3>Propuestas listas en minutos</h3>
+            <p class="pieza__gana">Envías la propuesta mientras el interés sigue vivo.</p>
+            <p>Eliges el servicio, se completa tu plantilla y el cliente la acepta en línea. Sabes cuándo la abrió.</p>
+            <ul class="lista">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Plantillas por servicio</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Aceptación en línea</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Aviso cuando la abren</li>
+            </ul>
+          </div>
+          <div class="pieza__vista"><div class="ui" aria-hidden="true"><div class="ui__barra">Propuesta: auditoría anual<span>Versión 2</span></div><div class="ui__cuerpo"><ul class="ui-filas"><li><span>Enviada</span><span class="chip chip--ok">Lunes</span></li><li><span>Abierta por el cliente</span><span class="chip chip--ok">Hoy 11:20</span></li><li><span>Aceptación</span><span class="chip chip--hot">Pendiente</span></li></ul></div></div></div>
+        </article>
+        <article class="pieza" id="pieza-4" data-ve>
+          <div class="pieza__texto">
+            <h3>Expedientes ordenados</h3>
+            <p class="pieza__gana">Encuentras un documento en segundos, aunque lo haya guardado otro.</p>
+            <p>Documentos, plazos y notas de cada caso en un lugar, con buscador y permisos por persona.</p>
+            <ul class="lista">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Documentos, notas y versiones</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Buscador en todo el archivo</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Permisos por persona</li>
+            </ul>
+          </div>
+          <div class="pieza__vista"><div class="ui" aria-hidden="true"><div class="ui__barra">Caso 118<span>3 personas con acceso</span></div><div class="ui__cuerpo"><ul class="ui-filas"><li><span>Memorial de respuesta</span><span class="chip chip--hot">Vence viernes</span></li><li><span>Poder notariado</span><span class="chip chip--ok">Archivado</span></li><li><span>Notas de la reunión</span><span class="chip">2 páginas</span></li></ul></div></div></div>
+        </article>
+        <article class="pieza" id="pieza-5" data-ve>
+          <div class="pieza__texto">
+            <h3>Agenda con plazos</h3>
+            <p class="pieza__gana">Los vencimientos se ven con tiempo para actuar.</p>
+            <p>Reuniones reservadas en línea y avisos antes de cada vencimiento, para ti y para tu equipo.</p>
+            <ul class="lista">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Reuniones reservadas en línea</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Plazos por caso</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Avisos al equipo</li>
+            </ul>
+          </div>
+          <div class="pieza__vista"><div class="ui" aria-hidden="true"><div class="ui__barra">Miércoles<span>Equipo</span></div><div class="ui__cuerpo ui-agenda"><b></b><b>Paula</b><b>Diego</b><b>Inés</b><time>09:00</time><i class="on">Reunión</i><i class="">Libre</i><i class="on">Audiencia</i><time>11:00</time><i class="new">Cita nueva</i><i class="on">Entrega</i><i class="">Libre</i><time>16:00</time><i class="">Libre</i><i class="on">Plazo final</i><i class="on">Reunión</i></div></div></div>
+        </article>
+        <article class="pieza" id="pieza-6" data-ve>
+          <div class="pieza__texto">
+            <h3>Horas, cobros y rentabilidad</h3>
+            <p class="pieza__gana">Sabes qué trabajo conviene aceptar y cuánto cobrar.</p>
+            <p>Cuánto tiempo toma cada caso y cuánto deja. Los cobros pendientes no dependen de tu memoria.</p>
+            <ul class="lista">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Registro de horas</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Honorarios y cuotas</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Rentabilidad por caso</li>
+            </ul>
+          </div>
+          <div class="pieza__vista"><div class="ui" aria-hidden="true"><div class="ui__barra">Este mes</div><div class="ui__cuerpo"><div class="ui-num"><p><b>148</b>horas</p><p><b>11</b>casos activos</p><p><b>3</b>por cobrar</p></div><div class="ui-barras"><i style="--h:52%"></i><i style="--h:44%"></i><i style="--h:63%"></i><i style="--h:58%"></i><i style="--h:80%"></i><i style="--h:72%"></i></div></div></div></div>
+        </article>
+        <p class="piezas__nota">Las pantallas son ejemplos. La tuya se diseña con tus pasos y tus nombres.</p>
+        <div class="extra">
+          <h3>También podemos sumar</h3>
           <ul>
             <li>Agente de WhatsApp que recibe y ordena consultas</li>
             <li>Buscador con IA dentro de tus documentos</li>
@@ -123,26 +185,129 @@
             <li>Recordatorio de renovaciones y cuotas</li>
           </ul>
         </div>
-        <div class="suma__uno">
-          <h2>Empezaríamos por los clientes y los expedientes.</h2>
-          <p>Es la información que todos buscan a diario. El portal, las propuestas y los cobros se apoyan en ella.</p>
-          <p>Un flujo simple puede estar operando en 2 semanas. Una integración de varios sistemas toma entre 4 y 8.</p>
-          <a class="btn btn--lg" href="https://lumenlabs.lat/formulario" target="_blank" rel="noopener">Pedir diagnóstico gratis <svg class="ico arrow" aria-hidden="true"><use href="#i-out"/></svg></a>
+      </div>
+    </section>
+
+    <section class="section benef theme-light" id="beneficios">
+      <div class="container">
+        <h2 class="h2">Lo que cambia <span class="dim">para cada persona.</span></h2>
+        <div class="benef__grid">
+          <div>
+            <h3>Para ti</h3>
+            <ul class="lista">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Rentabilidad por caso y por cliente</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Plazos del estudio en una sola vista</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>El conocimiento queda en la empresa</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Para tu equipo</h3>
+            <ul class="lista">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Expedientes completos y ordenados</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Tareas con responsable y fecha</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Menos trabajo de copiar y pegar</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Para tus clientes</h3>
+            <ul class="lista">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Ven el avance cuando quieren</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Saben qué documentos faltan</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Aceptan y pagan en línea</li>
+            </ul>
+          </div>
         </div>
+      </div>
+    </section>
+
+    <section class="section camino">
+      <div class="container">
+        <h2 class="h2">El camino de un caso.</h2>
+        <ol data-ve>
+          <li style="--i:0"><span aria-hidden="true">1</span><h3>Consulta</h3><p>Llega por la web o por WhatsApp.</p></li>
+          <li style="--i:1"><span aria-hidden="true">2</span><h3>Propuesta</h3><p>Sale desde tu plantilla y se acepta en línea.</p></li>
+          <li style="--i:2"><span aria-hidden="true">3</span><h3>Expediente</h3><p>Se abre con sus documentos y plazos.</p></li>
+          <li style="--i:3"><span aria-hidden="true">4</span><h3>Avance</h3><p>El cliente lo sigue desde su portal.</p></li>
+          <li style="--i:4"><span aria-hidden="true">5</span><h3>Cobro</h3><p>Las horas y cuotas quedan registradas.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section arma-sec" id="arma" data-arma>
+      <div class="container arma-sec__grid">
+        <div>
+          <h2 class="h2">Arma tu sistema.</h2>
+          <p class="lead">Enciende lo que necesitas hoy. Lo demás se suma después.</p>
+          <ul class="arma">
+            <li><label><input type="checkbox" role="switch" value="0" checked /><span>Página web con portal de clientes</span></label></li>
+            <li><label><input type="checkbox" role="switch" value="1" checked /><span>CRM de clientes y consultas</span></label></li>
+            <li><label><input type="checkbox" role="switch" value="2" checked /><span>Propuestas listas en minutos</span></label></li>
+            <li><label><input type="checkbox" role="switch" value="3" checked /><span>Expedientes ordenados</span></label></li>
+            <li><label><input type="checkbox" role="switch" value="4" checked /><span>Agenda con plazos</span></label></li>
+            <li><label><input type="checkbox" role="switch" value="5" checked /><span>Horas, cobros y rentabilidad</span></label></li>
+          </ul>
+          <a class="btn btn--flame btn--lg" data-pedir data-una="un estudio profesional" href="../index.html#contacto">Pedir este sistema <svg class="ico arrow" aria-hidden="true"><use href="#i-out"/></svg></a>
+        </div>
+        <div class="fachada" aria-hidden="true">
+            <svg class="fachada__hilos" viewBox="0 0 120 90"><g><path pathLength="1" d="M18 17Q38 17 60 50"/></g><g><path pathLength="1" d="M102 17Q82 17 60 50"/></g><g><path pathLength="1" d="M7 45Q38 45 60 50"/></g><g><path pathLength="1" d="M113 45Q82 45 60 50"/></g><g><path pathLength="1" d="M15 74Q38 74 60 50"/></g><g><path pathLength="1" d="M105 74Q82 74 60 50"/></g></svg>
+            <img src="../assets/fachadas/servicios.webp" srcset="../assets/fachadas/servicios-640.webp 640w, ../assets/fachadas/servicios.webp 1200w" sizes="(max-width: 560px) 210px, (max-width: 900px) 420px, 600px" alt="" width="1200" height="900" loading="lazy" decoding="async" />
+            <span class="nodo" style="left:15.0%;top:18.9%"><svg class="ico" aria-hidden="true"><use href="#u-web"/></svg><b>Portal</b></span><span class="nodo" style="left:85.0%;top:18.9%"><svg class="ico" aria-hidden="true"><use href="#u-kanban"/></svg><b>Clientes</b></span><span class="nodo" style="left:5.8%;top:50.0%"><svg class="ico" aria-hidden="true"><use href="#u-ficha"/></svg><b>Propuestas</b></span><span class="nodo" style="left:94.2%;top:50.0%"><svg class="ico" aria-hidden="true"><use href="#u-ficha"/></svg><b>Expedientes</b></span><span class="nodo" style="left:12.5%;top:82.2%"><svg class="ico" aria-hidden="true"><use href="#u-agenda"/></svg><b>Agenda</b></span><span class="nodo" style="left:87.5%;top:82.2%"><svg class="ico" aria-hidden="true"><use href="#u-tablero"/></svg><b>Cobros</b></span>
+          </div>
+      </div>
+    </section>
+
+    <section class="section empezar theme-light" id="empezar">
+      <div class="container empezar__grid">
+        <div>
+          <h2 class="h2">Empezaríamos por <span class="dim">los clientes y los expedientes.</span></h2>
+          <p class="lead">Es la información que todos buscan a diario. El portal, las propuestas y los cobros se apoyan en ella.</p>
+          <a class="btn btn--dark btn--lg" href="https://lumenlabs.lat/formulario" target="_blank" rel="noopener">Pedir diagnóstico gratis <svg class="ico arrow" aria-hidden="true"><use href="#i-out"/></svg></a>
+        </div>
+        <ol>
+          <li><h3>Diagnóstico</h3><p>Conversamos 30 minutos, sin costo, para entender cómo trabajas.</p></li>
+          <li><h3>Propuesta</h3><p>Recibes qué se construye, en qué orden y en cuánto tiempo.</p></li>
+          <li><h3>Construcción</h3><p>Un flujo simple puede estar operando en 2 semanas. Una integración de varios sistemas toma entre 4 y 8.</p></li>
+          <li><h3>Acompañamiento</h3><p>Monitoreamos las primeras semanas y respondemos cualquier incidencia en menos de 24 horas.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section faq theme-light" id="preguntas">
+      <div class="container">
+        <h2 class="h2">Preguntas frecuentes</h2>
+        <div class="faq__lista">
+          <details class="faq__item">
+            <summary>¿Cómo se protege la información de mis clientes?<span aria-hidden="true"></span></summary>
+            <p>Definimos accesos por persona y por caso, y revisamos contigo dónde se guardan los datos antes de construir.</p>
+          </details>
+          <details class="faq__item">
+            <summary>¿Puedo usar mis propias plantillas?<span aria-hidden="true"></span></summary>
+            <p>Sí. Trabajamos con tus contratos, informes y propuestas, y automatizamos los datos que se repiten.</p>
+          </details>
+          <details class="faq__item">
+            <summary>¿Sirve si trabajo solo?<span aria-hidden="true"></span></summary>
+            <p>Sí, siempre que tengas un volumen de casos que justifique ordenarlo. En el diagnóstico te lo decimos con franqueza.</p>
+          </details>
+          <details class="faq__item">
+            <summary>¿La IA redacta por mí?<span aria-hidden="true"></span></summary>
+            <p>Puede ordenar consultas y buscar en tus documentos. La revisión profesional sigue siendo tuya.</p>
+          </details>
+        </div>
+        <p class="faq__mas">¿Tienes otra duda? <a class="link" data-wa="Hola Lumen Labs, tengo un estudio profesional y una pregunta:" href="../index.html#contacto">Escríbenos por WhatsApp</a></p>
       </div>
     </section>
 
     <section class="section otros">
       <div class="container">
-        <h2 class="h2">Otros negocios <span class="dim">por recorrer.</span></h2>
+        <h2 class="h2">Otros negocios</h2>
         <ul>
-          <li><a href="clinicas.html"><img src="../assets/fachadas/clinicas.webp" alt="" width="1200" height="900" loading="lazy" /><span>Clínicas y consultorios</span></a></li>
-          <li><a href="veterinarias.html"><img src="../assets/fachadas/veterinarias.webp" alt="" width="1200" height="900" loading="lazy" /><span>Veterinarias y pet shops</span></a></li>
-          <li><a href="restaurantes.html"><img src="../assets/fachadas/restaurantes.webp" alt="" width="1200" height="900" loading="lazy" /><span>Restaurantes y cafés</span></a></li>
-          <li><a href="tiendas.html"><img src="../assets/fachadas/tiendas.webp" alt="" width="1200" height="900" loading="lazy" /><span>Tiendas y comercios</span></a></li>
-          <li><a href="distribuidoras.html"><img src="../assets/fachadas/distribuidoras.webp" alt="" width="1200" height="900" loading="lazy" /><span>Distribuidoras y mayoristas</span></a></li>
-          <li><a href="inmobiliarias.html"><img src="../assets/fachadas/inmobiliarias.webp" alt="" width="1200" height="900" loading="lazy" /><span>Inmobiliarias y constructoras</span></a></li>
-          <li><a href="institutos.html"><img src="../assets/fachadas/institutos.webp" alt="" width="1200" height="900" loading="lazy" /><span>Institutos y academias</span></a></li>
+          <li><a href="clinicas.html"><img src="../assets/fachadas/clinicas-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async" /><span>Clínicas y consultorios</span></a></li>
+          <li><a href="veterinarias.html"><img src="../assets/fachadas/veterinarias-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async" /><span>Veterinarias y pet shops</span></a></li>
+          <li><a href="restaurantes.html"><img src="../assets/fachadas/restaurantes-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async" /><span>Restaurantes y cafés</span></a></li>
+          <li><a href="tiendas.html"><img src="../assets/fachadas/tiendas-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async" /><span>Tiendas y comercios</span></a></li>
+          <li><a href="distribuidoras.html"><img src="../assets/fachadas/distribuidoras-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async" /><span>Distribuidoras y mayoristas</span></a></li>
+          <li><a href="inmobiliarias.html"><img src="../assets/fachadas/inmobiliarias-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async" /><span>Inmobiliarias y constructoras</span></a></li>
+          <li><a href="institutos.html"><img src="../assets/fachadas/institutos-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async" /><span>Institutos y academias</span></a></li>
         </ul>
       </div>
     </section>
@@ -160,12 +325,12 @@
     <div class="container">
       <div class="footer__top">
         <div class="footer__brand">
-          <img src="../assets/logo-horizontal.png" alt="Lumen Labs" width="347" height="160" />
+          <img src="../assets/logo-horizontal.webp" alt="Lumen Labs" width="347" height="160" loading="lazy" decoding="async" />
           <p>La luz que tu negocio necesita.</p>
         </div>
         <nav class="footer__nav" aria-label="Pie de página">
           <a href="../index.html#como-funciona">Cómo funciona</a>
-          <a href="../index.html#rubros">Tu rubro</a>
+          <a href="../index.html#rubros">Tu negocio</a>
           <a href="../index.html#servicios">Servicios</a>
           <a href="../index.html#faq">Preguntas</a>
           <a href="https://www.instagram.com/lumen_labss/" target="_blank" rel="noopener">Instagram</a>
@@ -180,6 +345,5 @@
     </div>
   </footer>
 
-  <script src="../rubro.js"></script>
 </body>
 </html>

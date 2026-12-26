@@ -1,0 +1,25 @@
+# Para hostings Apache o LiteSpeed (Hostinger, por ejemplo).
+# Copiar estas líneas al final del .htaccess que ya existe en el hosting, sin borrar lo que tenga.
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript image/svg+xml
+</IfModule>
+
+AddType image/avif .avif
+AddType image/webp .webp
+AddType font/woff2 .woff2
+
+<IfModule mod_headers.c>
+  # Las páginas siempre se revisan, así nadie ve una versión vieja
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  # Estilos y scripts: se abren al instante y se actualizan por detrás
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=600, stale-while-revalidate=604800"
+  </FilesMatch>
+  # Imágenes y letras: un mes. Si cambias una imagen, súbela con otro nombre
+  <FilesMatch "\.(avif|webp|jpg|png|woff2)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+</IfModule>
